@@ -1,0 +1,63 @@
+name: Status BET results 5
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,19,34,49 * 18-22 12 *'
+  push:
+    paths: ['.github/workflows/results5.yml']
+permissions:
+  contents: read
+concurrency: status-bet-5
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      report: ${{ steps.scores.outputs.report }}
+    steps:
+      - id: scores
+        run: |
+          node <<'NODE'
+          if(Date.now()>Date.parse('2026-12-22T21:00:00Z'))process.exit(0);
+          'use strict';
+          const {execFileSync}=require('node:child_process');
+          const leagues=['6afd935403721f19b2ba1c05','6afd935c03721f2f95ba1c08'];
+          const fixtures=['6afda7bbfd0eede02ed1dafe','6afda594fd0eed2bacd1d586','6afda594fd0eedd1add1d58a','6afda7bbfd0eeddd85d1dafd','6afda7bbfd0eeda0b1d1dafc','6afda7bbfd0eedefd2d1dafb','6afda7bbfd0eed8455d1dafa','6afda594fd0eed7ca7d1d588','6afda594fd0eed3303d1d587','6afda594fd0eedf218d1d589'];
+          
+          const results=Array(10).fill(null), seen=new Set();
+          let ok=0;
+          function curl(args,input){
+           const exe=process.platform==='win32'?process.env.SystemRoot+'\\System32\\curl.exe':'curl';
+           return execFileSync(exe,['-q','-fsSL','--proto','=https','--connect-timeout','10','--max-time','35','--max-filesize','5000000',...args],{encoding:'utf8',input,maxBuffer:6000000});
+          }
+          for(const league of leagues){
+           try{
+            const data=JSON.parse(curl(['https://api-mf.rfs.ru/client/matchescarousel/'+league]));
+            if(!Array.isArray(data.recent)||!Array.isArray(data.upcoming))throw Error('Missing calendar');
+            for(const kind of ['upcoming','live','recent']){
+             for(const game of data[kind]||[]){
+              const i=fixtures.indexOf(game._id);
+              if(i<0)continue;
+              seen.add(i);
+              if(kind!=='recent'||game.live!==false||!game.score?.full)continue;
+              const g=[game.score.full.home,game.score.full.away];
+              if(g.every(n=>Number.isInteger(n)&&n>=0&&n<100))results[i]=g;
+             }
+            }
+            ok++;
+           }catch{console.error('League unavailable: '+league)}
+          }
+          const at=Date.now();
+          console.log(new Date(at).toISOString(),{ok,matched:seen.size,finished:results.filter(Boolean).length});
+          if(!ok||!seen.size)process.exit(1);
+          const body=JSON.stringify({at,ok,results});
+          require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'report='+body+'\n');
+          NODE
+  report:
+    needs: fetch
+    if: needs.fetch.outputs.report != ''
+    name: scores5 ${{ needs.fetch.outputs.report }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo "Results available"
