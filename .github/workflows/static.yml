@@ -3,8 +3,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '7 */3 * * *'
+    - cron: '7 1,2,4,5,7,8,10,11,13,14,16,17,19,20,22,23 * * *'
+    - cron: '22,37,52 * * * *'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -13,21 +17,51 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+        with:
+          ref: main
       - name: Prepare site
         run: |
           mkdir public
           for file in site-{0..3}.zip; do
-            unzip -q "$file" -d public || exit 1
+            unzip -q "$file" -d public
           done
           test -f public/index.html
+          if test -d feeds; then cp -r feeds/. public/; fi
+      - name: Refresh public data
+        id: sync
+        env:
+          NEWS: ${{ github.event.schedule == '7 */3 * * *' || github.event_name != 'schedule' }}
+        run: |
+          unzip -q sync.zip -d runner
+          mkdir -p feeds/lfl feeds/video
+          if ! test -f feeds/calendar.json; then cp public/calendar.json feeds/calendar.json; fi
+          for f in video/matches.json lfl/news.json; do
+            if ! test -f "feeds/$f"; then cp "public/$f" "feeds/$f"; fi
+          done
+          args=()
+          if test "$NEWS" = true; then args+=(--news); fi
+          (cd feeds && node ../runner/tools/feeds.cjs "${args[@]}") || echo 'partial=yes' >> "$GITHUB_OUTPUT"
+          git add feeds/calendar.json feeds/video/matches.json feeds/lfl/news.json 2>/dev/null || git add feeds
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Update LFL public data'
+            git push origin HEAD:main
+            echo 'changed=yes' >> "$GITHUB_OUTPUT"
+          fi
+          cp -r feeds/. public/
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'yes'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'yes'
         with:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'yes'
+      - if: steps.sync.outputs.partial == 'yes'
+        run: exit 1
