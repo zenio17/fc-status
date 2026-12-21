@@ -1,0 +1,1499 @@
+{
+  "6afda594fd0eed81e6d1d5a1": {
+    "id": "6afda594fd0eed81e6d1d5a1",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Квант-Колодезный",
+    "away": "Торпедо Рамонь",
+    "date": "2026-12-26",
+    "time": "16:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda594fd0eed6d96d1d59e": {
+    "id": "6afda594fd0eed6d96d1d59e",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "ВГУ",
+    "away": "Химик НУ",
+    "date": "2026-12-26",
+    "time": "20:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda594fd0eed14e1d1d5a2": {
+    "id": "6afda594fd0eed14e1d1d5a2",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "HALFBACK",
+    "away": "ПерфоГрад",
+    "date": "2026-12-27",
+    "time": "14:30",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda594fd0eedcab9d1d5a0": {
+    "id": "6afda594fd0eedcab9d1d5a0",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Статус",
+    "away": "Донбасс",
+    "date": "2026-12-27",
+    "time": "19:30",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda594fd0eed57a0d1d59f": {
+    "id": "6afda594fd0eed57a0d1d59f",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Продмаркет",
+    "away": "Воронеж-оил",
+    "date": "2026-12-27",
+    "time": "20:30",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda594fd0eedf218d1d589": {
+    "id": "6afda594fd0eedf218d1d589",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Химик НУ",
+    "away": "ПерфоГрад",
+    "date": "2026-12-20",
+    "time": "20:30",
+    "round": "5 тур",
+    "score": [
+      0,
+      8
+    ]
+  },
+  "6afda594fd0eed3303d1d587": {
+    "id": "6afda594fd0eed3303d1d587",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Торпедо Рамонь",
+    "away": "Продмаркет",
+    "date": "2026-12-20",
+    "time": "19:30",
+    "round": "5 тур",
+    "score": [
+      1,
+      2
+    ]
+  },
+  "6afda594fd0eed7ca7d1d588": {
+    "id": "6afda594fd0eed7ca7d1d588",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Статус",
+    "away": "HALFBACK",
+    "date": "2026-12-20",
+    "time": "18:30",
+    "round": "5 тур",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "6afda594fd0eedd1add1d58a": {
+    "id": "6afda594fd0eedd1add1d58a",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Донбасс",
+    "away": "Воронеж-оил",
+    "date": "2026-12-19",
+    "time": "17:00",
+    "round": "5 тур",
+    "score": [
+      1,
+      1
+    ]
+  },
+  "6afda594fd0eed2bacd1d586": {
+    "id": "6afda594fd0eed2bacd1d586",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "ВГУ",
+    "away": "Квант-Колодезный",
+    "date": "2026-12-19",
+    "time": "16:00",
+    "round": "5 тур",
+    "score": [
+      3,
+      2
+    ]
+  },
+  "6afda594fd0eedf2e0d1d563": {
+    "id": "6afda594fd0eedf2e0d1d563",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Продмаркет",
+    "away": "HALFBACK",
+    "date": "2026-12-13",
+    "time": "21:30",
+    "round": "4 тур",
+    "score": [
+      8,
+      1
+    ]
+  },
+  "6afda594fd0eed59e0d1d566": {
+    "id": "6afda594fd0eed59e0d1d566",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Торпедо Рамонь",
+    "away": "Донбасс",
+    "date": "2026-12-13",
+    "time": "20:30",
+    "round": "4 тур",
+    "score": [
+      4,
+      0
+    ]
+  },
+  "6afda594fd0eed0557d1d564": {
+    "id": "6afda594fd0eed0557d1d564",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Статус",
+    "away": "Химик НУ",
+    "date": "2026-12-13",
+    "time": "19:30",
+    "round": "4 тур",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "6afda594fd0eed52f8d1d562": {
+    "id": "6afda594fd0eed52f8d1d562",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "ПерфоГрад",
+    "away": "ВГУ",
+    "date": "2026-12-12",
+    "time": "16:00",
+    "round": "4 тур",
+    "score": [
+      1,
+      1
+    ]
+  },
+  "6afda594fd0eedeb1ad1d565": {
+    "id": "6afda594fd0eedeb1ad1d565",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Квант-Колодезный",
+    "away": "Воронеж-оил",
+    "date": "2026-12-12",
+    "time": "15:00",
+    "round": "4 тур",
+    "score": [
+      2,
+      0
+    ]
+  },
+  "6afda594fd0eedbb89d1d558": {
+    "id": "6afda594fd0eedbb89d1d558",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Торпедо Рамонь",
+    "away": "Статус",
+    "date": "2026-12-06",
+    "time": "20:30",
+    "round": "3 тур",
+    "score": [
+      3,
+      3
+    ]
+  },
+  "6afda594fd0eedafc5d1d557": {
+    "id": "6afda594fd0eedafc5d1d557",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Продмаркет",
+    "away": "Химик НУ",
+    "date": "2026-12-06",
+    "time": "19:30",
+    "round": "3 тур",
+    "score": [
+      7,
+      1
+    ]
+  },
+  "6afda594fd0eed74d8d1d55a": {
+    "id": "6afda594fd0eed74d8d1d55a",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Воронеж-оил",
+    "away": "HALFBACK",
+    "date": "2026-12-05",
+    "time": "17:00",
+    "round": "3 тур",
+    "score": [
+      1,
+      2
+    ]
+  },
+  "6afda594fd0eed959fd1d559": {
+    "id": "6afda594fd0eed959fd1d559",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "ПерфоГрад",
+    "away": "Квант-Колодезный",
+    "date": "2026-12-05",
+    "time": "16:00",
+    "round": "3 тур",
+    "score": [
+      4,
+      1
+    ]
+  },
+  "6afda594fd0eed856fd1d556": {
+    "id": "6afda594fd0eed856fd1d556",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "ВГУ",
+    "away": "Донбасс",
+    "date": "2026-12-05",
+    "time": "15:00",
+    "round": "3 тур",
+    "score": [
+      2,
+      1
+    ]
+  },
+  "6afda5d8fd0eededefd1d693": {
+    "id": "6afda5d8fd0eededefd1d693",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Продмаркет",
+    "away": "ВГУ",
+    "date": "2026-11-29",
+    "time": "18:00",
+    "round": "2 тур",
+    "score": [
+      5,
+      1
+    ]
+  },
+  "6afda5d8fd0eed63bcd1d695": {
+    "id": "6afda5d8fd0eed63bcd1d695",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Квант-Колодезный",
+    "away": "HALFBACK",
+    "date": "2026-11-28",
+    "time": "21:01",
+    "round": "2 тур",
+    "score": [
+      2,
+      4
+    ]
+  },
+  "6afda5d8fd0eed2032d1d696": {
+    "id": "6afda5d8fd0eed2032d1d696",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Химик НУ",
+    "away": "Торпедо Рамонь",
+    "date": "2026-11-28",
+    "time": "20:00",
+    "round": "2 тур",
+    "score": [
+      1,
+      4
+    ]
+  },
+  "6afda5d8fd0eedfb08d1d694": {
+    "id": "6afda5d8fd0eedfb08d1d694",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Статус",
+    "away": "Воронеж-оил",
+    "date": "2026-11-28",
+    "time": "17:00",
+    "round": "2 тур",
+    "score": [
+      3,
+      0
+    ]
+  },
+  "6afda5d8fd0eed3838d1d697": {
+    "id": "6afda5d8fd0eed3838d1d697",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "ПерфоГрад",
+    "away": "Донбасс",
+    "date": "2026-11-28",
+    "time": "16:00",
+    "round": "2 тур",
+    "score": [
+      7,
+      1
+    ]
+  },
+  "6afda583e05ee0357e6b6314": {
+    "id": "6afda583e05ee0357e6b6314",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Продмаркет",
+    "away": "Донбасс",
+    "date": "2026-11-22",
+    "time": "19:00",
+    "round": "1 тур",
+    "score": [
+      4,
+      2
+    ]
+  },
+  "6afda583e05ee066896b6315": {
+    "id": "6afda583e05ee066896b6315",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "HALFBACK",
+    "away": "Торпедо Рамонь",
+    "date": "2026-11-22",
+    "time": "18:00",
+    "round": "1 тур",
+    "score": [
+      4,
+      4
+    ]
+  },
+  "6afda583e05ee059d56b6316": {
+    "id": "6afda583e05ee059d56b6316",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Квант-Колодезный",
+    "away": "Химик НУ",
+    "date": "2026-11-22",
+    "time": "17:00",
+    "round": "1 тур",
+    "score": [
+      3,
+      3
+    ]
+  },
+  "6afda583e05ee07b756b6312": {
+    "id": "6afda583e05ee07b756b6312",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "ПерфоГрад",
+    "away": "Воронеж-оил",
+    "date": "2026-11-21",
+    "time": "16:00",
+    "round": "1 тур",
+    "score": [
+      7,
+      0
+    ]
+  },
+  "6afda583e05ee06ffc6b6313": {
+    "id": "6afda583e05ee06ffc6b6313",
+    "league": "6afd935403721f19b2ba1c05",
+    "title": "Суперлига",
+    "team": 0,
+    "home": "Статус",
+    "away": "ВГУ",
+    "date": "2026-11-21",
+    "time": "15:00",
+    "round": "1 тур",
+    "score": [
+      6,
+      1
+    ]
+  },
+  "6afda7bbfd0eed1c41d1daee": {
+    "id": "6afda7bbfd0eed1c41d1daee",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "ФК Рускон",
+    "away": "Сокол",
+    "date": "2026-12-26",
+    "time": "15:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda7bbfd0eed29f4d1daef": {
+    "id": "6afda7bbfd0eed29f4d1daef",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Базис",
+    "away": "Труд",
+    "date": "2026-12-26",
+    "time": "17:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda7bbfd0eed486dd1daf0": {
+    "id": "6afda7bbfd0eed486dd1daf0",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Old School",
+    "away": "Коршево",
+    "date": "2026-12-26",
+    "time": "19:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda7bbfd0eedb8f6d1daf2": {
+    "id": "6afda7bbfd0eedb8f6d1daf2",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Статус-2",
+    "away": "Электросила",
+    "date": "2026-12-27",
+    "time": "15:30",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda7bbfd0eedefd2d1dafb": {
+    "id": "6afda7bbfd0eedefd2d1dafb",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Амбассадор",
+    "away": "Базис",
+    "date": "2026-12-20",
+    "time": "14:30",
+    "round": "5 тур",
+    "score": [
+      4,
+      3
+    ]
+  },
+  "6afda7bbfd0eeda0b1d1dafc": {
+    "id": "6afda7bbfd0eeda0b1d1dafc",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Коршево",
+    "away": "Труд",
+    "date": "2026-12-20",
+    "time": "13:00",
+    "round": "5 тур",
+    "score": [
+      3,
+      5
+    ]
+  },
+  "6afda7bbfd0eed8455d1dafa": {
+    "id": "6afda7bbfd0eed8455d1dafa",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Статус-2",
+    "away": "ФК Рускон",
+    "date": "2026-12-19",
+    "time": "22:00",
+    "round": "5 тур",
+    "score": [
+      3,
+      1
+    ]
+  },
+  "6afda7bbfd0eeddd85d1dafd": {
+    "id": "6afda7bbfd0eeddd85d1dafd",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Old School",
+    "away": "Электросила",
+    "date": "2026-12-19",
+    "time": "18:00",
+    "round": "5 тур",
+    "score": [
+      2,
+      1
+    ]
+  },
+  "6afda7bbfd0eede02ed1dafe": {
+    "id": "6afda7bbfd0eede02ed1dafe",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Ведуга",
+    "away": "Сокол",
+    "date": "2026-12-19",
+    "time": "15:00",
+    "round": "5 тур",
+    "score": [
+      3,
+      2
+    ]
+  },
+  "6afda7bbfd0eedbadcd1dad9": {
+    "id": "6afda7bbfd0eedbadcd1dad9",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Сокол",
+    "away": "Амбассадор",
+    "date": "2026-12-12",
+    "time": "18:00",
+    "round": "4 тур",
+    "score": [
+      3,
+      0
+    ]
+  },
+  "6afda7bbfd0eed0279d1dad7": {
+    "id": "6afda7bbfd0eed0279d1dad7",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Статус-2",
+    "away": "Базис",
+    "date": "2026-12-12",
+    "time": "17:00",
+    "round": "4 тур",
+    "score": [
+      0,
+      5
+    ]
+  },
+  "6afda7bbfd0eed2cf7d1dad8": {
+    "id": "6afda7bbfd0eed2cf7d1dad8",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Old School",
+    "away": "Труд",
+    "date": "2026-12-12",
+    "time": "14:00",
+    "round": "4 тур",
+    "score": [
+      5,
+      2
+    ]
+  },
+  "6afda7bbfd0eed78f2d1dad6": {
+    "id": "6afda7bbfd0eed78f2d1dad6",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "ФК Рускон",
+    "away": "Коршево",
+    "date": "2026-12-12",
+    "time": "13:00",
+    "round": "4 тур",
+    "score": [
+      4,
+      6
+    ]
+  },
+  "6afda7bbfd0eed68ddd1dada": {
+    "id": "6afda7bbfd0eed68ddd1dada",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Ведуга",
+    "away": "Электросила",
+    "date": "2026-12-12",
+    "time": "12:00",
+    "round": "4 тур",
+    "score": [
+      0,
+      2
+    ]
+  },
+  "6afda7bbfd0eedc3d2d1dacb": {
+    "id": "6afda7bbfd0eedc3d2d1dacb",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Коршево",
+    "away": "Базис",
+    "date": "2026-12-06",
+    "time": "18:30",
+    "round": "3 тур",
+    "score": [
+      2,
+      3
+    ]
+  },
+  "6afda7bbfd0eed38efd1dacc": {
+    "id": "6afda7bbfd0eed38efd1dacc",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Труд",
+    "away": "Статус-2",
+    "date": "2026-12-06",
+    "time": "15:30",
+    "round": "3 тур",
+    "score": [
+      1,
+      6
+    ]
+  },
+  "6afda7bbfd0eedd59dd1dacd": {
+    "id": "6afda7bbfd0eedd59dd1dacd",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Old School",
+    "away": "Амбассадор",
+    "date": "2026-12-05",
+    "time": "18:00",
+    "round": "3 тур",
+    "score": [
+      6,
+      1
+    ]
+  },
+  "6afda7bbfd0eed51d7d1daca": {
+    "id": "6afda7bbfd0eed51d7d1daca",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "ФК Рускон",
+    "away": "Ведуга",
+    "date": "2026-12-05",
+    "time": "14:00",
+    "round": "3 тур",
+    "score": [
+      3,
+      2
+    ]
+  },
+  "6afda7bbfd0eed8d92d1db07": {
+    "id": "6afda7bbfd0eed8d92d1db07",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Электросила",
+    "away": "Труд",
+    "date": "2026-11-29",
+    "time": "20:00",
+    "round": "2 тур",
+    "score": [
+      5,
+      0
+    ]
+  },
+  "6afda7bbfd0eedd1fcd1db0a": {
+    "id": "6afda7bbfd0eedd1fcd1db0a",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Коршево",
+    "away": "Ведуга",
+    "date": "2026-11-29",
+    "time": "19:00",
+    "round": "2 тур",
+    "score": [
+      3,
+      2
+    ]
+  },
+  "6afda7bbfd0eedaf93d1db09": {
+    "id": "6afda7bbfd0eedaf93d1db09",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Амбассадор",
+    "away": "Статус-2",
+    "date": "2026-11-29",
+    "time": "17:00",
+    "round": "2 тур",
+    "score": [
+      4,
+      5
+    ]
+  },
+  "6afda7bbfd0eed094dd1db06": {
+    "id": "6afda7bbfd0eed094dd1db06",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "ФК Рускон",
+    "away": "Базис",
+    "date": "2026-11-28",
+    "time": "18:00",
+    "round": "2 тур",
+    "score": [
+      4,
+      3
+    ]
+  },
+  "6afda795e05ee052a76b663f": {
+    "id": "6afda795e05ee052a76b663f",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Статус-2",
+    "away": "Коршево",
+    "date": "2026-11-22",
+    "time": "16:00",
+    "round": "1 тур",
+    "score": [
+      3,
+      1
+    ]
+  },
+  "6afda795e05ee072a16b6641": {
+    "id": "6afda795e05ee072a16b6641",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Амбассадор",
+    "away": "Электросила",
+    "date": "2026-11-21",
+    "time": "18:00",
+    "round": "1 тур",
+    "score": [
+      0,
+      2
+    ]
+  },
+  "6afda795e05ee0e15a6b663e": {
+    "id": "6afda795e05ee0e15a6b663e",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Old School",
+    "away": "Ведуга",
+    "date": "2026-11-21",
+    "time": "17:00",
+    "round": "1 тур",
+    "score": [
+      4,
+      1
+    ]
+  },
+  "6afda989e05ee0e4946b6d20": {
+    "id": "6afda989e05ee0e4946b6d20",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Новая легенда",
+    "away": "РДС",
+    "date": "2026-12-26",
+    "time": "10:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda989e05ee044886b6d1c": {
+    "id": "6afda989e05ee044886b6d1c",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "АгроТехМаш",
+    "away": "Котоffeй",
+    "date": "2026-12-26",
+    "time": "11:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda989e05ee08a136b6d1e": {
+    "id": "6afda989e05ee08a136b6d1e",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "МИКА",
+    "away": "Кондитерский Дом Восток",
+    "date": "2026-12-26",
+    "time": "22:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda989e05ee024896b6d12": {
+    "id": "6afda989e05ee024896b6d12",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "МИКА",
+    "away": "АгроТехМаш",
+    "date": "2026-12-20",
+    "time": "22:30",
+    "round": "5 тур",
+    "score": [
+      7,
+      2
+    ]
+  },
+  "6afda989e05ee0241d6b6d10": {
+    "id": "6afda989e05ee0241d6b6d10",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Νικα",
+    "away": "Котоffeй",
+    "date": "2026-12-19",
+    "time": "21:00",
+    "round": "5 тур",
+    "score": [
+      3,
+      1
+    ]
+  },
+  "6afda989e05ee0f90d6b6d13": {
+    "id": "6afda989e05ee0f90d6b6d13",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Новая легенда",
+    "away": "ВНПЗ Куб",
+    "date": "2026-12-19",
+    "time": "12:00",
+    "round": "5 тур",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "6afda989e05ee0606f6b6d14": {
+    "id": "6afda989e05ee0606f6b6d14",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Кондитерский Дом Восток",
+    "away": "РДС",
+    "date": "2026-12-18",
+    "time": "21:30",
+    "round": "5 тур",
+    "score": [
+      6,
+      2
+    ]
+  },
+  "6afda989e05ee04f4f6b6d05": {
+    "id": "6afda989e05ee04f4f6b6d05",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Νικα",
+    "away": "АгроТехМаш",
+    "date": "2026-12-13",
+    "time": "13:30",
+    "round": "4 тур",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "6afda989e05ee0b6e16b6d06": {
+    "id": "6afda989e05ee0b6e16b6d06",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "РДС",
+    "away": "Фантом",
+    "date": "2026-12-13",
+    "time": "12:30",
+    "round": "4 тур",
+    "score": [
+      3,
+      1
+    ]
+  },
+  "6afda989e05ee011ca6b6d07": {
+    "id": "6afda989e05ee011ca6b6d07",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "МИКА",
+    "away": "ЭФКО",
+    "date": "2026-12-12",
+    "time": "22:00",
+    "round": "4 тур",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "6afda989e05ee05fb86b6d04": {
+    "id": "6afda989e05ee05fb86b6d04",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Котоffeй",
+    "away": "Новая легенда",
+    "date": "2026-12-12",
+    "time": "11:00",
+    "round": "4 тур",
+    "score": [
+      6,
+      1
+    ]
+  },
+  "6afda989e05ee0459f6b6cfc": {
+    "id": "6afda989e05ee0459f6b6cfc",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Новая легенда",
+    "away": "ЭФКО",
+    "date": "2026-12-06",
+    "time": "14:30",
+    "round": "3 тур",
+    "score": [
+      5,
+      1
+    ]
+  },
+  "6afda989e05ee051686b6cfa": {
+    "id": "6afda989e05ee051686b6cfa",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Фантом",
+    "away": "МИКА",
+    "date": "2026-12-05",
+    "time": "22:00",
+    "round": "3 тур",
+    "score": [
+      3,
+      1
+    ]
+  },
+  "6afda989e05ee073416b6cf9": {
+    "id": "6afda989e05ee073416b6cf9",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Νικα",
+    "away": "Кондитерский Дом Восток",
+    "date": "2026-12-05",
+    "time": "21:00",
+    "round": "3 тур",
+    "score": [
+      3,
+      2
+    ]
+  },
+  "6afda989e05ee040116b6cf8": {
+    "id": "6afda989e05ee040116b6cf8",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "ВНПЗ Куб",
+    "away": "Котоffeй",
+    "date": "2026-12-05",
+    "time": "13:00",
+    "round": "3 тур",
+    "score": [
+      5,
+      8
+    ]
+  },
+  "6afda989e05ee08a536b6cfb": {
+    "id": "6afda989e05ee08a536b6cfb",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "РДС",
+    "away": "АгроТехМаш",
+    "date": "2026-12-05",
+    "time": "12:00",
+    "round": "3 тур",
+    "score": [
+      4,
+      1
+    ]
+  },
+  "6afda989e05ee0846e6b6cee": {
+    "id": "6afda989e05ee0846e6b6cee",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "ВНПЗ Куб",
+    "away": "МИКА",
+    "date": "2026-11-29",
+    "time": "22:00",
+    "round": "2 тур",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "6afda989e05ee0d8ef6b6ced": {
+    "id": "6afda989e05ee0d8ef6b6ced",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "РДС",
+    "away": "Νικα",
+    "date": "2026-11-29",
+    "time": "16:00",
+    "round": "2 тур",
+    "score": [
+      2,
+      4
+    ]
+  },
+  "6afda989e05ee0ddc06b6cec": {
+    "id": "6afda989e05ee0ddc06b6cec",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Котоffeй",
+    "away": "Фантом",
+    "date": "2026-11-28",
+    "time": "19:00",
+    "round": "2 тур",
+    "score": [
+      0,
+      3
+    ]
+  },
+  "6afda989e05ee03fac6b6cf0": {
+    "id": "6afda989e05ee03fac6b6cf0",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Новая легенда",
+    "away": "Кондитерский Дом Восток",
+    "date": "2026-11-28",
+    "time": "19:00",
+    "round": "2 тур",
+    "score": [
+      3,
+      1
+    ]
+  },
+  "6afda987fd0eeddbefd1e15a": {
+    "id": "6afda987fd0eeddbefd1e15a",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Котоffeй",
+    "away": "ЭФКО",
+    "date": "2026-11-22",
+    "time": "22:00",
+    "round": "1 тур",
+    "score": [
+      0,
+      2
+    ]
+  },
+  "6afda987fd0eed295bd1e157": {
+    "id": "6afda987fd0eed295bd1e157",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Νικα",
+    "away": "МИКА",
+    "date": "2026-11-21",
+    "time": "21:00",
+    "round": "1 тур",
+    "score": [
+      1,
+      2
+    ]
+  },
+  "6afda987fd0eede58cd1e15b": {
+    "id": "6afda987fd0eede58cd1e15b",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Фантом",
+    "away": "Кондитерский Дом Восток",
+    "date": "2026-11-21",
+    "time": "14:00",
+    "round": "1 тур",
+    "score": [
+      4,
+      2
+    ]
+  },
+  "6b294b8a19dbd6b06f8f51d8": {
+    "id": "6b294b8a19dbd6b06f8f51d8",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Труд 09",
+    "away": "Молодые атомщики",
+    "date": "2026-12-26",
+    "time": "14:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6b294b8a19dbd67aec8f51da": {
+    "id": "6b294b8a19dbd67aec8f51da",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Глинозем",
+    "away": "Сити-Центр",
+    "date": "2026-12-26",
+    "time": "22:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6b294b8a19dbd631228f51d7": {
+    "id": "6b294b8a19dbd631228f51d7",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "ГК «ПСВ»",
+    "away": "Vip men's",
+    "date": "2026-12-27",
+    "time": "11:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6b294b8a19dbd6dcdc8f51d9": {
+    "id": "6b294b8a19dbd6dcdc8f51d9",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Арарат",
+    "away": "FK. K-STROI SITY",
+    "date": "2026-12-27",
+    "time": "13:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6b1fe923010e9b464dc17032": {
+    "id": "6b1fe923010e9b464dc17032",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "FC OldBoy",
+    "away": "Арарат",
+    "date": "2026-12-20",
+    "time": "21:30",
+    "round": "5 тур",
+    "score": [
+      5,
+      1
+    ]
+  },
+  "6b1fe923010e9b3143c17035": {
+    "id": "6b1fe923010e9b3143c17035",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Оптимус",
+    "away": "Глинозем",
+    "date": "2026-12-20",
+    "time": "16:30",
+    "round": "5 тур",
+    "score": [
+      2,
+      4
+    ]
+  },
+  "6b1fe923010e9b3c17c17034": {
+    "id": "6b1fe923010e9b3c17c17034",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "FK. K-STROI SITY",
+    "away": "Труд 09",
+    "date": "2026-12-20",
+    "time": "12:00",
+    "round": "5 тур",
+    "score": [
+      0,
+      0
+    ]
+  },
+  "6b1fe923010e9b8493c17031": {
+    "id": "6b1fe923010e9b8493c17031",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Молодые атомщики",
+    "away": "ГК «ПСВ»",
+    "date": "2026-12-20",
+    "time": "10:00",
+    "round": "5 тур",
+    "score": [
+      2,
+      3
+    ]
+  },
+  "6b1fe923010e9b5769c17033": {
+    "id": "6b1fe923010e9b5769c17033",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Vip men's",
+    "away": "Баланс",
+    "date": "2026-12-19",
+    "time": "19:00",
+    "round": "5 тур",
+    "score": [
+      2,
+      13
+    ]
+  },
+  "6b1544f506585c00d05b2dc8": {
+    "id": "6b1544f506585c00d05b2dc8",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "FC OldBoy",
+    "away": "Оптимус",
+    "date": "2026-12-13",
+    "time": "16:30",
+    "round": "4 тур",
+    "score": [
+      3,
+      3
+    ]
+  },
+  "6b1544f506585c78235b2dc7": {
+    "id": "6b1544f506585c78235b2dc7",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "ГК «ПСВ»",
+    "away": "Арарат",
+    "date": "2026-12-13",
+    "time": "11:30",
+    "round": "4 тур",
+    "score": [
+      2,
+      1
+    ]
+  },
+  "6b1544f506585c3c725b2dc5": {
+    "id": "6b1544f506585c3c725b2dc5",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Баланс",
+    "away": "Сити-Центр",
+    "date": "2026-12-13",
+    "time": "10:30",
+    "round": "4 тур",
+    "score": [
+      2,
+      3
+    ]
+  },
+  "6b1544f506585c11915b2dc4": {
+    "id": "6b1544f506585c11915b2dc4",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Vip men's",
+    "away": "FK. K-STROI SITY",
+    "date": "2026-12-13",
+    "time": "09:30",
+    "round": "4 тур",
+    "score": [
+      1,
+      8
+    ]
+  },
+  "6b1544f506585c9f785b2dc6": {
+    "id": "6b1544f506585c9f785b2dc6",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Глинозем",
+    "away": "Молодые атомщики",
+    "date": "2026-12-12",
+    "time": "20:00",
+    "round": "4 тур",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "6b0ee4509b343309dc0479ef": {
+    "id": "6b0ee4509b343309dc0479ef",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Сити-Центр",
+    "away": "FC OldBoy",
+    "date": "2026-12-06",
+    "time": "22:30",
+    "round": "3 тур",
+    "score": [
+      2,
+      6
+    ]
+  },
+  "6b0ee4509b3433145a0479ee": {
+    "id": "6b0ee4509b3433145a0479ee",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Оптимус",
+    "away": "Арарат",
+    "date": "2026-12-06",
+    "time": "16:30",
+    "round": "3 тур",
+    "score": [
+      7,
+      2
+    ]
+  },
+  "6b0ee4509b343362310479ec": {
+    "id": "6b0ee4509b343362310479ec",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "FK. K-STROI SITY",
+    "away": "Баланс",
+    "date": "2026-12-06",
+    "time": "09:30",
+    "round": "3 тур",
+    "score": [
+      3,
+      7
+    ]
+  },
+  "6b0ee4509b3433d9df0479ed": {
+    "id": "6b0ee4509b3433d9df0479ed",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Труд 09",
+    "away": "ГК «ПСВ»",
+    "date": "2026-12-05",
+    "time": "17:00",
+    "round": "3 тур",
+    "score": [
+      1,
+      3
+    ]
+  },
+  "6b070367d0361e3eb6ded02c": {
+    "id": "6b070367d0361e3eb6ded02c",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Баланс",
+    "away": "Молодые атомщики",
+    "date": "2026-11-29",
+    "time": "18:00",
+    "round": "2 тур",
+    "score": [
+      3,
+      0
+    ]
+  },
+  "6b070367d0361e4407ded02e": {
+    "id": "6b070367d0361e4407ded02e",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Труд 09",
+    "away": "Оптимус",
+    "date": "2026-11-29",
+    "time": "14:00",
+    "round": "2 тур",
+    "score": [
+      1,
+      2
+    ]
+  },
+  "6b070367d0361e2c4aded02d": {
+    "id": "6b070367d0361e2c4aded02d",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "ГК «ПСВ»",
+    "away": "Сити-Центр",
+    "date": "2026-11-28",
+    "time": "22:01",
+    "round": "2 тур",
+    "score": [
+      4,
+      3
+    ]
+  },
+  "6b070367d0361e6477ded02b": {
+    "id": "6b070367d0361e6477ded02b",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Глинозем",
+    "away": "FK. K-STROI SITY",
+    "date": "2026-11-28",
+    "time": "21:00",
+    "round": "2 тур",
+    "score": [
+      7,
+      1
+    ]
+  },
+  "6b07029f4642ae155fe9ac83": {
+    "id": "6b07029f4642ae155fe9ac83",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Сити-Центр",
+    "away": "Труд 09",
+    "date": "2026-11-22",
+    "time": "14:00",
+    "round": "1 тур",
+    "score": [
+      1,
+      3
+    ]
+  },
+  "6b07029f4642ae579ce9ac82": {
+    "id": "6b07029f4642ae579ce9ac82",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Арарат",
+    "away": "Баланс",
+    "date": "2026-11-21",
+    "time": "22:00",
+    "round": "1 тур",
+    "score": [
+      1,
+      2
+    ]
+  },
+  "6b07029f4642aeb528e9ac81": {
+    "id": "6b07029f4642aeb528e9ac81",
+    "league": "6afd936a9be3ce3c8ced9214",
+    "title": "Третья лига",
+    "team": 3,
+    "home": "Молодые атомщики",
+    "away": "FK. K-STROI SITY",
+    "date": "2026-11-21",
+    "time": "20:00",
+    "round": "1 тур",
+    "score": [
+      3,
+      0
+    ]
+  }
+}

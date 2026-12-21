@@ -1,0 +1,105 @@
+{
+  "updated": 1797876608772,
+  "items": [
+    {
+      "team": 0,
+      "match": "6afda594fd0eed7ca7d1d588",
+      "video": "ffa8a741b21fb60f762894da71c6db36",
+      "date": "2026-12-20",
+      "round": "5 тур",
+      "home": "Статус",
+      "away": "HALFBACK",
+      "score": "2:2"
+    },
+    {
+      "team": 1,
+      "match": "6afda7bbfd0eed8455d1dafa",
+      "video": "3cbfd2b673ee6e95cb930364a6ef4f13",
+      "date": "2026-12-19",
+      "round": "5 тур",
+      "home": "Статус-2",
+      "away": "ФК Рускон",
+      "score": "3:1"
+    },
+    {
+      "team": 0,
+      "match": "6afda594fd0eed0557d1d564",
+      "video": "b285c562074e49d4ba13f52e954d9921",
+      "date": "2026-12-13",
+      "round": "4 тур",
+      "home": "Статус",
+      "away": "Химик НУ",
+      "score": "2:2"
+    },
+    {
+      "team": 1,
+      "match": "6afda7bbfd0eed0279d1dad7",
+      "video": "a6a292cdc4a8977cf0ea0899ae5b353d",
+      "date": "2026-12-12",
+      "round": "4 тур",
+      "home": "Статус-2",
+      "away": "Базис",
+      "score": "0:5"
+    },
+    {
+      "team": 0,
+      "match": "6afda594fd0eedbb89d1d558",
+      "video": "e1def826e522ff9b811cc6698f825480",
+      "date": "2026-12-06",
+      "round": "3 тур",
+      "home": "Торпедо Рамонь",
+      "away": "Статус",
+      "score": "3:3"
+    },
+    {
+      "team": 1,
+      "match": "6afda7bbfd0eed38efd1dacc",
+      "video": "8622c4d91feb04d65a673b15d9d1db3b",
+      "date": "2026-12-06",
+      "round": "3 тур",
+      "home": "Труд",
+      "away": "Статус-2",
+      "score": "1:6"
+    },
+    {
+      "team": 1,
+      "match": "6afda7bbfd0eedaf93d1db09",
+      "video": "d787272a142378c12f5f8e6507ee26dc",
+      "date": "2026-11-29",
+      "round": "2 тур",
+      "home": "Амбассадор",
+      "away": "Статус-2",
+      "score": "4:5"
+    },
+    {
+      "team": 0,
+      "match": "6afda5d8fd0eedfb08d1d694",
+      "video": "fe0ef979b8ffd3a83c144b1463a4c09b",
+      "date": "2026-11-28",
+      "round": "2 тур",
+      "home": "Статус",
+      "away": "Воронеж-оил",
+      "score": "3:0"
+    },
+    {
+      "team": 1,
+      "match": "6afda795e05ee052a76b663f",
+      "video": "cb3419d41606e7117f1c6ef22a54a050",
+      "date": "2026-11-22",
+      "round": "1 тур",
+      "home": "Статус-2",
+      "away": "Коршево",
+      "score": "3:1"
+    },
+    {
+      "team": 0,
+      "match": "6afda583e05ee06ffc6b6313",
+      "video": "5d9564bb39a85fe9bd971d57c07c7c55",
+      "date": "2026-11-21",
+      "round": "1 тур",
+      "home": "Статус",
+      "away": "ВГУ",
+      "score": "6:1"
+    }
+  ]
+}
