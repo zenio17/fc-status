@@ -1,6 +1,12 @@
 {
-  "updated": 1797953524105,
+  "updated": 1797966667228,
   "items": [
+    {
+      "code": "den_rozhdeniya_aliny_bobinoy",
+      "title": "🎉 ДЕНЬ РОЖДЕНИЯ АЛИНЫ БОБИНОЙ!",
+      "date": "2026-12-22",
+      "cover": "https://sun9-85.userapi.com/s/v1/ig2/N07hWTeBfzjXIVL5HACuOTJANI3TVjcGoUPVJzl67LF4BBFN9mMJyVSE5kC-HY9E9nharnVlVtgysw2_oVCB9L-m.jpg?quality=95&crop=0,0,2560,2560&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu"
+    },
     {
       "code": "fk_vepi_staryy_oskol__uchastnik_novogodnego_kubka_lfl_2027_starye_znakomye_vozvraschayutsya",
       "title": "❄️ ФК ВЭПИ (СТАРЫЙ ОСКОЛ) — УЧАСТНИК НОВОГОДНЕГО КУБКА ЛФЛ 2027 ⚽Старые знакомые возвращаются!",
@@ -228,12 +234,6 @@
       "title": "⚽️ Лучший гол ноября 6х6.",
       "date": "2026-12-07",
       "cover": "https://hb.ru-msk.vkcloud-storage.ru/attachs23-vmf/attachments/1ba6f676-5bc6-4ed4-97ba-41a6f13321d6.jpeg"
-    },
-    {
-      "code": "luchshiy_seyv_noyabrya_6h6",
-      "title": "👐️ Лучший сейв ноября 6х6.",
-      "date": "2026-12-07",
-      "cover": "https://hb.ru-msk.vkcloud-storage.ru/attachs23-vmf/attachments/f684fbab-6b31-4081-af21-5e1b56783afa.jpeg"
     }
   ]
 }
