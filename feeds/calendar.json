@@ -1621,5 +1621,29 @@
       3,
       0
     ]
+  },
+  "6afda7bbfd0eed7accd1daf1": {
+    "id": "6afda7bbfd0eed7accd1daf1",
+    "league": "6afd935c03721f2f95ba1c08",
+    "title": "Первая лига",
+    "team": 1,
+    "home": "Ведуга",
+    "away": "Амбассадор",
+    "date": "2026-12-26",
+    "time": "13:00",
+    "round": "6 тур",
+    "score": null
+  },
+  "6afda989e05ee03f506b6d1d": {
+    "id": "6afda989e05ee03f506b6d1d",
+    "league": "6afd93639be3ce5614ed9211",
+    "title": "Вторая лига",
+    "team": 2,
+    "home": "Фантом",
+    "away": "Νικα",
+    "date": "2026-12-26",
+    "time": "21:00",
+    "round": "6 тур",
+    "score": null
   }
 }
