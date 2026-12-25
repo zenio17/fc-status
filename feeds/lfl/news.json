@@ -1,6 +1,24 @@
 {
-  "updated": 1798193779492,
+  "updated": 1798223979884,
   "items": [
+    {
+      "code": "statusbet_6_tur-1",
+      "title": "StatusBet 6 тур",
+      "date": "2026-12-25",
+      "cover": "https://sun9-7.userapi.com/s/v1/ig2/5ewK2C487w9ly6oxHvBabuwH0kWgsfUtYogKsvqLI4HwZniuMFGXQxiqMoNcxo9cNcm77qAi4Jm7agycdfW0S8UrUwkdJQ.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1254x1254&from=bu"
+    },
+    {
+      "code": "zoloto_v_panenke_v_proshlyy_raz_obeschali_vernutsya_za_revanshem_i_vot_on_komanda_lfl_voronezh_zavara_team_vyigrala_prednovogodniy_kviz_v_gellert_bar",
+      "title": "🥇 Золото в «Паненке»! В прошлый раз обещали вернуться за реваншем, и вот он. Команда ЛФЛ Воронеж («Zavara Team») выиграла предновогодний квиз в Gellert Bar.",
+      "date": "2026-12-25",
+      "cover": "https://sun9-68.userapi.com/s/v1/ig2/80wCu-rGqa7jbQosPaRKag49QQOTioHSCikGbOAHrFuyTHNz3EAe1KU0Ju5GjvxwRLnVnK_NTv7D9XWE7yGLDdpu.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707&from=bu"
+    },
+    {
+      "code": "prednovogodniy_kviz_panenka_v_gellert_bar_suvorovsiti_zakonchilsya_smenoy_lidera_pervoe_mesto_i_pervuyu_pobedu_v_kvize_vzyala_komanda_zavara",
+      "title": "🏆 Предновогодний квиз «Паненка» в GELLERT BAR СУВОРОВ-СИТИ закончился сменой лидера Первое место и первую победу в квизе взяла команда «Zavara\"",
+      "date": "2026-12-25",
+      "cover": "https://sun9-52.userapi.com/s/v1/ig2/Sa71WclTGA5i8bU1IW1JyBi52zx8YN0-CgdBYNgD4ep5Kn1hXuNzIQyGlSMKKbc192zcJ5mKIywLHQNiMuQVDh7p.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853,1440x960,2560x1706&from=bu"
+    },
     {
       "code": "den_rozhdeniya_aliny_bobinoy",
       "title": "🎉 ДЕНЬ РОЖДЕНИЯ АЛИНЫ БОБИНОЙ!",
@@ -216,24 +234,6 @@
       "title": "На Фабрике каждый понедельник новый розыгрыш и каждый день новая акция, участвуй, у нас всё просто.👇",
       "date": "2026-12-07",
       "cover": "https://sun9-2.userapi.com/s/v1/ig2/HPNHtanmMAxU-efF_2smYO5YpVIS7gljvVvHyihwgxdOi6C0or0eUl3UtZ3KnJ8u1XUw0rO5MwhFA-Xn6UynfWA6TVhYUQ.jpg?quality=95&crop=0,0,2048,2560&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu"
-    },
-    {
-      "code": "luchshiy_gol_noyabrya_8h8",
-      "title": "⚽️ Лучший гол ноября 8х8.",
-      "date": "2026-12-07",
-      "cover": "https://hb.ru-msk.vkcloud-storage.ru/attachs23-vmf/attachments/b7755fb0-8c76-4bf5-b156-d7d0baf16dc5.jpeg"
-    },
-    {
-      "code": "luchshiy_seyv_noyabrya_8h8",
-      "title": "👐️ Лучший сейв ноября 8х8.",
-      "date": "2026-12-07",
-      "cover": "https://hb.ru-msk.vkcloud-storage.ru/attachs23-vmf/attachments/30b73b08-74eb-4fa5-b54d-c894cdecf606.jpeg"
-    },
-    {
-      "code": "luchshiy_gol_noyabrya_6h6",
-      "title": "⚽️ Лучший гол ноября 6х6.",
-      "date": "2026-12-07",
-      "cover": "https://hb.ru-msk.vkcloud-storage.ru/attachs23-vmf/attachments/1ba6f676-5bc6-4ed4-97ba-41a6f13321d6.jpeg"
     }
   ]
 }
