@@ -975,7 +975,10 @@
     "date": "2026-12-26",
     "time": "22:00",
     "round": "6 тур",
-    "score": null
+    "score": [
+      0,
+      1
+    ]
   },
   "6afda989e05ee024896b6d12": {
     "id": "6afda989e05ee024896b6d12",
@@ -1302,7 +1305,10 @@
     "date": "2026-12-26",
     "time": "22:00",
     "round": "6 тур",
-    "score": null
+    "score": [
+      2,
+      1
+    ]
   },
   "6b294b8a19dbd631228f51d7": {
     "id": "6b294b8a19dbd631228f51d7",
@@ -1668,7 +1674,10 @@
     "date": "2026-12-26",
     "time": "21:00",
     "round": "6 тур",
-    "score": null
+    "score": [
+      0,
+      4
+    ]
   },
   "6afda989e05ee00eb36b6d1f": {
     "id": "6afda989e05ee00eb36b6d1f",
