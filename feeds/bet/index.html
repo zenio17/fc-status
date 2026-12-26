@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang=ru>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Статус BET · ФК Статус</title>
+<link rel="stylesheet" href="../css/style.css?v=league1">
+<link rel="stylesheet" href="bet.css?v=weekend3">
+<link rel="stylesheet" href="../css/motion.css">
+<link rel="stylesheet" href="../css/photos.css">
+<link rel="stylesheet" href="../css/roof.css?v=shield2">
+<link rel="stylesheet" href="../css/roof-system.css">
+<meta name="description" content="Статус BET. Прогнозы на матчи ЛФЛ Воронеж, результаты тура и рейтинг участников.">
+<link rel="preload" href="../fonts/oswald.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="../images/club-tab.png">
+<link rel="apple-touch-icon" href="../images/club-touch.png">
+<link rel="stylesheet" href="../css/club.css">
+<script defer src="../js/club.js"></script>
+<body id="club-bet" class="club-page">
+<header class="roof">
+<div class=brand>
+<img src="../images/logo.webp" alt="Эмблема ФК Статус">
+<div>
+<b>ФК СТАТУС</b>
+<small>ВОРОНЕЖ</small>
+</div>
+</div>
+<nav aria-label="Разделы клуба"><button type="button" class="roof-menu" aria-expanded="false" aria-controls="roof-extra" hidden><i aria-hidden="true"></i><span>Меню</span></button>
+<a href="../index.html" >Команда</a>
+<a href="../people/index.html" >Люди клуба</a>
+<a href="../history/index.html">История клуба</a>
+<a href="../schedule/index.html">Расписание и результаты</a>
+
+<a href="../fans/index.html">Болельщики</a>
+<a href="../universe/index.html">Вселенная Статус</a>
+<a href="../football/index.html">Большой футбол. Интересные факты</a>
+<a href="../lfl/index.html">Новости ЛФЛ Воронеж</a>
+<a href="../table/index.html">Таблица</a>
+<a href="../bet/index.html" aria-current="page">Статус BET</a>
+</nav>
+</header>
+<script src="../js/roof.js?v=1"></script>
+<main class="bet">
+<div class="banner"><small>КОНКУРС ПРОГНОЗОВ</small><h1>СТАТУС <span>BET</span></h1>
+<p>Зимний чемпионат 2026/27 · ЛФЛ Воронеж</p></div>
+<div class="box entry">
+<small id="tour-title">СТАТУС BET</small>
+<h2>Ваш прогноз</h2>
+<p id="deadline" aria-live="polite"></p>
+<form id="forecast" autocomplete="off" hidden>
+<div class="forecast-head">
+<label for="nickname">Имя и фамилия или ник из рейтинга
+<input id="nickname" required maxlength="70" placeholder="Например, Fanbin Rvt">
+</label>
+<div class="readiness"><output id="ready-count" aria-live="polite"></output><div class="lamps" aria-hidden="true"></div></div>
+</div>
+<div id="fixtures"></div>
+<p>В зачёт идёт последний полный прогноз до начала первой игры. Чтобы изменить прогноз, отправьте все счета заново под тем же именем или ником.</p>
+<p>Организаторы увидят все заявки и время отправки. В топ-8 публикуются только имя или ник и баллы.</p>
+<button class="on" type="submit">Отправить прогноз</button>
+</form>
+<p id="receipt" role="status">Проверяем доступность формы…</p>
+</div>
+<script src="entry.js?v=weekend3" defer></script>
+<div class="boards">
+<div class="box"><section id="live-round" hidden><h2>Результаты 5-го тура</h2><ul class="scores"></ul></section>
+<h2>Результаты 4-го тура</h2>
+<ul class="scores">
+<li><span class="club">Статус</span><b>2:2</b><span>Химик</span></li>
+<li><span class="club">Статус-2</span><b>0:5</b><span>Базис</span></li>
+<li><span>Квант</span><b>2:0</b><span>Воронеж Ойл</span></li>
+<li><span>Торпедо</span><b>4:0</b><span>Донбасс</span></li>
+<li><span>Продмаркет</span><b>8:1</b><span>Хавбек</span></li>
+<li><span>Перфоград</span><b>1:1</b><span>ВГУ</span></li>
+<li><span>Ведуга</span><b>0:2</b><span>Электросила</span></li>
+<li><span>Олд Скул</span><b>5:2</b><span>Труд</span></li>
+<li><span>Рускон</span><b>4:6</b><span>Коршево</span></li>
+<li><span>Котоффей</span><b>6:1</b><span>Новая Легенда</span></li>
+</ul>
+<details><summary>Проверить свои прогнозы</summary><p>Введите свои прогнозы на матчи 4-го тура. Это личный расчёт. Прогнозы не отправляются и не влияют на рейтинг.</p>
+<form id="check" autocomplete="off"></form>
+<div class="total"><output id="points" aria-live="polite"></output><button type="button" id="clear">Очистить</button></div></details>
+</div>
+<div class="box"><h2>Топ-8 участников</h2><small id="ranking-status" aria-live="polite">После 4-го тура · Общий зачёт</small>
+<ul class="leaders">
+<li><span>Fanbin Rvt</span><b>54</b></li>
+<li><span>Евгений Петухов</span><b>46</b></li>
+<li><span>Вадим Лысенко</span><b>46</b></li>
+<li><span>Евгений Заварзин</span><b>46</b></li>
+<li><span>Армен Аветисян</span><b>45</b></li>
+<li><span>Алексей Васильев</span><b>44</b></li>
+<li><span>Дмитрий Лихачевский</span><b>43</b></li>
+<li><span>Андрей Морсков</span><b>42</b></li>
+</ul></div></div>
+<div class="box"><h2>Правила конкурса</h2>
+<p>Обычно в туре 10 матчей — пять из Суперлиги и пять из Первой лиги. Если игр не хватает, автоматически добавляются встречи Второй или Третьей лиги.</p>
+<p><strong>Все прогнозы принимаются до начала первого матча тура.</strong></p>
+<div class="rules"><div><b>5 баллов</b>Точный счёт</div><div><b>3 балла</b>Угаданы победитель и разница мячей либо ничья с другим счётом</div><div><b>1 балл</b>Угадан только победитель</div><div><b>0 баллов</b>Исход не угадан</div></div>
+<p>За матч начисляется только один результат. Если игру перенесли за пределы этих выходных, она не идёт в зачёт никому. В новые выходные на неё нужен новый прогноз. За 10 игр можно набрать 50 баллов, за 11 — 55, за 12 — 60.</p></div>
+</main>
+<footer><div class="roof-sign"><b>ФК СТАТУС</b><small>ВОРОНЕЖ</small></div><div class="roof-social">
+<a href="https://vk.ru/fcstatus">ВКонтакте ↗</a>
+<a href="https://vk.ru/lflvoronezh">ЛФЛ Воронеж ↗</a>
+<span>
+<a href="https://t.me/fcstatus">Telegram ↗</a>
+</span>
+</div><a class="to-top" href="#club-bet">Наверх ↑</a></footer>
+<script src="bet.js"></script>
+<script src="ranking.js?v=weekend3" defer></script>
+<script src="../js/site.js?v=league1-photos1">
+</script>
+<script src="../js/ball.js?v=2"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/penalty.js"></script>
+<script src="../js/photos.js"></script>
+</body>
+</html>
