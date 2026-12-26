@@ -516,7 +516,10 @@
     "date": "2026-12-26",
     "time": "17:00",
     "round": "6 тур",
-    "score": null
+    "score": [
+      1,
+      1
+    ]
   },
   "6afda7bbfd0eed486dd1daf0": {
     "id": "6afda7bbfd0eed486dd1daf0",
