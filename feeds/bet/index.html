@@ -3,6 +3,13 @@
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>Статус BET · ФК Статус</title>
+<link rel="canonical" href="https://zenio17.github.io/fc-status/bet/index.html">
+<meta property="og:url" content="https://zenio17.github.io/fc-status/bet/index.html">
+<meta property="og:title" content="Статус BET · Прогнозы">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:description" content="Статус BET · Прогнозы — ФК «Статус», Воронеж. Один клуб — одна семья.">
+<meta property="og:image" content="https://zenio17.github.io/fc-status/images/status.webp">
 <link rel="stylesheet" href="../css/style.css?v=league1">
 <link rel="stylesheet" href="bet.css?v=weekend3">
 <link rel="stylesheet" href="../css/motion.css">
@@ -10,10 +17,10 @@
 <link rel="stylesheet" href="../css/roof.css?v=shield2">
 <link rel="stylesheet" href="../css/roof-system.css">
 <meta name="description" content="Статус BET. Прогнозы на матчи ЛФЛ Воронеж, результаты тура и рейтинг участников.">
-<link rel="preload" href="../fonts/oswald.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../images/club-tab.png">
 <link rel="apple-touch-icon" href="../images/club-touch.png">
-<link rel="stylesheet" href="../css/club.css">
+<link rel="stylesheet" href="../css/club.css?v=final2">
 <script defer src="../js/club.js"></script>
 <body id="club-bet" class="club-page">
 <header class="roof">
@@ -25,8 +32,8 @@
 </div>
 </div>
 <nav aria-label="Разделы клуба"><button type="button" class="roof-menu" aria-expanded="false" aria-controls="roof-extra" hidden><i aria-hidden="true"></i><span>Меню</span></button>
-<a href="../index.html" >Команда</a>
-<a href="../people/index.html" >Люди клуба</a>
+<a href="../index.html" >Главная</a>
+<a href="../people/index.html" >Футболисты и штаб</a>
 <a href="../history/index.html">История клуба</a>
 <a href="../schedule/index.html">Расписание и результаты</a>
 
@@ -38,7 +45,7 @@
 <a href="../bet/index.html" aria-current="page">Статус BET</a>
 </nav>
 </header>
-<script src="../js/roof.js?v=1"></script>
+<script src="../js/roof.js?v=nav2"></script>
 <main class="bet">
 <div class="banner"><small>КОНКУРС ПРОГНОЗОВ</small><h1>СТАТУС <span>BET</span></h1>
 <p>Зимний чемпионат 2026/27 · ЛФЛ Воронеж</p></div>
@@ -63,8 +70,21 @@
 <script src="entry.js?v=weekend3" defer></script>
 <div class="boards">
 <div class="box"><section id="live-round" hidden><h2>Результаты 5-го тура</h2><ul class="scores"></ul></section>
-<h2>Результаты 4-го тура</h2>
+<details id="fifth-round"><summary>Результаты 5-го тура · 19–20 декабря 2026</summary>
 <ul class="scores">
+<li><span>Ведуга</span><b>3:2</b><span>Сокол</span></li>
+<li><span>ВГУ</span><b>3:2</b><span>Квант-Колодезный</span></li>
+<li><span>Донбасс</span><b>1:1</b><span>Воронеж-оил</span></li>
+<li><span>Old School</span><b>2:1</b><span>Электросила</span></li>
+<li><span>Коршево</span><b>3:5</b><span>Труд</span></li>
+<li><span>Амбассадор</span><b>4:3</b><span>Базис</span></li>
+<li><span>Статус-2</span><b>3:1</b><span>ФК Рускон</span></li>
+<li><span>Статус</span><b>2:2</b><span>HALFBACK</span></li>
+<li><span>Торпедо Рамонь</span><b>1:2</b><span>Продмаркет</span></li>
+<li><span>Химик НУ</span><b>0:8</b><span>ПерфоГрад</span></li>
+</ul></details>
+<h2>Результаты 4-го тура</h2>
+<ul class="scores" id="fourth-round">
 <li><span class="club">Статус</span><b>2:2</b><span>Химик</span></li>
 <li><span class="club">Статус-2</span><b>0:5</b><span>Базис</span></li>
 <li><span>Квант</span><b>2:0</b><span>Воронеж Ойл</span></li>
@@ -80,8 +100,8 @@
 <form id="check" autocomplete="off"></form>
 <div class="total"><output id="points" aria-live="polite"></output><button type="button" id="clear">Очистить</button></div></details>
 </div>
-<div class="box"><h2>Топ-8 участников</h2><small id="ranking-status" aria-live="polite">После 4-го тура · Общий зачёт</small>
-<ul class="leaders">
+<div class="box"><h2>Топ-8 участников</h2><small id="ranking-status" aria-live="polite">Загружаем рейтинг…</small>
+<ul class="leaders" hidden>
 <li><span>Fanbin Rvt</span><b>54</b></li>
 <li><span>Евгений Петухов</span><b>46</b></li>
 <li><span>Вадим Лысенко</span><b>46</b></li>

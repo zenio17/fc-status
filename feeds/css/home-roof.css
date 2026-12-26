@@ -1,0 +1,64 @@
+@font-face{font-family:Marck;src:url(../fonts/MarckScript-Regular.woff2) format('woff2');font-display:swap}
+body{background:var(--ink)}
+body #teams.roof-stage{display:grid;grid-template-columns:39% 61%;gap:0;align-items:center;margin:0;padding:0;border-radius:0;background:linear-gradient(112deg,#18191e 0%,#101114 40%);color:var(--chalk);isolation:isolate}
+body #teams:before{display:none}
+#teams.roof-stage article{width:auto;padding:2vw 0 2vw var(--gutter);margin:0;text-align:left}
+.roof-switch{display:inline-flex;padding:4px;border:1px solid #ffffff36;border-radius:40px;background:#0d0e11}
+body #teams.roof-stage .roof-switch button{min-height:44px}
+body #teams.roof-stage .hero{position:relative;overflow:hidden}
+#teams .roof-switch button{margin:0;min-height:40px;padding:0 24px;font:700 15px Arial;border:0;border-radius:30px;color:var(--chalk);background:none;opacity:1}
+#teams .roof-switch button.on{background:var(--gold);color:var(--ink)}
+#teams .roof-switch button:not(.on):hover{background:#292b31}
+#teams.roof-stage h1{width:100%;margin:clamp(16px,2vw,40px) 0 12px;line-height:1;position:relative}
+#teams h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#teams h1 svg{position:static;display:block;width:100%;height:auto;filter:none;overflow:visible}
+#teams:not(:has(.roof-switch button:last-child.on)) .roof-two{display:none}
+#teams .club-motto{color:var(--gold);font:clamp(22px,2.4vw,48px)/1.3 Marck,cursive;white-space:nowrap}
+.roof-meta{display:flex;align-items:center;gap:14px;margin:clamp(15px,2vw,40px) 0 10px}
+#teams .roof-meta :is(small,span){font:700 clamp(10px,.82vw,16px)/1.45 Arial;letter-spacing:.1em;color:#e3e1dc}
+.roof-meta span{padding-left:14px;border-left:1px solid #ffffff50}
+#teams .roof-news{color:#c3c4cb;background:none;font:14px Arial;margin:0;padding:8px 0}
+#teams .roof-news:hover{color:var(--gold)}
+body #teams.roof-stage .hero{margin:0;width:100%;aspect-ratio:1280/728;border-radius:0;box-shadow:none;background:#101114;align-self:center}
+body #teams.roof-stage .hero img{width:100%;height:100%;object-fit:cover;object-position:center;scale:1;translate:none;border-radius:0;opacity:1}
+#teams .hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#101114 0%,transparent 12%),linear-gradient(0deg,#10111475,transparent 18%)}
+#teams .hero:focus-within{outline:3px solid var(--gold);outline-offset:-4px}
+#roof-board{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0 var(--gutter);background:#1b1c21;border-radius:0;border-block:1px solid #ffffff18}
+#roof-board button{position:relative;border:0;border-radius:0;padding:clamp(21px,2vw,40px) 44px clamp(21px,2vw,40px) 0;text-align:left;background:none;color:var(--chalk);opacity:1;min-width:0}
+#roof-board button+button{padding-left:4vw;border-left:1px solid #ffffff26}
+#roof-board small{font:bold clamp(11px,.85vw,16px) Arial;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;white-space:pre-wrap}
+#roof-board span{display:flex;align-items:center;gap:clamp(12px,1.35vw,27px);font:clamp(21px,2vw,40px)/1.25 O,Arial;margin-top:8px;overflow-wrap:anywhere}
+#roof-board b{color:var(--gold);font:clamp(30px,3vw,56px)/1.15 O,Arial;font-variant-numeric:tabular-nums}
+#roof-board i{position:absolute;right:0;top:50%;translate:0 -50%;font:26px Arial;color:#c4c4c8}
+#roof-board button:first-child i{right:3vw}
+#roof-board button:first-child{padding-right:calc(3vw + 40px)}
+#roof-board button:enabled:hover i{color:var(--gold)}
+#roof-board button:disabled i{display:none}
+#roof-board button:disabled{cursor:default}
+body #centre{margin:clamp(16px,2.4vw,46px) var(--gutter);border-radius:16px}
+@media(max-width:1090px){
+ #teams .roof-switch button{font-size:14px;padding:0 17px}
+ .roof-meta{gap:7px}.roof-meta span{padding-left:7px}
+ #teams .roof-meta :is(small,span){letter-spacing:.02em}
+}
+@media(max-width:800px) and (orientation:portrait), (max-width:680px){
+ body #teams.roof-stage{grid-template-columns:100%;background:#101114}
+ #teams.roof-stage article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:18px var(--gutter) 14px}
+ #teams.roof-stage h1{margin:0;grid-column:1;width:min(42vw,220px);grid-row:1}
+ .roof-switch{justify-self:end;grid-column:2;grid-row:1}
+ #teams .roof-switch button{padding:0 12px;min-height:36px;font-size:13px}
+ #teams .club-motto{grid-row:2;grid-column:1/-1;font-size:clamp(21px,5.5vw,30px)}
+ .roof-meta{grid-row:3;grid-column:1/-1;margin:0}
+ #teams .roof-news{position:absolute;right:var(--gutter);bottom:8px;font-size:0}
+ #teams .roof-news:before{content:'Telegram ↗';font:13px Arial}
+ body #teams.roof-stage .hero{aspect-ratio:1280/728}
+ 
+ #teams .hero:after{display:none}
+ #roof-board{grid-template-columns:1fr}
+ #roof-board button,#roof-board button+button,#roof-board button:first-child{padding:15px 32px 15px 0;border:none}
+ #roof-board button+button{border-top:1px solid #ffffff26}
+ #roof-board button:first-child i{right:0}
+ #roof-board span{margin-top:5px;font-size:clamp(19px,5.3vw,26px)}
+ #roof-board small{letter-spacing:.09em}
+}
+@media(max-width:380px){#teams .roof-switch button{padding-inline:8px}#teams.roof-stage h1{width:39vw}#teams .roof-meta :is(small,span){font-size:9px}}

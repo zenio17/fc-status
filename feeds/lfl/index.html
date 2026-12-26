@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang=ru>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Новости ЛФЛ Воронеж · ФК Статус</title>
+<link rel="canonical" href="https://zenio17.github.io/fc-status/lfl/index.html">
+<meta property="og:url" content="https://zenio17.github.io/fc-status/lfl/index.html">
+<meta property="og:title" content="Новости ЛФЛ Воронеж">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:description" content="Новости ЛФЛ Воронеж — ФК «Статус», Воронеж. Один клуб — одна семья.">
+<meta property="og:image" content="https://zenio17.github.io/fc-status/images/status.webp">
+<link rel="stylesheet" href="../css/style.css?v=league1">
+<link rel="stylesheet" href="../universe/journal.css">
+<style>
+.news-feed,.journal .mast,#lfl-live{max-width:920px;margin-inline:auto}
+.journal .mast{margin-inline:auto}
+#lfl-live{padding:0;background:transparent}
+#lfl-live button:not(.on,:hover){background:#202025;color:white}
+#lfl-live button{border-radius:24px;padding:8px 18px}
+#lfl-live .news-feed article{padding:0;overflow:hidden;position:static}
+#rfs-list a{display:flex;align-items:center;color:white;text-decoration:none;background:#202025;opacity:1;padding:0;margin:0;border-radius:0}
+#rfs-list a:hover{background:#292930}
+#rfs-list img{width:30%;align-self:stretch;object-fit:cover;min-height:180px;max-height:270px}
+#rfs-list .copy{padding:24px;min-width:0;overflow-wrap:anywhere}
+#rfs-list h2{font-size:clamp(21px,2.1vw,29px);line-height:1.26}
+#rfs-list a:hover h2,#rfs-list span{color:var(--y)}
+#rfs-list a:focus-visible{outline:3px solid var(--y);outline-offset:-4px}
+#feed-date{font-size:14px}
+#more-news{margin:0 auto 28px}
+#more-news:not([hidden]){display:block}
+.archive-title{border-top:1px solid #ccc;padding-top:24px;margin-top:40px}
+@media(max-width:600px){#rfs-list a{display:block}#rfs-list img{width:100%;aspect-ratio:16/9;min-height:0}#rfs-list .copy{padding:18px}}
+.news-feed article{width:100%;margin:24px 0;padding:clamp(20px,3vw,38px);background:#202025;color:white;border-radius:20px}
+.news-feed small{color:var(--y);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
+.news-feed h2{font-size:clamp(24px,3vw,36px);line-height:1.2}
+.news-feed p{color:#ececee;line-height:1.55;margin-bottom:0}
+</style>
+<link rel="stylesheet" href="../css/motion.css">
+<link rel="stylesheet" href="../css/photos.css">
+<link rel="stylesheet" href="../css/roof.css?v=shield2">
+<link rel="stylesheet" href="../css/roof-system.css">
+<meta name="description" content="Новости ЛФЛ Воронеж из ленты РФС. Все новости лиги и публикации о «Статусе».">
+<link rel="preload" href="../fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../images/club-tab.png">
+<link rel="apple-touch-icon" href="../images/club-touch.png">
+<link rel="stylesheet" href="../css/club.css?v=final2">
+<script defer src="../js/club.js"></script>
+<body id="club-lfl" class="club-page">
+<header class="roof">
+<div class=brand>
+<img src="../images/logo.webp" alt="Эмблема ФК Статус">
+<div>
+<b>ФК СТАТУС</b>
+<small>ВОРОНЕЖ</small>
+</div>
+</div>
+<nav aria-label="Разделы клуба"><button type="button" class="roof-menu" aria-expanded="false" aria-controls="roof-extra" hidden><i aria-hidden="true"></i><span>Меню</span></button>
+<a href="../index.html" >Главная</a>
+<a href="../people/index.html" >Футболисты и штаб</a>
+<a href="../history/index.html">История клуба</a>
+<a href="../schedule/index.html" >Расписание и результаты</a>
+
+<a href="../fans/index.html">Болельщики</a>
+<a href="../universe/index.html">Вселенная Статус</a>
+<a href="../football/index.html">Большой футбол. Интересные факты</a>
+<a aria-current="page" href="../lfl/index.html">Новости ЛФЛ Воронеж</a>
+<a href="../table/index.html">Таблица</a>
+<a href="../bet/index.html">Статус BET</a>
+</nav>
+</header>
+<script src="../js/roof.js?v=nav2"></script>
+<main class="journal">
+<header class="mast">
+<h1>Новости <em>ЛФЛ Воронеж</em></h1>
+</header>
+<section id="lfl-live" aria-label="Лента РФС">
+<p id="feed-date" role="status">Загрузка новостей ЛФЛ…</p>
+<div id="filters" hidden><button data-news-filter>Все новости</button> <button data-news-filter>О Статусе</button></div>
+<template id="news-card"><article><a target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" referrerpolicy="no-referrer"><div class="copy"><small></small><h2></h2><span>Читать на сайте РФС ↗</span></div></a></article></template>
+<div class="news-feed" id="rfs-list"></div>
+<button id="more-news" hidden>Показать ещё</button>
+</section>
+<div class="news-feed">
+<h2 class="archive-title">Архив клуба</h2>
+<article id="lfl-battle-of-stars"><small>АНОНС · ЛФЛ ВОРОНЕЖ</small><h2>Роман Шишкин сыграет в «Битве звёзд 2.0»</h2><p>ЛФЛ объявила, что к матчу 6 января 2027 года в СК «Металлист» присоединится воронежский футболист и бывший игрок сборной России Роман Шишкин. Летом он завоевал серебро чемпионата России 8×8 с «Перфоградом».</p><a class="read" href="https://t.me/lfl36/18878" target="_blank" rel="noopener noreferrer">Оригинал в Telegram ЛФЛ</a></article>
+<article id="lfl-old-school-trud"><small>РЕЗУЛЬТАТ · ЛФЛ ВОРОНЕЖ</small><h2>Old School обыграл «Труд» 5:2</h2><p>Old School забил «Труду» пять мячей. Лига опубликовала короткое видео встречи.</p><a class="read" href="https://t.me/lfl36/18880" target="_blank" rel="noopener noreferrer">Видео и оригинал в Telegram ЛФЛ</a></article>
+<article><small>Первая лига · 12 декабря 2026 · 4-й тур</small><h2>«Статус-2» уступил «Базису» 0:5</h2><p>В манеже «Металлист» по два мяча за «Базис» забили Иван Власюк и Александр Крикуненко, ещё один забил Алексей Гончаров.</p>
+<a class="read" href="https://vmf.rfs.ru/region36/lfl36/match/6afda7bbfd0eed0279d1dad7" target="_blank" rel="noopener noreferrer">Протокол матча на сайте РФС</a>
+<a class="read" href="https://rutube.ru/video/a6a292cdc4a8977cf0ea0899ae5b353d/" target="_blank" rel="noopener noreferrer">Полная запись на RUTUBE</a></article>
+<article><small>Первая лига · Зимний чемпионат</small><h2>«Сокол» переходит в Первую лигу</h2><p>У «Статуса-2» появился новый соперник. ЛФЛ объявила о перестановке между дивизионами. «Сокол» поднялся в Первую лигу, а VIP men’s продолжит зимний сезон в Третьей.</p>
+<a class="read" href="https://t.me/lfl36/18853" target="_blank" rel="noopener noreferrer">Оригинал в Telegram</a></article>
+<article><small>Суперлига · 4-й тур</small><h2>Пять матчей за два дня покажут в «Суворов-Сити»</h2><p>В эти выходные в Gellert bar в «Суворов-Сити» впервые покажут матчи воронежской Суперлиги. В программу вошли пять игр четвёртого тура.</p>
+<a class="read" href="https://t.me/gellert_bar_vrn/1175" target="_blank" rel="noopener noreferrer">Анонс организатора в Telegram</a></article>
+<article><small>Интервью · 10 декабря 2026</small><h2>Как появилась «Мика» и что для неё значит матч с «Араратом»</h2><p>В гости к ведущим «Челленджа» пришли Василий Папикян, Генрик Саркисян и Оганес Мхитарян. Они рассказали, как собирали «Мику» и чем занимаются вместе за пределами поля. Отдельно обсудили, насколько принципиальны для команды игры с «Араратом».</p>
+<a class="read" href="https://t.me/lfl36/18857" target="_blank" rel="noopener noreferrer">Интервью в Telegram</a></article>
+<article><small>Суперлига · 6 декабря 2026 · 3-й тур</small><h2>«Торпедо Рамонь» и «Статус» обменялись голами на 50-й минуте</h2><p>Александр Лунев дважды сравнивал счёт. На последней минуте Евгений Кушталов с пенальти снова вывел «Торпедо» вперёд. «Статус» успел ответить в ту же минуту. Владислав Сергеев установил окончательный счёт — 3:3.</p>
+<a class="read" href="https://t.me/lfl36/18854" target="_blank" rel="noopener noreferrer">Обзор матча в Telegram</a></article>
+<article><small>Первая лига · 6 декабря 2026 · 3-й тур</small><h2>Владислав Мозговой оформил дубль в матче с «Трудом»</h2><p>В манеже «Металлист» «Статус-2» обыграл «Труд» со счётом 6:1. Два из шести мячей у победителей забил Владислав Мозговой.</p>
+<a class="read" href="https://vmf.rfs.ru/region36/lfl36/match/6afda7bbfd0eed38efd1dacc" target="_blank" rel="noopener noreferrer">Протокол матча на сайте РФС</a></article>
+</div>
+</main>
+<footer><div class="roof-sign"><b>ФК СТАТУС</b><small>ВОРОНЕЖ</small></div><div class="roof-social">
+<a href="https://vk.ru/fcstatus">ВКонтакте ↗</a>
+<a href="https://vk.ru/lflvoronezh">ЛФЛ Воронеж ↗</a>
+<span>
+<a href="https://t.me/fcstatus">Telegram ↗</a>
+</span>
+</div><a class="to-top" href="#club-lfl">Наверх ↑</a></footer>
+<script src="../js/site.js?v=league1-photos1">
+</script>
+<script src="../js/ball.js?v=2"></script>
+<script src="../js/news.js"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/penalty.js"></script>
+<script src="../js/photos.js"></script>
+</body>
+</html>

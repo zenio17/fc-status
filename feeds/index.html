@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang=ru>
+<meta charset=utf-8>
+<script>if(new URLSearchParams(location.search).get('team')==='2')document.documentElement.classList.add('second-team')</script>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>ФК Статус · Воронеж</title>
+<link rel="canonical" href="https://zenio17.github.io/fc-status/index.html">
+<meta property="og:url" content="https://zenio17.github.io/fc-status/index.html">
+<meta property="og:title" content="ФК «Статус» · Воронеж">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:description" content="ФК «Статус» · Воронеж — ФК «Статус», Воронеж. Один клуб — одна семья.">
+<meta property="og:image" content="https://zenio17.github.io/fc-status/images/status.webp">
+<link rel="stylesheet" href="css/style.css?v=league1">
+
+
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/centre.css?v=vote72">
+<link rel="stylesheet" href="css/mvp.css?v=72">
+<link rel="stylesheet" href="css/home-roof.css?v=2">
+<link rel="stylesheet" href="css/photos.css">
+<link rel="stylesheet" href="universe/birthday-strip.css">
+<link rel="stylesheet" href="css/roof.css?v=shield2">
+<link rel="stylesheet" href="css/club-home.css?v=2">
+<link rel="stylesheet" href="css/roof-system.css?v=1">
+<link rel="stylesheet" href="css/home-life.css">
+
+<meta name="description" content="ФК «Статус», Воронеж. Один клуб — одна семья. Составы, матч-центр и новости клуба.">
+<link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/club-tab.png">
+<link rel="apple-touch-icon" href="images/club-touch.png">
+<link rel="stylesheet" href="css/club.css?v=final2">
+<link rel="stylesheet" href="css/winter-cup.css?v=2027">
+<script defer src="js/club.js"></script>
+<body id="club-home">
+<header class="roof">
+<div class=brand>
+<span class="crest-light"><img src="images/logo.webp" alt="Эмблема ФК Статус"></span>
+<div>
+<b>ФК СТАТУС</b>
+<small>ВОРОНЕЖ</small>
+</div>
+</div>
+<nav aria-label="Разделы клуба"><button type="button" class="roof-menu" aria-expanded="false" aria-controls="roof-extra" hidden><i aria-hidden="true"></i><span>Меню</span></button>
+<a href="index.html" aria-current="page">Главная</a>
+<a href="people/index.html" >Футболисты и штаб</a>
+<a href="history/index.html">История клуба</a>
+<a href="schedule/index.html" >Расписание и результаты</a>
+
+<a href="fans/index.html">Болельщики</a>
+<a href="universe/index.html">Вселенная Статус</a>
+<a href="football/index.html">Большой футбол. Интересные факты</a>
+<a href="lfl/index.html">Новости ЛФЛ Воронеж</a>
+<a href="table/index.html">Таблица</a>
+<a href="bet/index.html">Статус BET</a>
+</nav>
+<div id="crest-slide" aria-hidden="true"><img src="images/logo.webp" alt=""></div>
+</header>
+<script src="js/roof.js?v=nav2"></script>
+<div id="birthday-strip" hidden></div>
+<main id="teams" class="roof-stage">
+<article>
+<div class="roof-switch" role="group" aria-label="Выбор команды">
+<button class="on" onclick="pick(0)">Статус</button>
+<button onclick="pick(1)">Статус-2</button>
+</div>
+<h1><span>ФК <em>СТАТУС</em></span>
+<svg aria-hidden="true" viewBox="0 0 390 176">
+<path stroke="var(--gold)" stroke-width="8" fill="none" d="M2 85L216 5M181 18L305 65"/>
+<g fill="currentColor" transform="translate(2 92)">
+<path id="letter-c" d="M0 9L10 5H47V30H31V19H16V67H31V55H47V81H9L0 72Z"/>
+<path id="letter-t" d="M51 5H100V20H84V81H67V20H51Z"/>
+<path fill-rule="evenodd" d="M96 81L111 5H136L150 81H133L131 66H115L113 81ZM117 52H129L123 20Z"/>
+<use href="#letter-t" x="96"/><path d="M199 5H216L225 38L234 5H251L231 71L222 81H202V66H215L217 60Z"/><use href="#letter-c" x="256"/>
+<path class="roof-two" fill="var(--gold)" d="M311 39H331V51H311ZM338 15L348 5H375L385 15V37L354 62V67H385V81H338V55L369 30V19H354V29H338Z"/>
+</g></svg></h1>
+<div class="club-motto">«Один клуб — одна семья»</div>
+<div class="roof-meta"><small id="desc">ОСНОВНАЯ КОМАНДА</small><span>ЛФЛ · 8 × 8</span></div>
+<a class="roof-news" href="https://t.me/fcstatus">Новости клуба в Telegram ↗</a>
+</article>
+<div class="hero">
+<img fetchpriority="high" srcset="images/status-760.webp 760w, images/status.webp 1280w" sizes="(max-width:800px) 100vw,57vw" width="1280" height="728" decoding="async" src="images/status.webp" alt="ФК Статус — основная команда">
+<img loading="lazy" srcset="images/status-2-760.webp 760w, images/status-2.webp 1280w" sizes="(max-width:800px) 100vw,57vw" width="1280" height="781" decoding="async" hidden class=dark src="images/status-2.webp" alt="Статус-2 — команда у табло">
+</div>
+</main>
+<section class="winter" aria-labelledby="winter-title" id="new-year-cup">
+ <details>
+  <summary>
+   <svg class="winter-cup" viewBox="0 0 138 144" aria-hidden="true" focusable="false">
+    <defs>
+     <linearGradient id="trophy" x2="1" y2=".18">
+      <stop stop-color="#ab6513"/><stop offset=".23" stop-color="#f8ad28"/><stop offset=".42" stop-color="#fff0b3"/>
+      <stop offset=".57" stop-color="#ffc044"/><stop offset=".78" stop-color="#d58a15"/><stop offset="1" stop-color="#ffdc74"/>
+     </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#trophy)" stroke-width="6">
+     <path d="M37 27H9Q9 64 49 69M101 27h28Q129 64 89 69"/>
+    </g>
+    <path fill="url(#trophy)" d="M32 20h74c-2 34-10 57-30 65l-2 15 14 9H50l14-9-2-15C42 77 34 54 32 20Zm-3-9h80v6H29zm18 101h44l6 13H41zm-10 16h64v5H37z"/>
+    <path fill="#141517" d="M43 49 76 36l19 8-1 6-20-8-30 13zm10 6 16-6v15H53zm20-6 13 5v10H73z"/>
+    <path fill="#ffda79" d="m120 1 1.8 7.2L129 10l-7.2 1.8L120 19l-1.8-7.2L111 10l7.2-1.8zM21 71l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/>
+   </svg>
+   <span class="winter-heading">
+    <span class="winter-label">ФК «Статус» · Воронеж</span>
+    <span id="winter-title">Новогодний кубок ЛФЛ <b>2027</b></span>
+   </span>
+   <span class="winter-place"><strong>3–5 января</strong><span>СК «Металлист»</span></span>
+   <span class="winter-action"><span>О турнире</span><span>Свернуть</span><i aria-hidden="true"></i></span>
+  </summary>
+  <div class="winter-details">
+   <div><h2>Открытый новогодний кубок ЛФЛ</h2>
+   <p>Основная команда «Статуса» сыграет в Воронеже. В программе два турнира — открытый кубок 8×8 на 12 команд и Gellert Cup 6×6 на 8–12 команд.</p>
+   <a class="winter-source" href="https://vmf.rfs.ru/region36/lfl36/events/news/druzya_status_primet_uchastie_v_novogodnem_kubke_lfl_voronezh_2027turnir_proydet_s_3_po_5_yanvarya_v_skmetallist" target="_blank" rel="noopener noreferrer">Анонс на сайте РФС ↗</a> <a class="winter-source" href="https://vk.ru/lfl_open_cup" target="_blank" rel="noopener noreferrer">Новости кубка в ВК ↗</a></div>
+   <div class="winter-draw"><h3>Участники по анонсам ЛФЛ</h3><ul><li><a href="https://vmf.rfs.ru/region36/lfl36/events/news/druzya_status_primet_uchastie_v_novogodnem_kubke_lfl_voronezh_2027turnir_proydet_s_3_po_5_yanvarya_v_skmetallist" target="_blank" rel="noopener noreferrer">Статус ↗</a></li>
+<li><a href="https://vmf.rfs.ru/region36/lfl36/events/news/kvant__uchastnik_novogodnego_kubka_lfl_2027_znakomyy_vkus_pobed" target="_blank" rel="noopener noreferrer">Квант ↗</a></li>
+<li><a href="https://vmf.rfs.ru/region36/lfl36/events/news/fk_stroygarant__uchastnik_novogodnego_kubka_lfl_2027_starye_znakomye_vozvraschayutsya_za_trofeem" target="_blank" rel="noopener noreferrer">Стройгарант ↗</a></li>
+<li><a href="https://vmf.rfs.ru/region36/lfl36/events/news/fk_vepi_staryy_oskol__uchastnik_novogodnego_kubka_lfl_2027_starye_znakomye_vozvraschayutsya" target="_blank" rel="noopener noreferrer">ВЭПИ · Старый Оскол ↗</a></li>
+<li><a href="https://vmf.rfs.ru/region36/lfl36/events/news/fk_vympel__uchastnik_novogodnego_kubka_lfl_2027" target="_blank" rel="noopener noreferrer">Вымпел ↗</a></li>
+<li><a href="https://vmf.rfs.ru/region36/lfl36/events/news/fk_adamas_belogore__uchastnik_novogodnego_kubka_lfl_2027" target="_blank" rel="noopener noreferrer">Адамас Белогорье ↗</a></li></ul></div>
+  </div>
+ </details>
+</section>
+<section id="roof-board" aria-label="Матчи команды">
+<button type="button" data-mode="next"><small>Ближайший матч</small><span></span><i aria-hidden="true">↗</i></button>
+<button type="button" data-mode="last"><small>Последний результат</small><span></span><i aria-hidden="true">↗</i></button>
+</section>
+<section id="centre" aria-label="Матч-центр">
+<div class="mc-head"><h2>Матч-центр</h2><div><button id="mc-next">Ближайший матч</button><button id="mc-last">Последний результат · Игрок матча</button></div></div>
+<div class="mc-body">
+<div class="mc-art"><canvas width="1080" height="1350" role="img"></canvas>
+</div>
+<div class="mc-info">
+<div id="mc-league"></div><h3 id="mc-title"></h3>
+<div id="mc-when"></div><div id="mc-count"></div>
+<details id="mc-events" hidden><summary>Ход матча</summary><div></div></details>
+<div id="mc-vote" hidden></div>
+<div id="mc-compare"></div>
+<div id="mc-history"></div>
+<div id="mc-links"></div>
+
+<p id="sync-time"></p></div></div>
+</section>
+<dialog>
+<img alt="Фото клуба">
+<button aria-label="Закрыть">×</button>
+</dialog>
+<section class="club-stories" aria-labelledby="life-title">
+<h2 id="life-title">Жизнь клуба</h2>
+<div class="story-grid">
+<a id="latest-post" href="universe/index.html"><img width="800" height="534" decoding="async" loading="lazy" src="images/story-club.webp" alt=""><span>Клубный журнал</span><strong>Вселенная Статус</strong></a>
+<a id="latest-film" href="schedule/index.html#recordings"><img loading="lazy" alt="" hidden><span>Видео матчей</span><strong>Смотреть записи</strong></a>
+<a id="next-game" href="#centre"><span>Расписание</span><strong>Ближайший матч</strong></a>
+<a href="history/index.html"><img width="800" height="600" decoding="async" loading="lazy" src="images/story-history.webp" alt=""><span>Сезоны и рекорды</span><strong>История клуба</strong></a>
+<a href="fans/index.html"><img width="1080" height="779" decoding="async" loading="lazy" src="images/story-fans.webp" alt=""><span>Фотоальбом</span><strong>Болельщики</strong></a>
+</div>
+</section>
+<footer>
+<div class="roof-sign"><b>ФК СТАТУС</b><small>ВОРОНЕЖ</small></div>
+<div class="roof-social">
+<a href="https://vk.ru/fcstatus">ВКонтакте ↗</a>
+<a href="https://vk.ru/lflvoronezh">ЛФЛ Воронеж ↗</a>
+<span>
+<a href="https://t.me/fcstatus">Telegram ↗</a>
+</span>
+</div>
+<a class="to-top" href="#club-home">Наверх ↑</a>
+</footer>
+<script src="js/snapshot.js"></script>
+<script src="js/league.js"></script>
+<script src="js/scoreboard.js"></script>
+<script src="js/duels.js"></script>
+<script src="js/meetings.js"></script>
+<script src="js/events.js"></script>
+<script src="js/players-v12.js?v=211226"></script>
+<script src="js/mvp.js?v=72"></script>
+<script src="js/centre.js?v=shield2"></script>
+<script src="js/site.js?v=league1-photos1">
+</script>
+<script src="js/ball.js?v=2"></script>
+
+<script src="js/penalty.js"></script>
+<script src="js/photos.js"></script>
+<script src="universe/birthdays.js"></script>
+<script src="js/home-roof.js?v=4"></script>
+</body>
+</html>

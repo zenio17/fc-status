@@ -1,0 +1,71 @@
+/* Новогодний кубок. Отдельная афиша основной команды. */
+#club-home .winter{
+ padding:0;
+ margin:clamp(10px,1vw,18px) var(--gutter) clamp(18px,1.8vw,32px);
+ color:var(--chalk);border-radius:var(--corner);isolation:isolate;
+ background:linear-gradient(112deg,#302615,#1b1b1f 34%,#18191d 68%,#252221);
+ box-shadow:inset 0 0 0 1px #ffc04447;overflow:hidden;
+}
+.winter details{background:none;border:0;padding:0;margin:0;color:inherit}
+#new-year-cup summary{
+ display:grid;align-items:center;position:relative;isolation:isolate;list-style:none;cursor:pointer;
+ grid-template-columns:clamp(72px,8vw,135px) minmax(0,1fr) auto auto;
+ gap:clamp(16px,2.1vw,42px);padding:10px clamp(18px,2.5vw,54px);
+ background:transparent;color:inherit;text-transform:none;text-align:left;
+}
+#new-year-cup summary::-webkit-details-marker{display:none}
+#new-year-cup summary:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 9% 85%,#ffb51530,transparent 34%),url('../images/roof-weave.svg') left 36% / 380px auto;
+ mask-image:linear-gradient(90deg,black,transparent 42%,transparent 69%,#0007);
+}
+#new-year-cup summary:after{display:none}
+#new-year-cup summary:focus-visible{box-shadow:none;outline-offset:-4px;outline:3px solid var(--gold);border-radius:var(--corner)}
+#new-year-cup .winter-cup{position:static;inset:auto;display:block;width:100%;height:auto;max-height:128px;filter:drop-shadow(0 4px 7px #090a0d8c)}
+.winter-heading,.winter-place{display:grid;align-content:center;gap:6px;min-width:0}
+.winter-label,.winter-details h3{color:var(--gold);font:700 clamp(10px,.8vw,14px)/1.35 var(--copy);letter-spacing:.13em;text-transform:uppercase}
+#winter-title{font:clamp(28px,2.85vw,58px)/1.14 var(--display);text-transform:uppercase;letter-spacing:-.016em;text-wrap:balance}
+#winter-title b{color:var(--gold);font-weight:inherit}
+.winter-place{padding-inline:clamp(16px,2.3vw,54px);border-left:1px solid #ffffff36;font:clamp(14px,1vw,18px)/1.3 var(--copy);color:var(--text-muted)}
+.winter-place strong{font:clamp(22px,1.8vw,36px)/1.15 var(--display);color:var(--chalk)}
+.winter-action{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:12px 20px;color:var(--ink);background:var(--gold);border-radius:40px;font:700 14px/1.2 var(--copy)}
+.winter-action i{width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.winter details[open] .winter-action i{transform:translateY(2px) rotate(225deg)}
+.winter details:not([open]) .winter-action span:nth-child(2),.winter details[open] .winter-action span:first-child{display:none}
+.winter summary:hover .winter-action{background:#ffda8e}
+.winter-details{border-top:1px solid #ffffff24;background:#18191df7;display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,82px);padding:clamp(18px,2.5vw,54px)}
+.winter-details h2{color:var(--chalk);margin:0;font:var(--card-size)/1.25 var(--display)}
+.winter-details p{margin:10px 0;color:var(--text-muted);font:16px/1.55 var(--copy);max-width:60ch}
+.winter-details a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:700 15px/1.35 var(--copy)}
+.winter-details a:hover{text-decoration:underline}
+.winter-details h3{margin:0 0 10px}
+.winter-details ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.winter-details li{border-top:1px solid #ffffff21}
+.winter-details li a{color:var(--chalk);font-size:14px}
+@media(min-width:861px) and (max-width:1100px){
+ #new-year-cup summary{grid-template-columns:72px minmax(0,1fr) auto auto;gap:14px}
+ #winter-title{font-size:clamp(23px,2.63vw,29px)}
+ .winter-place{padding-inline:14px}
+}
+@media(max-width:860px){
+ #new-year-cup summary{grid-template-columns:64px minmax(0,1fr) auto;gap:6px 16px;padding:14px 18px}
+ .winter-cup{grid-row:1/3}
+ .winter-action{grid-column:3;grid-row:1/3}
+ .winter-place{display:flex;align-items:baseline;gap:10px;border:none;padding:0;font-size:14px}
+ .winter-place strong{font:bold 14px var(--copy)}
+ #winter-title{font-size:clamp(22px,3.8vw,32px)}
+ .winter-details{grid-template-columns:1fr}
+}
+@media(max-width:610px){
+ #new-year-cup summary{grid-template-columns:54px minmax(0,1fr) 32px;padding:15px 12px;gap:5px 10px}
+ .winter-label{font-size:10px;letter-spacing:.07em}
+ #winter-title{font-size:clamp(21px,5.5vw,30px)}
+ .winter-place{grid-column:2/4;flex-wrap:wrap;gap:4px 8px}
+ .winter-place,.winter-place strong{font-size:13px}
+ .winter-action{grid-column:3;grid-row:1;width:32px;min-height:32px;padding:0}
+ .winter-action span{display:none}
+ .winter-details ul{grid-template-columns:1fr}
+}
+
+
+.winter-source{margin-right:18px}

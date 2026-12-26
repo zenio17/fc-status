@@ -46,9 +46,10 @@
       const list=document.querySelector('.leaders');
       const previous=new Map([...list.children].map(row=>[row.dataset.player||row.firstElementChild.textContent,row.getBoundingClientRect().top]));
       leaders.forEach((row,i)=>row.dataset.player=top[i][0]);
-      list.replaceChildren(...leaders);
+      list.replaceChildren(...leaders);list.hidden=false;
       round.querySelector('ul').replaceChildren(...matches);
       round.hidden = false;
+      document.querySelector('#fifth-round').hidden=number===5;
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
         for(const row of leaders){
           const before=previous.get(row.dataset.player);
@@ -58,7 +59,10 @@
       }
     } catch {
       window.dispatchEvent(new Event("bet-offline"));
-      status.textContent = label + ' · Нет связи с рейтингом';
+      if(!stamp){
+        document.querySelector('.leaders').hidden=false;
+        status.textContent='Архив после 4-го тура · Нет связи с текущим рейтингом';
+      }else status.textContent = label + ' · Нет связи с рейтингом';
     } finally { busy = false; }
   }
   refresh();

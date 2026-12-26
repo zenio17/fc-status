@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang=ru>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Люди клуба · ФК Статус</title>
+<link rel="canonical" href="https://zenio17.github.io/fc-status/people/index.html">
+<meta property="og:url" content="https://zenio17.github.io/fc-status/people/index.html">
+<meta property="og:title" content="Люди клуба и футболисты">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:description" content="Люди клуба и футболисты — ФК «Статус», Воронеж. Один клуб — одна семья.">
+<meta property="og:image" content="https://zenio17.github.io/fc-status/images/status.webp">
+<link rel="stylesheet" href="../css/style.css?v=league1">
+<link rel="stylesheet" href="../css/people-scale.css?v=5">
+<link rel="stylesheet" href="../css/motion.css?v=corner1">
+<link rel="stylesheet" href="../css/career.css?v=contrast2">
+<link rel="stylesheet" href="../css/photos.css">
+<link rel="stylesheet" href="../css/roof.css?v=shield2">
+<link rel="stylesheet" href="../css/people-roof.css?v=1">
+<link rel="stylesheet" href="../css/roof-system.css?v=1">
+<meta name="description" content="Футболисты, тренеры и руководство ФК «Статус». Составы и статистика игроков.">
+<link rel="preload" href="../fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../images/club-tab.png">
+<link rel="apple-touch-icon" href="../images/club-touch.png">
+<link rel="stylesheet" href="../css/club.css?v=final2">
+<script defer src="../js/club.js"></script>
+<body class="people-page" id="club-people">
+<header class="roof">
+<div class=brand>
+<img src="../images/logo.webp" alt="Эмблема ФК Статус">
+<div>
+<b>ФК СТАТУС</b>
+<small>ВОРОНЕЖ</small>
+</div>
+</div>
+<nav aria-label="Разделы клуба"><button type="button" class="roof-menu" aria-expanded="false" aria-controls="roof-extra" hidden><i aria-hidden="true"></i><span>Меню</span></button>
+<a href="../index.html" >Главная</a>
+<a href="../people/index.html" aria-current="page">Футболисты и штаб</a>
+<a href="../history/index.html">История клуба</a>
+<a href="../schedule/index.html" >Расписание и результаты</a>
+
+<a href="../fans/index.html">Болельщики</a>
+<a href="../universe/index.html">Вселенная Статус</a>
+<a href="../football/index.html">Большой футбол. Интересные факты</a>
+<a href="../lfl/index.html">Новости ЛФЛ Воронеж</a>
+<a href="../table/index.html">Таблица</a>
+<a href="../bet/index.html">Статус BET</a>
+</nav>
+</header>
+<script src="../js/roof.js?v=nav2"></script>
+<div role="main" class="roster-main"><div class="roster-intro">
+<div><h1>Люди <span>клуба</span></h1>
+<a class="jump-squad" href="#squad">К футболистам ↓</a></div>
+<div class="switch" role="group" aria-label="Выбор команды"><button onclick="pick(0)">Статус</button><button onclick="pick(1)">Статус-2</button></div></div>
+<section id=people>
+<h2>РУКОВОДСТВО И ТРЕНЕРСКИЙ ШТАБ</h2>
+<div class=pair>
+<figure>
+<div class="club-leader-portrait"><img width="1536" height="1024" decoding="async" src="../images/vardanyan.png" alt="Андрей Варданян в зелёном костюме"></div>
+<figcaption>
+<small>РУКОВОДИТЕЛЬ КЛУБА</small>
+<b>Андрей Варданян</b>
+</figcaption>
+</figure>
+<figure>
+<div class="club-leader-portrait"><img width="1536" height="1024" decoding="async" src="../images/pilshchikov.png" alt="Роман Олегович Пильщиков"></div>
+<figcaption>
+<small>ТРЕНЕР</small>
+<b>Роман Олегович Пильщиков</b>
+</figcaption>
+</figure>
+<figure id="coach26" hidden><div class="club-leader-portrait"><img width="1254" height="1254" decoding="async" src="../images/coach-khromin-v2.svg" alt="Михаил Хромин"></div><figcaption><small>ИГРАЮЩИЙ ТРЕНЕР</small><b>Михаил Хромин</b></figcaption></figure>
+<figure id="admin"><div class="club-leader-portrait"><img width="1536" height="1024" decoding="async" src="../images/admin-portrait.png" alt="Евгений Петухов"></div><figcaption><small>АДМИНИСТРАТОР КОМАНДЫ</small><b>Евгений Петухов</b></figcaption></figure>
+</div>
+</section>
+<section id="squad"><h2 id="sTitle"></h2><div id="season"></div>
+<div class="filters"><input type="search" placeholder="Поиск по фамилии" aria-label="Поиск по фамилии"><select aria-label="Позиция"><option value="">Все позиции</option><option>Вратарь</option><option>Защитник</option><option>Полузащитник</option><option>Нападающий</option><option>Игрок</option></select></div>
+<p id="roster-count" role="status"></p><div id="grid"></div></section></div><dialog id="profile" aria-labelledby="profile-name"></dialog><dialog>
+<img alt="Фото клуба">
+<button aria-label="Закрыть">×</button>
+</dialog>
+<footer>
+<div class="people-sign"><b>ФК СТАТУС</b><small>ВОРОНЕЖ</small></div><div class="people-social">
+<a href="https://vk.ru/fcstatus">ВКонтакте ↗</a>
+<a href="https://vk.ru/lflvoronezh">ЛФЛ Воронеж ↗</a>
+<span>
+<a href="https://t.me/fcstatus">Telegram ↗</a>
+</span>
+</div><a href="#club-people">Наверх ↑</a></footer>
+<script src="../js/career-data.js"></script><script src="../js/career.js?v=shared1"></script><script src="../js/players-v12.js?v=211226"></script><script src="../js/people-scale.js?v=181226"></script><script src="../js/people-v10.js?v=roof1">
+</script>
+<script src="../js/ball.js?v=2"></script>
+<script src="../js/motion.js?v=people-roof1"></script>
+<script src="../js/penalty.js"></script>
+<script src="../js/photos.js"></script>
+</body>
+</html>
