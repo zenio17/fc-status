@@ -1,0 +1,52 @@
+#centre{background:#f6f5f1;color:#17181b;padding:clamp(16px,4vw,60px);scroll-margin-top:12px}
+#centre :is(h2,h3){margin:0;line-height:1.13;text-transform:uppercase;letter-spacing:-.02em}
+#centre h2{font-size:clamp(34px,4vw,64px)}
+.mc-head,.mc-head>div,#mc-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mc-head{justify-content:space-between;margin-bottom:26px;gap:18px}
+#centre button{background:#e7e5df;color:#222;border:0;padding:12px 17px;font:700 14px Arial;cursor:pointer;margin:0}
+#centre button[aria-pressed=true]{background:#191a20;color:var(--y)}
+#centre button:hover{background:var(--y);color:#16171a}
+.mc-body{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0,1.14fr);gap:5%;align-items:center;max-width:1280px;margin:auto}
+#centre canvas{width:100%;height:auto;border-radius:18px;background:#19191c}
+#mc-league{font:bold 12px Arial;letter-spacing:.13em;text-transform:uppercase;color:#83560a}
+#centre h3{font-size:clamp(26px,3vw,48px);margin:14px 0;overflow-wrap:anywhere}
+#mc-when,#mc-compare,#centre #sync-time{font:15px/1.5 Arial;color:#4a4b50}
+#mc-count{font:24px O;margin:10px 0;font-variant-numeric:tabular-nums}
+#mc-compare>div{border-bottom:1px solid #dcdad4;display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;text-align:center;padding:8px 0}
+#mc-compare strong{font:20px O;color:#191a20}
+#mc-compare strong:first-child{text-align:left}
+#mc-compare strong:last-child{text-align:right}
+#mc-compare i{display:inline-grid;place-items:center;background:#d7d6d3;font:bold 12px Arial;border-radius:50%;width:23px;height:23px;margin:1px}
+#mc-compare i[data-v="1"]{background:#cce9d5;color:#145035}
+#mc-compare i[data-v="-1"]{background:#f7d7ce;color:#8e2c14}
+#mc-links{gap:10px 18px;margin:20px 0}
+#mc-links a{font:bold 14px Arial;color:#26272a;text-decoration:underline;text-underline-offset:4px}
+#centre #sync-time{margin:12px 0 0;padding:0;font-size:12px}
+@media(max-width:850px){.mc-body{grid-template-columns:1fr;gap:22px}#centre canvas{max-width:410px;justify-self:center}#centre button{padding:11px;font-size:13px}.mc-head>div{flex-wrap:nowrap}#mc-compare i{width:16px;height:18px;font-size:10px}#mc-compare strong{font-size:16px}#mc-compare>div{grid-template-columns:1fr 1fr 1fr;font-size:13px}}
+.mc-art{display:grid;justify-items:center;gap:8px;min-width:0}
+#mc-history{margin-top:20px;font:14px/1.45 Arial;color:#4a4b50}
+#mc-history h4{margin:0 0 7px;font:22px O;color:#191a20}
+#mc-history a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #dcdad4;color:#17181b;font:14px Arial}
+#mc-history time,#mc-history p{font:12px/1.4 Arial;color:#57575e}
+#mc-history strong{font:20px O}
+#mc-history a:hover span{text-decoration:underline}
+#mc-history summary{cursor:pointer;padding:10px 0}
+
+
+#mc-events{margin:14px 0;background:#1c1d22;color:#fff;border-radius:16px;padding:0 16px;font:16px/1.35 Arial}
+#mc-events summary{cursor:pointer;color:#ffc24c;padding:13px 0;font:22px O}
+#mc-events>div{padding-bottom:16px}
+#mc-events h4,#mc-events em{display:block;color:#ffca66;font:bold 12px Arial;letter-spacing:1px;text-transform:uppercase;margin:8px 0}
+#mc-events em{text-align:center;background:#33343a;padding:8px;border-radius:6px;margin:12px 0 18px}
+#mc-events div>div{display:grid;grid-template-columns:42px 1fr 38px;align-items:center;padding:9px 0;border-top:1px solid #ffffff25}
+#mc-events small{display:block;font:13px/1.45 Arial;color:#d3d4d8}
+#mc-events b{justify-self:end;font:21px O;color:#ffc24c}
+#mc-events .yc,#mc-events .rc{width:13px;height:18px;border-radius:2px;background:#ffcf38;transform:rotate(9deg)}
+#mc-events .rc{background:#ff5656}
+
+#centre #mc-tv[hidden]{display:none}
+#centre #mc-tv{display:block;max-width:980px;margin:clamp(22px,3vw,48px) auto 0;padding:0;background:none;color:var(--chalk);scroll-margin-top:104px}
+#mc-tv>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin-bottom:12px}
+#centre #mc-tv h3{margin:0;font:clamp(21px,2.1vw,36px)/1.2 var(--display)}
+#centre #mc-tv a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:700 15px/1.3 var(--copy)}
+#mc-tv iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:var(--corner,18px);background:#101116}
