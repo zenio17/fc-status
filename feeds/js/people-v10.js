@@ -86,7 +86,6 @@ modal.innerHTML='<button aria-label="Закрыть">×</button>'+button.innerHT
 if(coachProfile){
  const bio=modal.querySelector('.bio');
  bio.lastChild.textContent=button.dataset.fullName;
- bio.append(coach.querySelector('time').cloneNode(true));
 }
 const close=()=>movePortrait(modal,button,()=>{modal.close();button.focus({preventScroll:true})});
 modal.querySelector('button').onclick=close;

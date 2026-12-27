@@ -105,11 +105,3 @@ html:has(#profile[open]){overflow:hidden}
  #profile[open]{animation:open-profile .22s ease-out}
  @keyframes open-profile{from{opacity:.5;translate:0 8px}to{opacity:1;translate:0 0}}
 }
-#club-people :is(#coach26 figcaption,#profile .bio) time {
- display:block;
- margin-top:6px;
- color:var(--silver,#dedad1);
- font:400 15px/1.5 var(--copy,Arial);
- letter-spacing:normal;
- text-transform:none;
-}
