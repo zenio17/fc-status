@@ -36,20 +36,27 @@
 .winter-rivals{color:var(--chalk);font:500 clamp(14px,1.08vw,19px)/1.35 var(--copy);text-wrap:balance}
 .winter-details{border-top:1px solid #ffffff24;background:#18191df7;padding:clamp(16px,2vw,38px) clamp(16px,2.5vw,54px) 12px}
 .winter-details h2{color:var(--chalk);margin:0 0 16px;font:var(--card-size)/1.25 var(--display)}
-.winter-draw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,24px)}
+.winter-draw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,24px)}
 .winter-draw>div{border-radius:16px;background:#ffffff06;padding:16px clamp(12px,1.3vw,24px) 6px}
-.winter-details h3{margin:0 0 10px}
-.winter-draw ul{list-style:none;padding:0;margin:0}
-.winter-draw li{display:flex;align-items:center;border-top:1px solid #ffffff21;min-height:44px;font:500 clamp(14px,1.06vw,18px)/1.35 var(--copy);color:var(--chalk);overflow-wrap:anywhere}
+.winter-draw h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:14px}
+.winter-draw h3 span{color:var(--text-muted);font:500 12px/1.3 var(--copy);letter-spacing:normal;text-transform:none}
+.winter-draw table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:0;font:500 clamp(14px,1vw,18px)/1.3 var(--copy);font-variant-numeric:tabular-nums;color:var(--chalk)}
+.winter-draw :is(th,td){height:46px;padding:0 1px;text-align:center;border-top:1px solid #ffffff24;background:none;color:inherit;font:inherit}
+.winter-draw thead th{height:34px;color:var(--text-muted);font-size:13px;font-weight:600}
+.winter-draw th:first-child{width:42%;text-align:left;overflow-wrap:anywhere}
+.winter-draw :is(th,td):nth-child(6){width:15%}
+.winter-draw :is(th,td):last-child{font-weight:800;color:var(--gold);background:#ffc0440a}
+.winter-draw .winter-status-row th{color:var(--gold);font-weight:700}
+.winter-key{margin:12px 0 0;color:var(--text-muted);font:14px/1.55 var(--copy)}
+.winter-key[hidden]{display:none}
 .winter-details a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:700 14px/1.35 var(--copy)}
 .winter-details a:hover{text-decoration:underline}
-.winter-draw li a{color:inherit;font:inherit;gap:6px}
-.winter-draw li a span{color:var(--gold);font-size:.85em}
+.winter-draw th a{color:inherit;font:inherit;gap:6px}
+.winter-draw th a span{color:var(--gold);font-size:.85em}
 .winter-draw .winter-ours{background:linear-gradient(125deg,#47331a,#27231e);box-shadow:inset 0 0 0 1px var(--gold)}
-.winter-ours li:first-child{color:var(--gold);font-weight:700}
+
 .winter-links{display:flex;flex-wrap:wrap;column-gap:24px;margin-top:12px}
-@media(max-width:980px){.winter-draw{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.winter-draw{grid-template-columns:1fr}.winter-ours{order:-1}}
+@media(max-width:920px){.winter-draw{grid-template-columns:1fr}.winter-ours{order:-1}}
 @media(min-width:861px) and (max-width:1100px){
  #new-year-cup>details>summary{grid-template-columns:72px minmax(0,1fr) auto auto;gap:14px}
  #winter-title{font-size:clamp(23px,2.63vw,29px)}
@@ -95,4 +102,14 @@
  .winter-fixture span:first-child{grid-column:1/-1;text-align:center;padding:0 18px;font-size:13px}
  .winter-fixture span:last-child{position:absolute;right:2px;top:12px}
  .winter-fixture strong{min-width:2.4em}
+}
+
+@media(max-width:540px){
+ .winter-draw>div{padding:14px 9px 5px}
+ .winter-draw table{font-size:13px}
+ .winter-draw th:first-child{width:38%}
+ .winter-draw :is(th,td):nth-child(6){width:16%}
+ .winter-draw th a{gap:2px}
+ .winter-draw th a span{display:none}
+ .winter-key{font-size:13px}
 }

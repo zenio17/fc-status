@@ -52,6 +52,71 @@ function collect(calendar,id,known) {
  // The other New Year competition uses the same dates. Require the actual draw.
  return confirmed ? games : [];
 }
+// The four groups from the 23 December LFL draw, in draw order.
+const groups={
+ A:['Перфоград','Адамас-Белогорье','Гелиодор-Боруссия'],
+ B:['Стройгарант','Стахановец','Электросила'],
+ C:['Статус','Вымпел','Турбострой'],
+ D:['Квант-Колодезный','ВЭПИ','Техно-Сонково']
+};
+function teamKey(n) {
+ const key=name(n).toLowerCase().replace(/ё/g,'е').replace(/\s*\([^)]*\)\s*$/,'')
+  .replace(/^фк\s+/,'').replace(/[^а-яa-z0-9]/g,'');
+ return ({вэпистарыйоскол:'вэпи',квант:'квантколодезный'})[key] || key;
+}
+const members=new Map(Object.values(groups).flat().map(n=>[teamKey(n),n]));
+const identify=n=>members.get(teamKey(n));
+const playoff=/финал|плей|стыков|мест[оа]|полуфин|золотой|серебряный|бронзовый|1\s*\/\s*[248]|play.?off|final|пенальти|выбыван/i;
+const totals=(rows,field)=>rows.reduce((n,r)=>n+r[field],0);
+function officialGroups(stages,id) {
+ const result={};
+ if(!Array.isArray(stages)) return result;
+ for(const stage of stages) {
+  if(stage?.tournamentId!==id || stage.isDeleted || playoff.test(stage.title) ||
+     (stage.federationId && stage.federationId!==federation) ||
+     !Array.isArray(stage.standings) || stage.standings.length!==3 || stage.standings.some(r=>!r)) continue;
+  const rows=stage.standings.map(({team,pld,w,d,l,gs,gc,pts})=>
+   ({name:identify(team?.name),pld,w,d,l,gs,gc,pts}));
+  const letter=Object.keys(groups).find(k=>groups[k].every(n=>rows.some(r=>r.name===n)));
+  if(!letter || rows.some(r=>![r.pld,r.w,r.d,r.l,r.gs,r.gc].every(n=>Number.isInteger(n)&&n>=0) ||
+     !Number.isInteger(r.pts) || r.pld!==r.w+r.d+r.l) ||
+     totals(rows,'gs')!==totals(rows,'gc') || totals(rows,'w')!==totals(rows,'l') ||
+     totals(rows,'d')%2 || !totals(rows,'pld')) continue;
+  result[letter]=rows;
+ }
+ return result;
+}
+function table(data,letter) {
+ const rows=groups[letter].map(name=>({name,pld:0,w:0,d:0,l:0,gs:0,gc:0,pts:0}));
+ const seen=new Set();
+ for(const g of data.matches) {
+  if(!Array.isArray(g.score) || g.score.length!==2 || !g.score.every(n=>Number.isInteger(n)&&n>=0)
+     || playoff.test(g.round) || (g.date&&!cupDate(g.date))) continue;
+  const a=rows.find(r=>r.name===identify(g.home)), b=rows.find(r=>r.name===identify(g.away));
+  if(!a || !b || a===b) continue;
+  const pair=[a.name,b.name].sort().join('/');
+  if(seen.has(pair)) continue;
+  seen.add(pair);
+  const [x,y]=g.score;
+  for(const [r,scored,allowed] of [[a,x,y],[b,y,x]]) {
+   r.pld++; r.gs+=scored; r.gc+=allowed;
+   if(scored===allowed){r.d++;r.pts++}
+   else if(scored>allowed){r.w++;r.pts+=3}
+   else r.l++;
+  }
+ }
+ const official=data.tournaments.map(t=>t.groups?.[letter]).filter(Boolean)
+  .sort((a,b)=>totals(b,'pld')-totals(a,'pld'))[0];
+ // A corrected score can change goals without changing the number of games.
+ const aligned=official && official.every(r=>{
+  const team=rows.find(t=>t.name===r.name);
+  return team && ['pld','w','d','l','gs','gc'].every(k=>r[k]===team[k]);
+ });
+ if(official && (totals(official,'pld')>totals(rows,'pld') || aligned)) return {rows:official,source:'РФС'};
+ if(!seen.size) return {rows,source:'Жеребьёвка'};
+ rows.sort((a,b)=>b.pts-a.pts || (b.gs-b.gc)-(a.gs-a.gc) || b.gs-a.gs);
+ return {rows,source:'Предварительно'};
+}
 async function update(previous,readData,checkMedia=true) {
  const get=async path=>{
   try{return await readData(path)}catch{if(checkMedia) console.warn('::warning::Cup: unavailable '+path.split(/[/?]/)[0]);return null}
@@ -60,21 +125,26 @@ async function update(previous,readData,checkMedia=true) {
  const matches=new Map(previous.matches.map(m=>[m.id,m]));
  const ids=await discover(get,previous.tournaments,checkMedia);
  for(const id of ids) {
-  const calendar=await get('matchescarousel/'+id);
-  if(!calendar) continue;
-  const list=collect(calendar,id,tournaments.has(id));
-  if (!list.length) continue;
-  tournaments.set(id,{id});
+  const [calendar,stages]=await Promise.all([get('matchescarousel/'+id),get('standings/'+id)]);
+  const list=calendar && kinds.every(k=>Array.isArray(calendar[k])) ? collect(calendar,id,tournaments.has(id)) : [];
+  const received=officialGroups(stages,id);
+  if (!list.length && !tournaments.has(id)) continue;
+  const cached=tournaments.get(id)?.groups || {};
+  const next={...cached};
   for (const g of list) {
    const old=matches.get(g.id);
    if(old?.score && !g.score) continue;
    matches.set(g.id,g);
   }
+  for(const [letter,rows] of Object.entries(received)) {
+   if(!cached[letter] || totals(rows,'pld')>=totals(cached[letter],'pld')) next[letter]=rows;
+  }
+  tournaments.set(id,Object.keys(next).length ? {id,groups:next} : {id});
  }
  if(checkMedia) console.log('New Year Cup: candidates',ids.length,'confirmed',tournaments.size,'matches',matches.size);
  return {tournaments:[...tournaments.values()],matches:[...matches.values()].sort((a,b)=>
   ((a.date||'9999')+(a.time||'99')+a.id).localeCompare((b.date||'9999')+(b.time||'99')+b.id))};
 }
-return {update,collect,cupTitle,ours};
+return {update,collect,cupTitle,ours,table,groups};
 })();
 if(typeof module!=='undefined') module.exports=winterData;

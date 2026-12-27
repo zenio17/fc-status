@@ -30,8 +30,34 @@
   a.append(date,home,score,away,element('span','↗'));
   return a;
  }
- function display({matches}) {
+ const tables=Object.keys(winterData.groups).map(letter=>{
+  const heading=document.getElementById('winter-'+letter);
+  const body=heading.nextElementSibling.tBodies[0];
+  const rows=new Map(winterData.groups[letter].map((n,i)=>[n,body.rows[i]]));
+  return {letter,heading,body,rows};
+ });
+ function renderTables(data) {
+  let provisional=false;
+  for(const {letter,heading,body,rows} of tables) {
+   const group=winterData.table(data,letter);
+   const badge=heading.querySelector('span');
+   badge.textContent=group.source;
+   if(group.source==='Предварительно') provisional=true;
+   group.rows.forEach((stats,i)=>{
+    const tr=rows.get(stats.name);
+    const values=[stats.pld,stats.w,stats.d,stats.l,stats.gs+':'+stats.gc,stats.pts];
+    values.forEach((value,k)=>{
+     tr.cells[k+1].textContent=group.source==='Жеребьёвка' ? '–' : value;
+    });
+    if(body.rows[i]!==tr) body.insertBefore(tr,body.rows[i]);
+   });
+  }
+  cup.querySelector('#winter-estimate').hidden=!provisional;
+ }
+ function display(data) {
+   const {matches}=data;
    if(!Array.isArray(matches)) throw Error();
+   renderTables(data);
    const key = JSON.stringify(matches);
    if(key===previous || cup.querySelector('.winter-fixture:focus')) return;
    const team = [], others = [];
@@ -64,6 +90,7 @@
    try {
     const saved=await read('winter-cup.json');
     if(!current || saved.matches.length>=current.matches.length &&
+       current.tournaments.every(t=>!t.groups || saved.tournaments.some(s=>s.id===t.id && s.groups)) &&
        current.matches.every(g=>!g.score || saved.matches.some(m=>m.id===g.id && m.score))) current=saved;
     display(current);
    } catch {
@@ -71,7 +98,7 @@
    }
    const data=await winterData.update(current || {matches:[],tournaments:[]},
     path=>read('https://api-mf.rfs.ru/client/'+path),false);
-   if(data.matches.length) {
+   if(data.matches.length || data.tournaments.some(t=>t.groups)) {
     current=data;
     display(data);
    }

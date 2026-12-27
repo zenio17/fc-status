@@ -61,6 +61,7 @@ if(document.getElementById('league'))document.getElementById('league').textConte
 if(document.getElementById('videos'))document.getElementById('videos').textContent=team+' · ВИДЕО МАТЧЕЙ';
 if(document.getElementById("cards"))document.getElementById("cards").innerHTML=(i?[['Амбассадор – Статус-2','d787272a142378c12f5f8e6507ee26dc'],['Статус-2 – Коршево','cb3419d41606e7117f1c6ef22a54a050'],['Статус-2 – Old School','d6466f8b68aec93b651906c0f4368710'],['Статус-2 – Котоffей','639e2419828c5ea0a1f14c54d6cedb6b']]:[['Статус – Воронеж-Оил','fe0ef979b8ffd3a83c144b1463a4c09b'],['Статус – HALFBACK','e3cf61ac42461f627b5674b205d57c1c'],['Статус – Богучар','edae2277b52fd471ab514f6026122026'],['Статус – ПерфоГрад','3fdc62bb0be7b2e80ba04e490e4e00b7'],['Статус – Воронеж-Оил','2facda6ccdae59cb7b7f9f964eccc35c']]).map(([n,id],j)=>'<a href="https://rutube.ru/video/'+id+'/"><small>'+(j>=(i?2:1)?'ЛЕТНИЙ':'ЗИМНИЙ')+' ЧЕМПИОНАТ</small><h3>'+n+'</h3>▶ &nbsp; Смотреть на RUTUBE ↗</a>').join('')}pick(new URLSearchParams(location.search).get("team")==="2"?1:0)
 function draw(i,base){
+const coach=document.getElementById('coach26');
 const $=q=>document.querySelector(q),q=$('input'),filter=$('select'),grid=$('#grid'),modal=$('#profile'),team=i?'Статус-2':'Статус',league=i?'Первая лига':'Суперлига';
 q.value=filter.value='';
 $('#sTitle').textContent=team.toUpperCase()+' · ФУТБОЛИСТЫ';
@@ -74,12 +75,19 @@ for(const x of squads[i]){
 if(!!x.archived!==(filter.value==='archive'))continue;
 if(!((x.last+' '+x.name).toLowerCase().replaceAll('ё','е').includes(q.value.trim().toLowerCase().replaceAll('ё','е'))) || filter.value&&!x.archived&&filter.value!==x.pos)continue;
 const button=document.createElement('button');
-button.className='player';button.dataset.profile=x.id;button.dataset.fullName=x.name+' '+x.last;button.setAttribute('aria-haspopup','dialog');
+button.className='player';button.dataset.profile=x.id;
+const coachProfile=coach?.dataset.profileId===x.id;
+button.dataset.fullName=coachProfile?coach.querySelector('b').textContent:x.name+' '+x.last;button.setAttribute('aria-haspopup','dialog');
 button.innerHTML='<div class="portrait">'+(x.photo?'<img loading="lazy" decoding="async" alt="" src="'+(x.photo.startsWith("data:")?x.photo:"../images/players/"+x.photo)+'">':x.name[0]+x.last[0])+(x.num?'<span>№ '+x.num+'</span>':'')+'</div><div class="bio"><small>'+(x.last==='Хромин'&&x.name==='Михаил'&&i?'Защитник · играющий тренер':x.pos)+'</small>'+x.name+' '+x.last+'</div>';
 const badge=button.querySelector('.portrait span');
 if(badge)shirtNumber(badge,x.num);
 button.onclick=()=>{
 modal.innerHTML='<button aria-label="Закрыть">×</button>'+button.innerHTML+'<div class="summary"><section class="career"></section><a href="'+base+'profile/'+x.id+'" target="_blank" rel="noopener">Профиль на сайте РФС ↗</a></div>';
+if(coachProfile){
+ const bio=modal.querySelector('.bio');
+ bio.lastChild.textContent=button.dataset.fullName;
+ bio.append(coach.querySelector('time').cloneNode(true));
+}
 const close=()=>movePortrait(modal,button,()=>{modal.close();button.focus({preventScroll:true})});
 modal.querySelector('button').onclick=close;
 modal.oncancel=e=>{e.preventDefault();close()};modal.querySelector('.bio').id='profile-name';movePortrait(button,modal,()=>{modal.showModal();modal.scrollTop=0;showCareer(modal.querySelector('.career'),x.id)})};
