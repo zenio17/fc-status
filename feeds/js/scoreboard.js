@@ -64,18 +64,34 @@ function calendar(t,i){
  if(c.dataset.updated===version)return;
  c.dataset.updated=version;
  const saved=original[i];
+ const previous=new Map([...c.querySelectorAll(':scope > details.game[data-match-id]')].map(e=>[e.dataset.matchId,e]));
  const opened=c.querySelector('.rounds')?.open;
  const arch=c.querySelector(':scope > details:last-child');
  const fragment=document.createElement('div');
  fragment.innerHTML='<h2>'+t.team+'</h2><a href="../table/index.html'+(i?'?team=2':'')+'">'+escape(t.title)+' · Таблица →</a><h3>'+(nearest?.live?'Матч идёт':'Ближайший матч')+'</h3>'+fixture(nearest)+
  '<details class="rounds" '+(opened?'open':'')+'><summary>Календарь 2026/27 · осталось '+games.length+'</summary>'+games.map(fixture).join('')+'</details><h3>Результаты зимнего чемпионата</h3>';
  for(const g of results(t)){
-  const el=saved.find(e=>e.querySelector('summary div').textContent.trim()===g.home+' — '+g.away)||document.createElement('details');
+  const el=previous.get(g.id)||saved.find(e=>e.querySelector('summary div').textContent.trim()===g.home+' — '+g.away)||document.createElement('details');
   el.className='game';
   if(!el.querySelector('summary'))el.innerHTML='<summary></summary><p>'+escape(g.venue)+'</p>';
   el.querySelector('summary').innerHTML='<small>'+date(g)+' · '+escape(g.round)+'</small><div>'+pair(g)+'</div><b>'+g.score.join(' : ')+'</b>';
   if(!el.querySelector('a[href*="/match/"]'))el.insertAdjacentHTML('beforeend','<a href="'+root+'match/'+g.id+'">Протокол ЛФЛ ↗</a>');
   el.dataset.matchId=g.id;
+  el.id='match-'+g.id;
+  if(!el.querySelector('ul')&&typeof eventPanel==='function'){
+   let panel=el.querySelector('.game-events');
+   if(!panel){
+    panel=document.createElement('section');
+    panel.className='game-events';
+    panel.setAttribute('aria-label','Статистика и ход матча');
+    el.querySelector('summary').after(panel);
+    panel.renderEvents=eventPanel(panel,panel);
+   }
+   const loadEvents=()=>{if(el.open)panel.renderEvents(g,t.updated)};
+   el.ontoggle=loadEvents;
+   if(location.hash==='#'+el.id)el.open=true;
+   loadEvents();
+  }
   fragment.append(el);
  }
  c.replaceChildren(...fragment.children,arch);

@@ -48,6 +48,10 @@ jobs:
           if test "$NEWS" = true; then args+=(--news); fi
           (cd feeds && node ../runner/tools/feeds.cjs "${args[@]}") || echo 'partial=yes' >> "$GITHUB_OUTPUT"
           (cd feeds && node ../automation/winter-cup.cjs) || echo '::warning::Cup unavailable, retaining previous matches'
+          (cd feeds && CLUB_PUBLIC_ROOT=../public node ../automation/club-sync.cjs) || echo '::warning::Keeping previous tables and protocols'
+          CLUB_FEED_ROOT=feeds python3 automation/channel.py || echo '::warning::Club channel unavailable, keeping previous posts'
+          git add feeds/js/snapshot.js feeds/js/protocols.js feeds/video/broadcasts.json
+          git add feeds/universe/channel.json 'feeds/universe/channel/*.jpg'
           git add feeds/winter-cup.json
           git add feeds/calendar.json feeds/video/matches.json feeds/lfl/news.json 2>/dev/null || git add feeds
           if ! git diff --cached --quiet; then
@@ -72,4 +76,5 @@ jobs:
         id: retry
         if: steps.deployment.outcome == 'failure'
       - if: steps.sync.outputs.partial == 'yes'
-        run: exit 1
+        run: exit 1
+

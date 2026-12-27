@@ -1,7 +1,7 @@
 name: Find FC Status broadcasts
 on:
   schedule:
-    - cron: '11,41 * * * *'
+    - cron: '11,26,41,56 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 235
+    timeout-minutes: 338
     steps:
       - uses: actions/checkout@v4
         with:

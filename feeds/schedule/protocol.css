@@ -1,0 +1,28 @@
+#fixtures .game[data-match-id]{scroll-margin-top:106px}
+#fixtures .game[data-match-id] summary:after{content:"Голы, карточки и статистика  ＋";color:var(--gold)}
+#fixtures .game[data-match-id][open] summary:after{content:"Свернуть  −"}
+#fixtures .game-events{background:#121318;color:var(--chalk);border-radius:14px;padding:14px;margin:10px 0;min-width:0;font:15px/1.35 Arial;overflow-wrap:anywhere}
+.game-events h4,.game-events em{display:block;color:var(--gold);font:bold 12px Arial;letter-spacing:.06em;text-transform:uppercase;margin:12px 0}
+.game-events em{text-align:center;background:#27282e;padding:8px;border-radius:6px}
+.game-events div[data-minute]{display:grid;grid-template-columns:42px minmax(0,1fr) 38px;align-items:center;padding:9px 0;border-top:1px solid #ffffff25;text-align:left}
+#fixtures .game-events time{color:var(--gold);font:bold 14px Arial}
+#fixtures .game-events small{display:block;font:13px/1.4 Arial;letter-spacing:0;color:var(--silver)}
+.game-events div[data-minute] b{justify-self:end;font:21px O;color:var(--gold)}
+.game-events b:is(.yc,.rc){width:13px;height:18px;border-radius:2px;background:#ffcf38;transform:rotate(9deg)}
+.game-events b.rc{background:#f45656}
+.game-events .match-clock{display:grid;gap:4px}
+.game-events output{font:22px/1.25 O,Arial;color:var(--gold)}
+.game-events input{accent-color:var(--gold);width:100%;margin:0;cursor:pointer;height:34px}
+.game-events .match-clock>span{display:flex;justify-content:space-between;color:var(--silver)}
+.game-events i{font:600 12px Arial}
+.game-events .later{opacity:.68}
+.game-events .at-minute{background:#ffc04418}
+#fixtures .game-events .protocol-stats{margin:12px 0;padding:8px;background:#202127;border-radius:10px}
+#fixtures .game-events .protocol-stats p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);gap:4px;align-items:center;text-align:center;padding:6px 0;margin:0;font:13px/1.3 Arial}
+.game-events .protocol-stats p+p{border-top:1px solid var(--line)}
+.game-events .protocol-stats strong{color:var(--gold);font:16px/1.15 O,Arial}
+.game-events .protocol-stats b{color:var(--chalk);font:20px/1 O,Arial}
+
+#fixtures .game-events .protocol-stats p:first-child{grid-template-columns:1fr minmax(0,1.05fr) 1fr}
+#fixtures .game .match-replay{box-sizing:border-box;max-width:100%;margin-inline:0}
+@media(max-width:480px){#fixtures .game-events .protocol-stats strong{font-size:14px}}

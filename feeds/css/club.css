@@ -253,7 +253,8 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
 #recordings a:hover{color:var(--gold)}
 #club-home #teams.roof-stage .hero img{object-fit:contain;object-position:center}
 #club-home #teams.roof-stage .hero{aspect-ratio:1280/728;background-size:contain;background-repeat:no-repeat;background-position:center}
-.second-team #club-home #teams.roof-stage .hero{aspect-ratio:1280/781}
+.second-team #club-home #teams.roof-stage .hero{aspect-ratio:3/2}
+#mc-events{scroll-margin-top:100px}
 #club-home #teams.roof-stage .hero:after{background:linear-gradient(90deg,#10111455,transparent 9%)}
 #club-home #teams.roof-stage:before{display:none}
 #club-home :is(#life-title,.mc-head h2){font-size:var(--section-size)}

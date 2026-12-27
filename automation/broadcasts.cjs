@@ -22,7 +22,7 @@ function candidates(calendar,existing,now) {
  return Object.values(calendar).filter(g=>{
   const team=['Статус','Статус-2'][g.team],delta=kickoff(g)-now;
   return !!team && [g.home,g.away].includes(team) && !g.score && /^[a-f0-9]{24}$/.test(g.id) &&
-   delta<=150*minute && delta>=-75*minute && existing[g.id]?.date!==g.date;
+   delta<=205*minute && delta>=-130*minute && existing[g.id]?.date!==g.date;
  }).sort((a,b)=>kickoff(a)-kickoff(b));
 }
 async function request(url,opts={}) {
@@ -49,7 +49,7 @@ async function watch() {
  }
  const start=Date.now(),path='video/broadcasts.json';
  let lastOK=start;
- while(Date.now()-start<230*minute){
+ while(Date.now()-start<330*minute){
   try{
    const [calendar,current]=await Promise.all([file('calendar.json'),file(path)]);
    const now=Date.now(),pending=candidates(calendar.data,current.data,now);

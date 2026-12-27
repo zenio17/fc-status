@@ -5,7 +5,7 @@
  }
  const $=id=>document.getElementById('mc-'+id),canvas=document.querySelector('#centre canvas');
  const shown=new Set();
- let last=new URLSearchParams(location.search).has('vote'),seq=0,renderSeq=0,posterKey='',timer,observer;
+ let last=new URLSearchParams(location.search).has('vote')||location.hash==='#mc-events',manual=last,previousTeam='',seq=0,renderSeq=0,posterKey='',timer,observer;
  const image=async url=>{const img=new Image();img.src=url;try{await img.decode();return img}catch{return null}};
  const date=g=>g.date?new Date(g.date+'T12:00:00+03:00').toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'}):'Дата уточняется';
  let videoRequest,videoTime=0;
@@ -175,6 +175,10 @@
    }
    const g=selectedGame;
    if(!g)return;
+   if(g.score&&!validBroadcast(g)){
+    const replay=(await recordings()).find(x=>x.match===g.id&&x.date===g.date&&x.home===g.home&&x.away===g.away);
+    if(replay)broadcasts.set(g.id,replay);
+   }
    const now=Date.now(),elapsed=now-Date.parse(g.date+'T'+g.time+':00+03:00');
    if(!validBroadcast(g) && (g.live || g.score || (elapsed>=-15*60000 && elapsed<=120*60000)) && now-lastCheck>25000){
     lastCheck=now;
@@ -209,6 +213,11 @@
   if(location.hash==='#mc-tv' && !tv.dataset.jumped){tv.dataset.jumped='1';tv.scrollIntoView({block:'start'})}
  }
  function render({t,g:next,r}){
+  if(previousTeam&&previousTeam!==t.id){manual=false;watched=null}
+  previousTeam=t.id;
+  const kickoff=m=>Date.parse(m?.date+'T'+m?.time+':00+03:00');
+  const imminent=next?.live||Math.abs(kickoff(next)-Date.now())<2*3600000;
+  if(!manual)last=!!r&&!imminent&&Date.now()-kickoff(r)<24*3600000;
   if(watched&&watched===r?.id)last=true;
   watched=!last&&next?.live?next.id:null;
   $('next').textContent=next?.live?'Сейчас на поле':'Ближайший матч';
@@ -280,8 +289,8 @@
    }
   }
  }
- $('next').onclick=()=>{last=false;render(window.clubBoard)};
- $('last').onclick=()=>{last=true;render(window.clubBoard)};
+ $('next').onclick=()=>{manual=true;last=false;render(window.clubBoard)};
+ $('last').onclick=()=>{manual=true;last=true;render(window.clubBoard);$('events').open=true};
  window.renderCentre=render;
 })();
 

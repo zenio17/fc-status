@@ -136,7 +136,7 @@
   const img=a.querySelector('img');
   img.onerror=()=>{img.hidden=true};img.src=url;img.hidden=false;
  };
- fetch('universe/channel.json').then(r=>r.json()).then(posts=>{
+ fetch('universe/channel.json',{cache:'no-store'}).then(r=>r.json()).then(posts=>{
   const item=posts.filter(p=>p.parts?.length&&p.id&&Date.parse(p.date)<=Date.now()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
   if(!item)return;
   const headline=item.parts.map(([s])=>s).join('').trim().split('\n')[0];
@@ -155,7 +155,7 @@
   if(key===fixtureKey)return;
   fixtureKey=key;
   duel.replaceChildren();
-  fallback.src=second?'images/status-2-760.webp':'images/story-club.webp';
+  fallback.src=second?'images/status-2-team-900.webp':'images/story-club.webp';
   fallback.hidden=false;
   if(!g||typeof duelPlayers==='undefined')return;
   const pair=[g.home,g.away].map(n=>duelPlayers[n.trim()]);
@@ -188,7 +188,7 @@
   if(!item||!/^([a-f0-9]{32})$/.test(item.video))return;
   card(film,'▶ RUTUBE · '+date(r.date),r.home+' '+r.score.join(':')+' '+r.away);
   film.href='https://rutube.ru/video/'+item.video+'/';film.target='_blank';film.rel='noopener';
-  cover(film,t.team==='Статус'?'images/status-760.webp':'images/status-2-760.webp');
+  cover(film,t.team==='Статус'?'images/status-760.webp':'images/status-2-team-900.webp');
  }
  document.addEventListener('club-board',e=>render(e.detail));
  if(window.clubBoard)render(window.clubBoard);

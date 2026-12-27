@@ -9,31 +9,46 @@ function readMatchEvents(data,g){
    if(!Number.isInteger(minute)||minute<0)return null;
    const type=x.missedPenalty?'miss':x.owngoal?'own':kind;
    list.push({side,type,minute,extra:Number(x.addon)||0,
-    player:x.player?.surname||'',pass:x.assistant?.surname||''});
+    player:x.player?.surname?.trim()||'',pass:x.assistant?.surname?.trim()||''});
   }
  }
  return list.sort((a,b)=>a.minute-b.minute||a.extra-b.extra);
 }
 if(typeof module!=='undefined')module.exports=readMatchEvents;
-const showMatchEvents=(()=>{
+function consistentScore(events,board){
+ if(!events?.length||!board)return false;
+ const goals=[0,0];
+ for(const x of events)if(x.type==='goal'||x.type==='own')goals[x.type==='own'?1-x.side:x.side]++;
+ return goals[0]===board[0]&&goals[1]===board[1];
+}
+function eventPanel(box,body,expand=false){
  let current='';
  return async (g,updated)=>{
-  const box=document.getElementById('mc-events'),body=box.querySelector('div');
   const board=g.score||g.inPlay;
   const key=board?g.id+'-'+board.join('-')+(g.live?'-'+updated:''):'';
-  const keepOpen=box.open&&current.startsWith(g.id);
   if(current===key)return;
-  current=key;box.hidden=!key;box.open=keepOpen;body.replaceChildren();
+  if(expand)box.open=!!key&&(current.startsWith(g.id)?box.open:!!g.score);
+  current=key;box.hidden=!key;body.replaceChildren();
   if(!key)return;
   body.textContent='Загружаем протокол РФС…';
-  let events=g.live?null:eventBackup[g.id];
+  let events=g.live?null:(typeof winterEvents!=='undefined'&&winterEvents[g.id])||eventBackup[g.id];
+  if(!consistentScore(events,board))events=null;
+  if(events)paint(events);
   try{
-   const response=await fetch('https://api-mf.rfs.ru/client/matchinfo/'+g.id+'?full=true',{signal:AbortSignal.timeout(7000)});
-   if(response.ok)events=readMatchEvents(await response.json(),g)??events;
-  }catch{}
-  if(current!==key)return;
-  body.textContent='Подробности матча пока недоступны. Посмотреть протокол можно по ссылке РФС ниже.';
-  if(!events?.length)return;
+   const response=await fetch('https://api-mf.rfs.ru/client/matchinfo/'+g.id+'?full=true',{cache:'no-store',signal:AbortSignal.timeout(8500)});
+   if(current!==key||!response.ok)return;
+   const fresh=readMatchEvents(await response.json(),g);
+   if(current===key&&consistentScore(fresh,board)&&JSON.stringify(fresh)!==JSON.stringify(events)){
+    events=fresh;paint(fresh);
+   }
+  }catch{ /* Keep the verified protocol already displayed. */ }
+  finally{
+   if(current===key&&!events){
+    body.textContent='Подробности матча пока недоступны. Откройте протокол РФС.';
+    current='';
+   }
+  }
+  function paint(events){
   const fragment=document.createDocumentFragment(),score=[0,0];
   function add(parent,tag,text){
    const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
@@ -98,8 +113,14 @@ const showMatchEvents=(()=>{
   }
   range.oninput=seek;seek();
   body.replaceChildren(track,stats,fragment);
+  }
  };
-})();
+}
+const showMatchEvents=(g,updated)=>{
+ const box=document.getElementById('mc-events');
+ box.renderEvents??=eventPanel(box,box.querySelector('div'),true);
+ return box.renderEvents(g,updated);
+};
 
 
 const eventBackup={"6afda594fd0eed7ca7d1d588":[{"side":1,"type":"goal","minute":17,"extra":0,"player":"Локтев","pass":""},{"side":1,"type":"goal","minute":19,"extra":0,"player":"Поспелов","pass":"Мацнев"},{"side":0,"type":"goal","minute":34,"extra":0,"player":"Анисимов","pass":"Лунев"},{"side":1,"type":"yc","minute":38,"extra":0,"player":"Москальченко","pass":""},{"side":0,"type":"goal","minute":45,"extra":0,"player":"Никитин","pass":"Анисимов"}],"6afda7bbfd0eed8455d1dafa":[{"side":0,"type":"goal","minute":2,"extra":0,"player":"Ершов","pass":""},{"side":1,"type":"goal","minute":21,"extra":0,"player":"Крысанов","pass":""},{"side":0,"type":"goal","minute":31,"extra":0,"player":"Азаров","pass":"Скопинцев"},{"side":0,"type":"goal","minute":32,"extra":0,"player":"Степанов","pass":""},{"side":0,"type":"miss","minute":50,"extra":0,"player":"Сычев","pass":""}],"6afda583e05ee06ffc6b6313":[{"side":0,"type":"goal","minute":9,"extra":0,"player":"Калинин","pass":"Петров"},{"side":0,"type":"goal","minute":18,"extra":0,"player":"Калинин","pass":"Лунев"},{"side":0,"type":"goal","minute":25,"extra":0,"player":"Петров","pass":"Анисимов"},{"side":0,"type":"goal","minute":36,"extra":0,"player":"Петров","pass":"Нартов"},{"side":1,"type":"goal","minute":38,"extra":0,"player":"Вязовский","pass":""},{"side":0,"type":"yc","minute":43,"extra":0,"player":"Лунев","pass":""},{"side":0,"type":"goal","minute":46,"extra":0,"player":"Сергеев","pass":"Елесин"},{"side":0,"type":"goal","minute":50,"extra":0,"player":"Калинин","pass":""}],"6afda5d8fd0eedfb08d1d694":[{"side":0,"type":"goal","minute":9,"extra":0,"player":"Анисимов","pass":"Елесин"},{"side":0,"type":"goal","minute":21,"extra":0,"player":"Петров","pass":"Сергеев"},{"side":1,"type":"yc","minute":38,"extra":0,"player":"Елагин","pass":""},{"side":0,"type":"goal","minute":50,"extra":2,"player":"Петров","pass":"Елесин"}],"6afda594fd0eedbb89d1d558":[{"side":0,"type":"goal","minute":7,"extra":0,"player":"Романов","pass":"Щербак"},{"side":1,"type":"goal","minute":19,"extra":0,"player":"Лунев","pass":"Никитин"},{"side":0,"type":"yc","minute":22,"extra":0,"player":"Бозюков","pass":""},{"side":1,"type":"rc","minute":22,"extra":0,"player":"Шамонин ","pass":""},{"side":0,"type":"goal","minute":37,"extra":0,"player":"Хренов","pass":"Диский"},{"side":1,"type":"goal","minute":46,"extra":0,"player":"Лунев","pass":"Никитин"},{"side":1,"type":"yc","minute":50,"extra":1,"player":"Кательников","pass":""},{"side":0,"type":"goal","minute":50,"extra":4,"player":"Кушталов","pass":""},{"side":1,"type":"yc","minute":50,"extra":4,"player":"Нартов","pass":""},{"side":1,"type":"goal","minute":50,"extra":6,"player":"Сергеев","pass":"Лунев"},{"side":0,"type":"rc","minute":50,"extra":7,"player":"Сукочев","pass":""}],"6afda594fd0eed0557d1d564":[{"side":0,"type":"goal","minute":3,"extra":0,"player":"Петров","pass":"Анисимов"},{"side":0,"type":"yc","minute":18,"extra":0,"player":"Лунев","pass":""},{"side":1,"type":"yc","minute":20,"extra":0,"player":"Сигачев","pass":""},{"side":1,"type":"yc","minute":24,"extra":0,"player":"Худяков","pass":""},{"side":0,"type":"goal","minute":25,"extra":2,"player":"Петров","pass":"Никитин"},{"side":1,"type":"goal","minute":29,"extra":0,"player":"Шишкин","pass":""},{"side":1,"type":"goal","minute":48,"extra":0,"player":"Уваров","pass":"Сигачев"}],"6afda795e05ee052a76b663f":[{"side":0,"type":"goal","minute":12,"extra":0,"player":"Степанов","pass":""},{"side":0,"type":"goal","minute":12,"extra":0,"player":"Степанов","pass":""},{"side":0,"type":"yc","minute":21,"extra":0,"player":"Палагутин","pass":""},{"side":1,"type":"yc","minute":31,"extra":0,"player":"Зенков","pass":""},{"side":1,"type":"goal","minute":47,"extra":0,"player":"Ненахов","pass":""},{"side":0,"type":"yc","minute":48,"extra":0,"player":"Барклесис","pass":""},{"side":1,"type":"yc","minute":48,"extra":0,"player":"Панов","pass":""},{"side":0,"type":"goal","minute":52,"extra":0,"player":"Сычев","pass":"Барклесис"}],"6afda7bbfd0eedaf93d1db09":[{"side":0,"type":"goal","minute":3,"extra":0,"player":"Осипов","pass":"Кравцов"},{"side":1,"type":"goal","minute":4,"extra":0,"player":"Сычев","pass":"Крмаджян"},{"side":0,"type":"yc","minute":14,"extra":0,"player":"Черемисинов","pass":""},{"side":0,"type":"yc","minute":19,"extra":0,"player":"Барков","pass":""},{"side":1,"type":"goal","minute":19,"extra":0,"player":"Барклесис","pass":"Скопинцев"},{"side":0,"type":"yc","minute":23,"extra":0,"player":"Шкиря","pass":""},{"side":0,"type":"goal","minute":25,"extra":0,"player":"Харитонов","pass":"Андреев"},{"side":0,"type":"yc","minute":29,"extra":0,"player":"Малахов","pass":""},{"side":1,"type":"goal","minute":31,"extra":0,"player":"Степанов","pass":"Палагутин"},{"side":0,"type":"goal","minute":35,"extra":0,"player":"Осипов","pass":"Полев"},{"side":1,"type":"yc","minute":36,"extra":0,"player":"Барклесис","pass":""},{"side":1,"type":"goal","minute":45,"extra":0,"player":"Сычев","pass":""},{"side":0,"type":"goal","minute":48,"extra":0,"player":"Осипов","pass":""},{"side":1,"type":"goal","minute":49,"extra":0,"player":"Крмаджян","pass":"Барклесис"}],"6afda7bbfd0eed38efd1dacc":[{"side":1,"type":"goal","minute":15,"extra":0,"player":"Мозговой","pass":""},{"side":1,"type":"goal","minute":24,"extra":0,"player":"Хромин","pass":"Шурко"},{"side":1,"type":"goal","minute":26,"extra":0,"player":"Мозговой","pass":""},{"side":1,"type":"goal","minute":31,"extra":0,"player":"Крмаджян","pass":"Сычев"},{"side":1,"type":"goal","minute":38,"extra":0,"player":"Скопинцев","pass":"Сычев"},{"side":1,"type":"goal","minute":42,"extra":0,"player":"Степанов","pass":""},{"side":0,"type":"goal","minute":49,"extra":0,"player":"Гнибеда","pass":""}],"6afda7bbfd0eed0279d1dad7":[{"side":1,"type":"goal","minute":5,"extra":0,"player":"Власюк","pass":""},{"side":1,"type":"goal","minute":7,"extra":0,"player":"Власюк","pass":"Крикуненко"},{"side":1,"type":"yc","minute":12,"extra":0,"player":"Морозов","pass":""},{"side":1,"type":"goal","minute":26,"extra":0,"player":"Гончаров","pass":"Мешков"},{"side":1,"type":"yc","minute":27,"extra":0,"player":"Гончаров","pass":""},{"side":0,"type":"yc","minute":31,"extra":0,"player":"Еремин","pass":""},{"side":1,"type":"goal","minute":35,"extra":0,"player":"Крикуненко","pass":""},{"side":1,"type":"goal","minute":49,"extra":0,"player":"Крикуненко","pass":"Садовский"}]};
