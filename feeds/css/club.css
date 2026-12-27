@@ -262,10 +262,26 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
 #club-home .story-grid strong{font:var(--card-size)/1.14 var(--display);overflow-wrap:anywhere;text-wrap:balance}
 #club-home .story-grid span{line-height:1.55;letter-spacing:.08em}
 #club-home .story-grid #latest-post strong{font-size:clamp(24px,2.7vw,52px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
-#club-home #next-game{background:var(--gold) url('../images/logo.webp') 97% 12% / auto 45% no-repeat;color:var(--ink)}
-#club-home #next-game:before{background:linear-gradient(15deg,#ffc044 38%,#ffc04470)}
-#club-home #next-game span,#club-home #next-game strong{color:var(--ink);text-shadow:none}
-#club-home #next-game:after{color:var(--ink);background:#fff6}
+#club-home #next-game{background:#24252a;color:var(--chalk)}
+#club-home #next-game:before{background:linear-gradient(0deg,#06070afa 3%,#090a0de6 24%,#10111430 65%,transparent 86%)}
+#club-home #next-game .game-duel{
+ position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:1fr 1fr;
+ background:linear-gradient(112deg,#73501c,#bc8836 47%,#515966 47.4%,#242933);
+}
+#club-home #next-game .game-duel:empty{display:none}
+#club-home #next-game .game-duel:before{
+ content:"";position:absolute;inset:0;background:url('../images/roof-weave.svg') center/340px;opacity:.55
+}
+#club-home #next-game .game-duel img{
+ position:relative;inset:auto;z-index:0;display:block;width:100%;height:100%;min-height:0;
+ object-fit:contain;object-position:center top;border-radius:0;transform-origin:top center;
+ transform:translate(var(--shift,0%),4%) scale(var(--zoom,1));
+}
+#club-home #next-game .game-duel img:first-child{--shift:9%}
+#club-home #next-game .game-duel img:last-child{--shift:-9%}
+#club-home #next-game .game-duel img[src$="dadcffe8.png"]{--shift:1%}
+#club-home #next-game .game-duel img[src$="5367de4d.png"]{--zoom:1.16}
+#club-home #next-game .game-duel img[src$="9a446a26.png"]{--zoom:.88}
 #club-home #latest-film img{object-position:center 25%}
 @media(min-width:1000px){
  #club-home .story-grid{grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(clamp(184px,14vw,280px),auto))}
@@ -323,7 +339,7 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
 #club-home .roof-stage .hero img{max-width:100%}
 #club-home .crest-light{overflow:visible}
 #club-home .story-grid #latest-post:before{background:linear-gradient(0deg,#07080bfa 3%,#08090cbd 50%,#10111422)}
-#club-home .story-grid a:not(#next-game) strong{color:var(--chalk)}
+#club-home .story-grid a strong{color:var(--chalk)}
 @media(min-width:931px){
  #club-people #people .pair:not(.three){grid-template-columns:repeat(3,minmax(0,1fr));width:calc(75% - var(--gap) / 4);margin-inline:auto;display:grid}
  #club-people #people .pair:not(.three) .club-leader-portrait{aspect-ratio:4/5}

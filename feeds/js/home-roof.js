@@ -147,11 +147,37 @@
   if(photo)cover(post,'universe/channel/'+encodeURIComponent(photo));
   else post.querySelector('img').hidden=true;
  }).catch(()=>{ /* The link to the journal remains usable offline. */ });
+ const duel=fixture.querySelector('.game-duel');
+ const fallback=fixture.querySelector('.game-cover');
+ let fixtureKey='';
+ function showFixture(g,second) {
+  const key=JSON.stringify([second,g?.home,g?.away]);
+  if(key===fixtureKey)return;
+  fixtureKey=key;
+  duel.replaceChildren();
+  fallback.src=second?'images/status-2-760.webp':'images/story-club.webp';
+  fallback.hidden=false;
+  if(!g||typeof duelPlayers==='undefined')return;
+  const pair=[g.home,g.away].map(n=>duelPlayers[n.trim()]);
+  if(!pair.every(p=>p?.photo))return;
+  const pics=pair.map(p=>{
+   const img=new Image();
+   img.alt='';
+   img.src=p.photo;
+   return img;
+  });
+  Promise.all(pics.map(img=>img.decode())).then(()=>{
+   if(key!==fixtureKey)return;
+   duel.replaceChildren(...pics);
+   fallback.hidden=true;
+  }).catch(()=>{if(key===fixtureKey)fixtureKey=''});
+ }
  let cycle=0;
  async function render({t,g,r}){
   const turn=++cycle;
   const query=t.team==='Статус-2'?'?team=2':'';
   fixture.href='schedule/index.html'+query;
+  showFixture(g,!!query);
   card(fixture,g?.date?date(g.date)+(g.time?' · '+g.time+' МСК':''):'Расписание',g?g.home+' — '+g.away:'Дата уточняется');
   film.href='schedule/index.html'+query+'#recordings';film.removeAttribute('target');
   film.querySelector('img').hidden=true;
