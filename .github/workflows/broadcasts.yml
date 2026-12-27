@@ -1,0 +1,29 @@
+name: Find FC Status broadcasts
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'automation/broadcasts.cjs'
+      - '.github/workflows/broadcasts.yml'
+permissions:
+  contents: write
+concurrency:
+  group: status-broadcasts
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: automation
+          persist-credentials: false
+      - name: Match the official LFL stream to the scheduled fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node automation/broadcasts.cjs

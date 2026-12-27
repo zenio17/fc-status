@@ -50,3 +50,5 @@
 #centre #mc-tv h3{margin:0;font:clamp(21px,2.1vw,36px)/1.2 var(--display)}
 #centre #mc-tv a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:700 15px/1.3 var(--copy)}
 #mc-tv iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:var(--corner,18px);background:#101116}
+
+#mc-links [data-tv][hidden]{display:none}

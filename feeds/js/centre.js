@@ -152,10 +152,47 @@
  }
  let watched;
  const tv=$('tv');
- const broadcasts=new Map([['6afda7bbfd0eedb8f6d1daf2','2f1d7029ff8f1353275f0ee994d13112']]);
+ const broadcasts=new Map();
+ let selectedGame,checking=false,lastCheck=0,localLoaded=false;
+ const broadcastFeed='https://raw.githubusercontent.com/zenio17/fc-status/main/feeds/video/broadcasts.json';
+ function validBroadcast(g){
+  const item=broadcasts.get(g?.id);
+  return item && item.date===g.date && item.home===g.home && item.away===g.away &&
+   /^[a-f0-9]{32}$/.test(item.video) ? item.video : null;
+ }
+ async function refreshTV(){
+  if(!selectedGame||document.hidden||checking||validBroadcast(selectedGame))return;
+  checking=true;
+  const read=async url=>{
+   const response=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000)});
+   if(!response.ok)throw Error('Broadcast data unavailable');
+   const data=await response.json();
+   for(const [id,item] of Object.entries(data))if(/^[a-f0-9]{24}$/.test(id)&&item)broadcasts.set(id,item);
+  };
+  try{
+   if(!localLoaded){
+    try{await read('video/broadcasts.json');localLoaded=true}catch{}
+   }
+   const g=selectedGame;
+   if(!g)return;
+   const now=Date.now(),elapsed=now-Date.parse(g.date+'T'+g.time+':00+03:00');
+   if(!validBroadcast(g) && (g.live || g.score || (elapsed>=-15*60000 && elapsed<=120*60000)) && now-lastCheck>25000){
+    lastCheck=now;
+    await read(broadcastFeed+'?m='+Math.floor(now/30000));
+   }
+  }catch{ /* Keep the calendar and the last working player. */ }
+  finally{
+   checking=false;
+   if(validBroadcast(selectedGame)) showBroadcast(selectedGame);
+  }
+ }
+ setInterval(refreshTV,30000);
+ document.addEventListener('visibilitychange',refreshTV);
  function showBroadcast(g){
-  const video=broadcasts.get(g?.id);
+  const video=validBroadcast(g);
   tv.hidden=!video;
+  const jump=$('links').querySelector('[data-tv]');
+  if(jump)jump.hidden=!video;
   if(!video){tv.querySelector('iframe')?.remove();return}
   $('tv-name').textContent=(g.score?'Запись':'Трансляция')+' · '+g.home+' — '+g.away;
   tv.querySelector('a').href='https://rutube.ru/video/'+video+'/';
@@ -169,6 +206,7 @@
   frame.allowFullscreen=true;
   frame.loading='lazy';
   tv.append(frame);
+  if(location.hash==='#mc-tv' && !tv.dataset.jumped){tv.dataset.jumped='1';tv.scrollIntoView({block:'start'})}
  }
  function render({t,g:next,r}){
   if(watched&&watched===r?.id)last=true;
@@ -176,7 +214,10 @@
   $('next').textContent=next?.live?'Сейчас на поле':'Ближайший матч';
   const id=++renderSeq;clearInterval(timer);
   const g=last&&r?r:next||r;
+  if(selectedGame?.id!==g?.id)lastCheck=0;
+  selectedGame=g;
   showBroadcast(g);
+  refreshTV();
   document.getElementById('centre').classList.toggle('has-result',!!g?.score);
   $('next').hidden=!next;$('last').hidden=!r;
   if(!g){++seq;posterKey='';observer?.disconnect();document.querySelector('#centre').hidden=true;return}
@@ -213,7 +254,9 @@
   }else compare.textContent='Сравнение команд пока недоступно.';
   const links=$('links'),q=t.team==='Статус'?'':'?team=2';links.replaceChildren();
   function link(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;if(url.startsWith('https:')){a.target='_blank';a.rel='noopener'}links.append(a)}
-  if(!tv.hidden)link(g.score?'Смотреть запись ↓':'Смотреть трансляцию ↓','#mc-tv');
+  link(g.score?'Смотреть запись ↓':'Смотреть трансляцию ↓','#mc-tv');
+  links.lastElementChild.dataset.tv='';
+  links.lastElementChild.hidden=tv.hidden;
   link('Таблица','table/index.html'+q);link('Все матчи','schedule/index.html'+q);
   link(g.score?'Протокол РФС ↗':'Матч на РФС ↗','https://vmf.rfs.ru/region36/lfl36/match/'+g.id);
   if(!g.score&&g.venue)link('На карте ↗','https://yandex.ru/maps/?text='+encodeURIComponent('Воронеж '+g.venue));
