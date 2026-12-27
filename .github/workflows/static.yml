@@ -47,6 +47,8 @@ jobs:
           args=()
           if test "$NEWS" = true; then args+=(--news); fi
           (cd feeds && node ../runner/tools/feeds.cjs "${args[@]}") || echo 'partial=yes' >> "$GITHUB_OUTPUT"
+          (cd feeds && node ../automation/winter-cup.cjs) || echo '::warning::Cup unavailable, retaining previous matches'
+          git add feeds/winter-cup.json
           git add feeds/calendar.json feeds/video/matches.json feeds/lfl/news.json 2>/dev/null || git add feeds
           if ! git diff --cached --quiet; then
             git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Update LFL public data'
@@ -70,4 +72,4 @@ jobs:
         id: retry
         if: steps.deployment.outcome == 'failure'
       - if: steps.sync.outputs.partial == 'yes'
-        run: exit 1
+        run: exit 1
