@@ -16,11 +16,53 @@ const results=t=>t.games.filter(g=>g.score).reverse();
 const fixture=g=>g?'<div class="fixture"><small>'+escape(g.round)+' · '+date(g)+'</small><strong>'+pair(g)+'</strong><span>'+escape(g.venue)+'</span></div>':'Матчей в календаре больше нет';
 const cols=[...document.querySelectorAll('.teamcal')];
 const original=cols.map(c=>[...c.querySelectorAll(':scope > details.game')]);
+// Official finished matches, including clubs outside our own fixture lists.
+// Keep the full standings snapshot and its timestamp untouched.
+const calendarUrl=new URL('../calendar.json',document.currentScript.src);
+const published=new Map(),direct=new Map();
+function accept(map,g){
+ if(!g||!data.some(t=>t.id===g.league)||!/^[a-f0-9]{24}$/.test(g.id)||
+    !g.home||!g.away||!/^\d{4}-\d{2}-\d{2}$/.test(g.date)||!parseInt(g.round,10)||
+    !Array.isArray(g.score)||g.score.length!==2||!g.score.every(n=>Number.isInteger(n)&&n>=0&&n<100))return;
+ map.set(g.id,g);
+}
+function recent(t,carousel){
+ for(const m of carousel.recent||[]){
+  if(m.live!==false)continue;
+  accept(direct,{id:m._id,league:t.id,home:m.home?.name?.trim(),away:m.away?.name?.trim(),
+   date:'20'+m.date,time:m.time,round:m.matchday,score:[m.score?.full?.home,m.score?.full?.away]});
+ }
+}
+function withResults(t){
+ let changed=false;
+ const games=t.games.map(g=>{
+  const result=direct.get(g.id)||published.get(g.id);
+  if(g.score||!result||result.league!==t.id||result.home!==g.home||result.away!==g.away)return g;
+  changed=true;
+  return {...g,live:false,score:result.score,date:result.date,time:result.time,round:result.round};
+ });
+ if(!changed)return t;
+ games.sort((a,b)=>((a.date||'9999')+a.time).localeCompare((b.date||'9999')+b.time));
+ return {...t,games};
+}
+function publishResults(){
+ if(cols.length)document.dispatchEvent(new CustomEvent('league-results',{detail:[...new Map([...published,...direct]).values()]}));
+}
+async function readPublished(){
+ if(!cols.length&&!$('#centre'))return;
+ try{
+  const response=await fetch(calendarUrl,{cache:'no-store',signal:AbortSignal.timeout(9000)});
+  if(!response.ok)return;
+  for(const g of Object.values(await response.json()))accept(published,g);
+  if(published.size){publishResults();render()}
+ }catch{ /* Direct league data and the saved club schedule remain available. */ }
+}
 function calendar(t,i){
  const c=cols[i], games=next(t);
  const nearest=upcoming(t);
- if(c.dataset.updated===String(t.updated))return;
- c.dataset.updated=t.updated;
+ const version=t.updated+'-'+results(t).map(g=>g.id+g.score.join(':')).join(',');
+ if(c.dataset.updated===version)return;
+ c.dataset.updated=version;
  const saved=original[i];
  const opened=c.querySelector('.rounds')?.open;
  const arch=c.querySelector(':scope > details:last-child');
@@ -49,10 +91,10 @@ function table(t){
 let selected=0;
 function render(i=selected){
  selected=i;
- const t=data[i];
+ const t=withResults(data[i]);
  if($('#standings'))table(t);
  if(cols.length){
-  data.forEach(calendar);
+  data.forEach((team,n)=>calendar(withResults(team),n));
   cols[i].parentNode.prepend(cols[i]);
   document.dispatchEvent(new Event('calendar-updated'));
  }
@@ -70,7 +112,7 @@ function render(i=selected){
 }
 window.renderLeague=render;
 function matchWindow(t){
- return !!$('#centre')&&t.games.some(g=>{
+ return withResults(t).games.some(g=>{
   if(g.score)return false;
   const elapsed=Date.now()-Date.parse(g.date+'T'+g.time+':00+03:00');
   return g.live||(elapsed>=-300000&&elapsed<=7200000);
@@ -80,24 +122,28 @@ let fetching=false;
 async function refresh(){
  if(document.hidden||fetching)return;
  fetching=true;
+ const backup=readPublished();
  await Promise.all(data.map(async(t,i)=>{
   const age=Date.now()-t.updated;
-  if(age<(matchWindow(t)?55000:900000)&&!t.games.some(g=>g.live&&!g.inPlay))return;
+  if((!cols.length||direct.size)&&age<(matchWindow(t)?55000:900000)&&!t.games.some(g=>g.live&&!g.inPlay))return;
   try{
    const fresh=await leagueSource.load(i,async url=>{
     const r=await fetch(url,{signal:AbortSignal.timeout(15000),cache:'no-store'});
     if(!r.ok)throw Error(r.status);
-    return r.json();
+    const body=await r.json();
+    if(url.includes("/matchescarousel/")){recent(t,body);publishResults()}
+    return body;
    });
    data[i]=fresh;
    try{localStorage.setItem(key(i),JSON.stringify(fresh))}catch{}
   }catch{ /* Keep the last complete snapshot. */ }
  }));
+ await backup;
  fetching=false;
  render();
 }
 setInterval(refresh,15*60000);
-if($('#centre'))setInterval(()=>{if(data.some(matchWindow))refresh()},60000);
+if($('#centre')||cols.length)setInterval(()=>{if(data.some(matchWindow))refresh()},60000);
 document.addEventListener('visibilitychange',refresh);
 setTimeout(refresh,0);
 })();
