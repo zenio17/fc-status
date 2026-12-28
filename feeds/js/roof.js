@@ -2,10 +2,6 @@
  const bar=document.querySelector('header.roof'),nav=bar.querySelector('nav');
  const home=bar.querySelector('.brand div'), toggle=bar.querySelector('.roof-menu');
  const links=Array.from(nav.querySelectorAll('a'));
- const video=document.createElement('a');
- video.href=links.find(a=>a.pathname.endsWith('/schedule/index.html')).href+'#recordings';
- video.textContent='Видео матчей';
- links.push(video);
  window.clubTeamLinks=i=>{
   for(const a of [...links,...document.querySelectorAll('.club-stories a[href]:not([href^="http"])')]){
    const u=new URL(a.href);
@@ -30,7 +26,7 @@
   for(const a of links){
    const key=route(a);
    a.classList.toggle('roof-bet',key==='bet');
-   const top=key==='bet'||(a!==video&&!mobile.matches&&(a===links[0]||['people','schedule','universe','table'].includes(key)));
+   const top=key==='bet'||(!mobile.matches&&(a===links[0]||['people','schedule','universe','table'].includes(key)));
    (top?primary:more).append(a);
   }
   toggle.lastElementChild.textContent=mobile.matches?'Меню':'Ещё';
