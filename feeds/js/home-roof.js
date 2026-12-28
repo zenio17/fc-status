@@ -132,14 +132,26 @@
   a.querySelector('span').textContent=label;
   a.querySelector('strong').textContent=title;
  };
+ // A vertical interview must stay intact even when the news tile is wide.
  const cover=(a,url)=>{
   const img=a.querySelector('img');
-  img.onerror=()=>{img.hidden=true};img.src=url;img.hidden=false;
+  a.classList.remove('story-portrait');
+  img.onload=()=>{
+   if(img.getAttribute('src')!==url)return;
+   a.classList.toggle('story-portrait',a===post&&img.naturalHeight>img.naturalWidth);
+   img.hidden=false;
+   img.style.visibility='';
+   if(a===film)film.classList.add('has-still');
+  };
+  img.onerror=()=>{img.hidden=true;a.classList.remove('story-portrait')};
+  img.hidden=false;
+  img.style.visibility='hidden';
+  img.src=url;
  };
  fetch('universe/channel.json',{cache:'no-store'}).then(r=>r.json()).then(posts=>{
   const item=posts.filter(p=>p.parts?.length&&p.id&&Date.parse(p.date)<=Date.now()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
   if(!item)return;
-  const headline=item.parts.map(([s])=>s).join('').trim().split('\n')[0];
+  const headline=item.parts.map(([s])=>s).join('').trim().split('\n')[0].replace(/^☄️?\s*/u,'').replace(/ +[-–—] +/g,'\u00a0— ');
   if(!headline)return;
   card(post,'Вселенная Статус · '+date(item.date),headline);
   post.href='universe/index.html'+(window.clubBoard?.t.team==='Статус-2'?'?team=2':'')+'#post-'+item.id;
@@ -148,15 +160,31 @@
   else post.querySelector('img').hidden=true;
  }).catch(()=>{ /* The link to the journal remains usable offline. */ });
  const duel=fixture.querySelector('.game-duel');
- const fallback=fixture.querySelector('.game-cover');
+ function matchBadges(target,t,r){
+  const badges=document.createElement('div');
+  badges.className='film-badges';
+  badges.setAttribute('aria-hidden','true');
+  for(const name of [r.home,r.away]){
+   const file=t.rows.find(row=>row.name===name||row.name.startsWith(name+' ('))?.emblem?.split('/').pop();
+   const side=document.createElement('div');
+   side.textContent=name.slice(0,2).toUpperCase();
+   badges.append(side);
+   if(name!==t.team&&!/^[a-f0-9-]+[.](png|jpe?g|webp)$/i.test(file))continue;
+   const logo=new Image();
+   logo.alt='';
+   logo.onload=()=>side.replaceChildren(logo);
+   logo.src=name===t.team?'images/logo.webp':'images/opponents/'+file;
+  }
+  target.append(badges);
+ }
  let fixtureKey='';
- function showFixture(g,second) {
-  const key=JSON.stringify([second,g?.home,g?.away]);
+ function showFixture(g,t) {
+  const key=JSON.stringify([t.team,g?.home,g?.away]);
   if(key===fixtureKey)return;
   fixtureKey=key;
   duel.replaceChildren();
-  fallback.src=second?'images/status-2-team-900.webp':'images/story-club.webp';
-  fallback.hidden=false;
+  fixture.querySelector('.film-badges')?.remove();
+  if(g)matchBadges(fixture,t,g);
   if(!g||typeof duelPlayers==='undefined')return;
   const pair=[g.home,g.away].map(n=>duelPlayers[n.trim()]);
   if(!pair.every(p=>p?.photo))return;
@@ -169,18 +197,28 @@
   Promise.all(pics.map(img=>img.decode())).then(()=>{
    if(key!==fixtureKey)return;
    duel.replaceChildren(...pics);
-   fallback.hidden=true;
+   fixture.querySelector('.film-badges')?.remove();
   }).catch(()=>{if(key===fixtureKey)fixtureKey=''});
  }
+ // Stills from the corresponding official LFL recordings. Otherwise show the two clubs.
+ const stills={
+  '6afda594fd0eedcab9d1d5a0':'3207b546e5f3a66670dc23a14823793b',
+  '6afda7bbfd0eedb8f6d1daf2':'2f1d7029ff8f1353275f0ee994d13112'
+ };
  let cycle=0;
  async function render({t,g,r}){
   const turn=++cycle;
   const query=t.team==='Статус-2'?'?team=2':'';
   fixture.href='schedule/index.html'+query;
-  showFixture(g,!!query);
+  showFixture(g,t);
   card(fixture,g?.date?date(g.date)+(g.time?' · '+g.time+' МСК':''):'Расписание',g?g.home+' — '+g.away:'Дата уточняется');
   film.href='schedule/index.html'+query+'#recordings';film.removeAttribute('target');
-  film.querySelector('img').hidden=true;
+  film.classList.remove('has-still');
+  const image=film.querySelector('img');
+  image.onload=image.onerror=null;
+  image.removeAttribute('src');
+  image.hidden=true;
+  film.querySelector('.film-badges')?.remove();
   card(film,'Видео матчей','Все записи');
   const list=await window.clubRecordings();
   if(turn!==cycle)return;
@@ -188,7 +226,8 @@
   if(!item||!/^([a-f0-9]{32})$/.test(item.video))return;
   card(film,'▶ RUTUBE · '+date(r.date),r.home+' '+r.score.join(':')+' '+r.away);
   film.href='https://rutube.ru/video/'+item.video+'/';film.target='_blank';film.rel='noopener';
-  cover(film,t.team==='Статус'?'images/status-760.webp':'images/status-2-team-900.webp');
+  matchBadges(film,t,r);
+  if(stills[item.match]===item.video)cover(film,'images/matches/'+item.match+'.jpg');
  }
  document.addEventListener('club-board',e=>render(e.detail));
  if(window.clubBoard)render(window.clubBoard);
