@@ -1,4 +1,5 @@
 function readMatchEvents(data,g){
+ const {state,scores}=data;
  if(Array.isArray(data.events))data={events:data.events.find(x=>x.type==='events')};
  if(data.events?.matchId!==g.id) return null;
  const list=[];
@@ -12,7 +13,40 @@ function readMatchEvents(data,g){
     player:x.player?.surname?.trim()||'',pass:x.assistant?.surname?.trim()||''});
   }
  }
+ // The final event sheet can omit an own goal recorded by the live scorer.
+ const board=g.score;
+ if(board&&state?.finished&&state.matchId===g.id&&!consistentScore(list,board)){
+  const own=missingOwnGoal(list,state,scores?.full,board);
+  if(own&&consistentScore([...list,own],board))list.push(own);
+ }
  return list.sort((a,b)=>a.minute-b.minute||a.extra-b.extra);
+}
+function missingOwnGoal(list,state,full,board){
+ // The live log groups goals by beneficiary. The sheet groups them by player.
+ const sides=['home','away'];
+ const unmatched=list.filter(x=>x.type==='goal'||x.type==='own');
+ if(unmatched.length+1!==board[0]+board[1])return;
+ let own;
+ for(const [side,key] of sides.entries()){
+  const goals=state.events?.[key];
+  if(full?.[key]!==board[side]||state.score?.[key]!==board[side]||
+     !Array.isArray(goals)||goals.length!==board[side])return;
+  for(const x of goals){
+   if(x.type!=='goal'||x.missedPenalty||!Number.isInteger(x.minute)||x.minute<0)return;
+   const type=x.subtype==='owngoal'?'own':'goal';
+   const playerSide=type==='own'?1-side:side;
+   const extra=x.addon??0;
+   if(!Number.isInteger(extra)||extra<0)return;
+   const index=unmatched.findIndex(e=>e.side===playerSide&&e.type===type&&
+    e.minute===x.minute&&e.extra===extra);
+   if(index!==-1){unmatched.splice(index,1);continue}
+   if(own||type!=='own'||!x.player?._id||!x.player.surname?.trim())return;
+   const roster=state.rosters?.[sides[playerSide]]?.list;
+   if(!roster?.some(p=>p._id===x.player._id&&p.surname===x.player.surname))return;
+   own={side:playerSide,type,minute:x.minute,extra,player:x.player.surname.trim(),pass:''};
+  }
+ }
+ if(!unmatched.length)return own;
 }
 if(typeof module!=='undefined')module.exports=readMatchEvents;
 function consistentScore(events,board){
