@@ -5,7 +5,7 @@
  }
  const $=id=>document.getElementById('mc-'+id),canvas=document.querySelector('#centre canvas');
  const shown=new Set();
- let last=new URLSearchParams(location.search).has('vote')||location.hash==='#mc-events',manual=last,previousTeam='',seq=0,renderSeq=0,posterKey='',timer,observer;
+ let last=new URLSearchParams(location.search).has('vote')||location.hash==='#mc-events',manual=last,previousTeam='',seq=0,posterKey='',timer,observer;
  const image=async url=>{const img=new Image();img.src=url;try{await img.decode();return img}catch{return null}};
  const date=g=>g.date?new Date(g.date+'T12:00:00+03:00').toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'}):'Дата уточняется';
  let videoRequest,videoTime=0;
@@ -221,7 +221,7 @@
   if(watched&&watched===r?.id)last=true;
   watched=!last&&next?.live?next.id:null;
   $('next').textContent=next?.live?'Сейчас на поле':'Ближайший матч';
-  const id=++renderSeq;clearInterval(timer);
+  clearInterval(timer);
   const g=last&&r?r:next||r;
   if(selectedGame?.id!==g?.id)lastCheck=0;
   selectedGame=g;
@@ -269,7 +269,6 @@
   link('Таблица','table/index.html'+q);link('Все матчи','schedule/index.html'+q);
   link(g.score?'Протокол РФС ↗':'Матч на РФС ↗','https://vmf.rfs.ru/region36/lfl36/match/'+g.id);
   if(!g.score&&g.venue)link('На карте ↗','https://yandex.ru/maps/?text='+encodeURIComponent('Воронеж '+g.venue));
-  if(g.score)recordings().then(items=>{const v=items.find(x=>x.match===g.id);if(id===renderSeq&&/^[a-f0-9]{32}$/.test(v?.video))link('Смотреть матч ↗','https://rutube.ru/video/'+v.video+'/')});
   meetings(t,g);
   showMatchEvents(g,t.updated);
   showVote(g,t.team);
