@@ -32,7 +32,7 @@
    a.href='https://vmf.rfs.ru/region36/lfl36/match/'+game.id;
    a.target='_blank';a.rel='noopener noreferrer';
    const mark=game.score?game.score.join(':'):game.live?'Идёт матч':'Нет итога';
-   a.setAttribute('aria-label',[game.home,mark,game.away,'Протокол РФС в новой вкладке'].join(' · '));
+   a.setAttribute('aria-description','Протокол РФС в новой вкладке');
    a.classList.toggle('lr-club',[game.home,game.away].includes(team.team));
    const score=element('b',mark);if(!game.score)score.className='pending';
    a.append(element('span',game.home),score,element('span',game.away));

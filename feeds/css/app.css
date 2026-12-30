@@ -1,0 +1,61 @@
+.club-dock,body .club-install,.club-offline[hidden]{display:none}
+.club-offline{padding:10px 5%;font:600 15px/1.45 Arial;background:#ffc044;color:#101114;text-align:center}
+body #club-guide{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(90vw,390px);height:fit-content;max-height:85dvh;border:1px solid #ffc04466;border-radius:20px;padding:24px;color:#faf8f3;background:#191a1e;overflow:auto}
+#club-guide::backdrop{background:#000b}
+body #club-guide button{position:static;inset:auto;transform:none}
+body #club-guide h2{color:#ffc044;font:700 28px/1.2 O,Arial;margin:0}
+body #club-guide p{font:16px/1.55 Arial;color:inherit;margin:18px 0}
+body #club-guide button,body .roof nav .club-install:not([hidden]){display:block;width:100%;min-height:46px;background:#ffc044;color:#101114;border:none;border-radius:10px;font:700 16px/1.25 Arial;cursor:pointer}
+body :is(.club-dock,.roof,#club-guide) :focus-visible{outline:3px solid #ffc044;outline-offset:2px;box-shadow:0 0 0 2px #101114}
+@media(min-width:1091px){body .roof nav .club-install:not([hidden]){display:none}}
+@media(max-width:1090px){
+ html{--dock-size:calc(62px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--dock-size) + 10px);scroll-padding-top:80px}
+ html body:has(.club-dock){padding-bottom:var(--dock-size)}
+ body .club-dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:89;inset:auto 0 0;box-sizing:border-box;height:var(--dock-size);padding:3px env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#101114;border-top:1px solid #ffffff29}
+ body .club-dock :is(a,button){position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:0;min-height:44px;background:none;border:0;text-decoration:none;letter-spacing:normal;color:#e3e1dc;font:600 12px/1.2 Arial;touch-action:manipulation}
+ body .club-dock svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+ body .club-dock :is([aria-current],[aria-expanded=true],:active){color:#ffc044}
+ body .club-dock [aria-current]:before{content:"";position:absolute;top:-4px;width:34px;height:3px;background:#ffc044}
+ body .club-dock :is(a,button):focus-visible{outline-offset:-3px}
+ body header.roof .roof-extra{max-height:calc(100dvh - var(--dock-size) - 80px);overscroll-behavior:contain}
+ body header.roof .roof-menu,body header.roof .roof-bet,body header.roof .roof-home{min-height:44px;min-width:44px;display:flex;align-items:center}
+ body header.roof .roof-home{flex-direction:column;justify-content:center;align-items:flex-start}
+ body .roof nav .club-install{margin:4px 0 8px}
+ body:has(input:focus,textarea:focus) .club-dock{visibility:hidden}
+}
+
+@media(max-width:1090px){
+ body .roof-social a,body footer a.to-top,body .roster-intro .jump-squad,body #standings>a,
+ body #teams a.roof-news,body .teamcal details a,body .rounds .game a,
+ body #new-year-cup th a,body .credit a,body .evidence a,body .refs a,
+ body .debut a,body .opening a,body #club-guide button,body .jump button,
+ body .evidence summary,body figcaption a,body article[id^="post-"] div>a:not(:has(img)){
+   min-height:44px;min-width:44px;display:inline-flex;align-items:center;vertical-align:middle
+ }
+ body #check .guess{grid-template-columns:minmax(0,1fr) 44px auto 44px 30px}
+ body #check .guess input{width:44px;height:44px;box-sizing:border-box;font-size:16px}
+}
+
+@media(max-width:1090px){
+ #club-home #teams a.roof-news,#club-history .jump button,#club-history .evidence summary,
+ #club-history .refs a,#club-football p.credit a{display:inline-flex!important;align-items:center;min-height:44px!important;min-width:44px}
+}
+@media(max-width:610px){
+ #club-home #new-year-cup>details>summary{padding-block:10px;grid-template-columns:42px minmax(0,1fr) 32px;column-gap:7px}
+ #club-home .winter-heading{gap:3px}
+ #club-home #roof-board button{padding-block:8px}
+}
+
+@media(max-width:1090px){
+ body dialog:is(.photo-view,#profile)>button[aria-label],body #fan-view button,body #penalty button{min-width:44px;min-height:44px}
+}
+
+@media(max-width:1090px){
+ #club-home #centre details summary,#club-history .club-voice summary,
+ #club-history .founders a,#club-universe #channel article>div:first-child a{
+   min-height:44px;min-width:44px
+ }
+ #club-history .cup-games a,#club-history [data-history] p a{
+   display:inline-flex;min-height:44px;min-width:44px;align-items:center;vertical-align:middle
+ }
+}

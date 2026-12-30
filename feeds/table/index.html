@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang=ru>
 <meta charset=utf-8>
-<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Турнирная таблица · ФК Статус</title>
 <link rel="canonical" href="https://zenio17.github.io/fc-status/table/index.html">
 <meta property="og:url" content="https://zenio17.github.io/fc-status/table/index.html">
@@ -19,10 +19,18 @@
 <meta name="description" content="Зимний чемпионат ЛФЛ Воронеж. Положение «Статуса» и «Статуса-2», очки и форма команд.">
 <link rel="preload" href="../fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../images/club-tab.png">
-<link rel="apple-touch-icon" href="../images/club-touch.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/club-touch.png">
 <link rel="stylesheet" href="../css/club.css?v=ridge1">
 <link rel="stylesheet" href="round.css?v=1">
 <script defer src="../js/club.js"></script>
+<meta name="theme-color" content="#101114">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Статус">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/app.css?v=1">
+<script defer src="../js/app.js?v=1"></script>
 <body id="club-table" class="club-page">
 <header class="roof">
 <div class=brand>
@@ -46,7 +54,7 @@
 <a href="../bet/index.html">Статус BET</a>
 </nav>
 </header>
-<script src="../js/roof.js?v=ridge1"></script>
+<script src="../js/roof.js?v=dock1"></script>
 <main class="league-page"><div class="mast"><h1>Турнирная <em>таблица</em></h1></div><div class="table-switch" role="group" aria-label="Команда"><button onclick="pick(0)">СТАТУС</button> <button onclick="pick(1)">СТАТУС-2</button></div><div id="standings"></div><section id="last-round" aria-labelledby="round-heading"><h2 id="round-heading">Результаты последнего тура</h2><p>Загружаем матчи…</p></section><p id="sync-time"></p></main>
 <footer><div class="roof-sign"><b>ФК СТАТУС</b><small>ВОРОНЕЖ</small></div><div class="roof-social">
 <a href="https://vk.ru/fcstatus">ВКонтакте ↗</a>
@@ -57,8 +65,8 @@
 </div><a class="to-top" href="#club-table">Наверх ↑</a></footer>
 <script src="../js/snapshot.js?v=6"></script>
 <script src="../js/league.js?v=board4"></script>
-<script src="round.js?v=1"></script>
-<script src="../js/scoreboard.js?v=round1"></script>
+<script src="round.js?v=a11y1"></script>
+<script src="../js/scoreboard.js?v=dock1"></script>
 <script src="../js/site.js?v=league1-photos1">
 </script>
 <script src="../js/ball.js?v=2"></script>

@@ -18,7 +18,42 @@
  name.className='roof-home';name.href=links[0].href;
  name.append(...home.childNodes);home.replaceWith(name);
  nav.append(primary,toggle,more);toggle.hidden=false;
+ const dock=document.createElement('div');
+ dock.className='club-dock';
+ dock.setAttribute('role','navigation');
+ dock.setAttribute('aria-label','Быстрый доступ');
+ const shortcuts=[];
+ for(const [key,label,path] of [
+  ['','Главная','M2 9 16 3 22 7 M5 10V21H19V9 M10 21V14H14V21'],
+  ['schedule','Матчи','M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15H9 M14 15H15'],
+  ['people','Состав','M4 20Q4 14 12 14T20 20 M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7'],
+  ['table','Таблица','M3 20H21 M5 16V10 M12 16V4 M19 16V7'],
+  ['menu','Меню','M3 6H21 M3 12H21 M3 18H21']
+ ]){
+  const source=key?links.find(a=>route(a)===key):links[0];
+  const item=document.createElement(source?'a':'button');
+  if(source){
+   shortcuts.push([item,source]);
+   if(source.hasAttribute('aria-current'))item.setAttribute('aria-current','page');
+  }
+  item.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+label;
+  dock.append(item);
+ }
+ const menu=dock.lastElementChild;
+ menu.type='button';
+ menu.setAttribute('aria-controls',more.id);
+ document.body.append(dock);
+ let opener=toggle;
+ menu.onclick=()=>{
+  opener=menu;
+  open(more.hidden);
+  if(!more.hidden){
+   more.scrollTop=0;
+   more.querySelector('button:not([hidden]),a')?.focus({preventScroll:true});
+  }
+ };
  function open(state){
+  menu.setAttribute('aria-expanded',String(state));
   toggle.setAttribute('aria-expanded',String(state));
   more.hidden=!state;
  }
@@ -34,16 +69,19 @@
   toggle.classList.toggle('current',!!more.querySelector('[aria-current]'));
  }
  layout();mobile.addEventListener('change',layout);
- toggle.onclick=()=>open(more.hidden);
+ toggle.onclick=()=>{opener=toggle;more.scrollTop=0;open(more.hidden)};
  toggle.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'){e.preventDefault();open(true);more.querySelector('a')?.focus()}
+  if(e.key==='ArrowDown'){e.preventDefault();opener=toggle;open(true);more.querySelector('a')?.focus()}
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!more.hidden){open(false);toggle.focus()}});
- document.addEventListener('click',e=>{if(!toggle.contains(e.target))open(false)});
- document.addEventListener('focusin',e=>{if(!nav.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!more.hidden){open(false);opener.focus()}});
+ document.addEventListener('click',e=>{if(!toggle.contains(e.target)&&!menu.contains(e.target))open(false)});
+ document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))open(false)});
  function compact(){bar.classList.toggle('compact',scrollY>84)}
  addEventListener('scroll',compact,{passive:true});compact();
- const sync=()=>name.href=links[0].href;
+ const sync=()=>{
+  name.href=links[0].href;
+  for(const [item,source] of shortcuts)item.href=source.href;
+ };
  new MutationObserver(sync).observe(links[0],{attributes:true,attributeFilter:['href']});
  sync();
  // The destination owns the accent. Links, history and focus stay native.

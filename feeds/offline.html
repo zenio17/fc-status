@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>Нет соединения · ФК Статус</title>
+<style>
+body{color:#faf7ee;background:#101114;display:grid;place-items:center;min-height:90vh;font:17px/1.5 system-ui}
+main{width:min(90%,420px)}b,button{color:#ffc044}button{background:none;border:1px solid;border-radius:12px;padding:12px 22px;font:inherit}
+</style>
+<main><b>ФК СТАТУС</b><h1>Нет соединения</h1>
+<p>Для просмотра матчей и новостей нужен интернет.</p>
+<p id="stamp">Дата последнего обновления недоступна.</p>
+<button onclick="location.reload()">Попробовать снова</button></main>
+<script>
+try {
+ const last = localStorage.getItem('fc-status:last-sync');
+ if (last) document.getElementById('stamp').textContent = last;
+} catch {}
+async function recover() {
+ if (!navigator.onLine || document.hidden) return;
+ try {
+   const test = await fetch(location.href, {method:'HEAD', cache:'no-store'});
+   if (test.ok) location.reload();
+ } catch {}
+}
+addEventListener('online', () => setTimeout(recover, 650));
+document.addEventListener('visibilitychange', recover);
+// A new document can miss the browser's online event while replacing a failed navigation.
+setTimeout(recover, 1300);
+</script></html>

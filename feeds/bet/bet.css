@@ -95,3 +95,43 @@ main.bet{display:block;height:auto;background:#121216;color:white;padding:0 6% 6
  .bet-recap,.club-pairs{grid-template-columns:minmax(0,1fr)}
  #club-bet .bet-recap>div+div{margin-top:12px}
 }
+
+#club-bet #current-round{margin:22px 0;border:1px solid #ffc04455}
+#club-bet #current-round>summary{font:var(--card-size)/1.25 var(--display);color:var(--gold);cursor:pointer}
+#club-bet #ranking-status{display:block;color:var(--silver);font:15px/1.5 var(--copy);letter-spacing:normal;margin:8px 0 16px}
+#club-bet #total-note{font:16px/1.5 var(--copy);color:var(--silver)}
+#club-bet #total-note.pending{border-left:3px solid var(--gold);padding:10px 14px;background:#ffffff06}
+#club-bet #bet-archive{margin:0 0 22px}
+#club-bet #bet-archive>details{border:0;margin:0;padding:0}
+#club-bet #bet-archive>details+details,#club-bet #sixth-list{border-top:1px solid var(--line)}
+#club-bet .bet-recap>div{min-width:0}
+#club-bet .bet-recap li span{min-width:0;overflow-wrap:anywhere}
+#club-bet #sixth-list summary,#club-bet #archive-four .bet-recap summary{font:600 16px/1.35 var(--copy);padding-block:14px}
+#club-bet #current-round summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#club-bet .bet-current .bet-recap h2{margin-top:8px}
+
+
+#club-bet .entry[hidden],#club-bet #forecast[hidden]{display:none}
+#club-bet .bet-cover{
+ display:grid;grid-template-columns:minmax(0, min(46%, 540px)) minmax(0,1fr);
+ align-items:center;gap:clamp(24px,4vw,70px);margin-top:clamp(16px,2vw,32px);
+ background:linear-gradient(112deg,#101114,#1d1d21);border-radius:20px;overflow:hidden;
+}
+#club-bet .bet-cover img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:3/2;border-radius:18px}
+#club-bet .bet-intro{padding:18px clamp(18px,3vw,48px) 18px 0}
+#club-bet .bet-intro small{font:700 clamp(11px,.95vw,14px)/1.4 var(--copy);letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+#club-bet .bet-intro h1{margin:10px 0;font:clamp(32px,3.8vw,64px)/1.07 var(--display);text-transform:uppercase;letter-spacing:-.02em;color:var(--chalk);text-wrap:balance}
+#club-bet .bet-intro p{font:clamp(16px,1.15vw,19px)/1.45 var(--copy);color:var(--silver);margin:14px 0}
+#club-bet .bet-jumps{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#club-bet .bet-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:700 15px var(--copy);color:var(--gold);text-decoration:none;border:1px solid #ffc04455;border-radius:12px}
+#club-bet .bet-jumps a:first-child{color:#101114;background:var(--gold)}
+#club-bet .bet-jumps a:is(:hover,:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+#club-bet :is(#bet-rules,#current-round){scroll-margin-top:96px}
+@media(max-width:820px){
+ #club-bet .bet-cover{display:block;max-width:510px;margin-inline:auto}
+ #club-bet .bet-intro{padding:12px 16px 14px}
+ #club-bet .bet-intro h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+ #club-bet .bet-intro p{font-size:15px;line-height:1.35;margin:5px 0 0}
+ #club-bet .bet-jumps{display:none}
+ #club-bet #current-round{margin:14px 0;scroll-margin-top:8px}
+}

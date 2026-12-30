@@ -3,12 +3,16 @@
  const url='https://script.google.com/macros/s/AKfycbxxacYs5Xk8VRQ8EherWAlWv9k0ksgUQaliiyLE21GfKnAd2wro3k0utOMFTU14S6y-hw/exec';
 
  const demo=['127.0.0.1','localhost'].includes(location.hostname)&&(location.port==='8735'||new URLSearchParams(location.search).has('demo'));
+ // Only an explicit release can enable online submissions. A new round cannot do it.
+ const onlineEntryEnabled=false;
+ if(!onlineEntryEnabled&&!demo)return;
+ form.closest('.entry').hidden=false;
  const title=document.querySelector('#tour-title'),heading=title.nextElementSibling,info=document.querySelector('#deadline');
  let timer,current,stamp=0,total=10;
  function close(done=0){
   clearTimeout(timer);form.hidden=true;current=null;
   heading.textContent=done===total?'Тур завершён':'Приём закрыт';
-  info.textContent=done===total?'Итоги подведены. Ждём следующий тур.':'Получено результатов · '+done+' из '+total+'. Баллы обновляются по мере окончания матчей.';
+  info.textContent=done===total?'Все результаты матчей получены. Ждём следующий тур.':'Получено результатов · '+done+' из '+total+'. Баллы обновляются по мере окончания матчей.';
   message.textContent='';
  }
  function offline(){

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang=ru>
 <meta charset=utf-8>
-<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Статус BET · ФК Статус</title>
 <link rel="canonical" href="https://zenio17.github.io/fc-status/bet/index.html">
 <meta property="og:url" content="https://zenio17.github.io/fc-status/bet/index.html">
@@ -11,7 +11,7 @@
 <meta property="og:description" content="Статус BET · Прогнозы — ФК «Статус», Воронеж. Один клуб — одна семья.">
 <meta property="og:image" content="https://zenio17.github.io/fc-status/images/status.webp">
 <link rel="stylesheet" href="../css/style.css?v=league1">
-<link rel="stylesheet" href="bet.css?v=weekend4">
+<link rel="stylesheet" href="bet.css?v=cover1">
 <link rel="stylesheet" href="../css/motion.css">
 <link rel="stylesheet" href="../css/photos.css">
 <link rel="stylesheet" href="../css/roof.css?v=shield2">
@@ -19,9 +19,17 @@
 <meta name="description" content="Статус BET. Прогнозы на матчи ЛФЛ Воронеж, результаты тура и рейтинг участников.">
 <link rel="preload" href="../fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../images/club-tab.png">
-<link rel="apple-touch-icon" href="../images/club-touch.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/club-touch.png">
 <link rel="stylesheet" href="../css/club.css?v=ridge1">
 <script defer src="../js/club.js"></script>
+<meta name="theme-color" content="#101114">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Статус">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/app.css?v=1">
+<script defer src="../js/app.js?v=1"></script>
 <body id="club-bet" class="club-page">
 <header class="roof">
 <div class=brand>
@@ -45,11 +53,18 @@
 <a href="../bet/index.html" aria-current="page">Статус BET</a>
 </nav>
 </header>
-<script src="../js/roof.js?v=ridge1"></script>
+<script src="../js/roof.js?v=dock1"></script>
 <main class="bet">
-<div class="banner"><small>КОНКУРС ПРОГНОЗОВ</small><h1>СТАТУС <span>BET</span></h1>
-<p>Зимний чемпионат 2026/27 · ЛФЛ Воронеж</p></div>
-<div class="box entry">
+<div class="bet-cover">
+<img src="petukhov.webp" width="1200" height="800" fetchpriority="high" alt="Евгений Петухов с мячом. Статус BET — твой прогноз. Твоя игра.">
+<div class="bet-intro">
+<small>ЛФЛ Воронеж · Зима 2026/27</small>
+<h1>Клубный конкурс прогнозов</h1>
+<p>Баллы считаем вручную. Приём прогнозов на сайте пока закрыт.</p>
+<div class="bet-jumps"><a href="#current-round">Результаты тура ↓</a><a href="#bet-rules">Правила</a></div>
+</div>
+</div>
+<div class="box entry" hidden>
 <small id="tour-title">СТАТУС BET</small>
 <h2>Ваш прогноз</h2>
 <p id="deadline" aria-live="polite"></p>
@@ -65,10 +80,18 @@
 <p>Организаторы увидят все заявки и время отправки. В топ-8 публикуются только имя или ник и баллы.</p>
 <button class="on" type="submit">Отправить прогноз</button>
 </form>
-<p id="receipt" role="status">Проверяем доступность формы…</p>
+<p id="receipt" role="status">Приём на сайте закрыт.</p>
 </div>
-<script src="entry.js?v=weekend3" defer></script>
-<div class="box bet-bulletins">
+<script src="entry.js?v=manual1" defer></script>
+<details class="box bet-current" id="current-round" open>
+<summary>6-й тур</summary>
+<small id="ranking-status" aria-live="polite">Загружаем результаты…</small>
+<div class="bet-recap">
+<div id="live-round"><h2>Результаты тура</h2><ul class="scores"></ul></div>
+<div><h2 id="total-title">Общий рейтинг после 6-го тура</h2>
+<p id="total-note" role="status">Баллы уточняются.</p>
+<ul class="leaders" hidden></ul></div>
+</div>
 <details id="sixth-list">
 <summary>6-й тур · Список матчей клуба</summary>
 <p>26–27 декабря 2026 года. Три пары отличаются от списка в форме на сайте. Этот список для справки и на подсчёт баллов не влияет.</p>
@@ -85,10 +108,13 @@
 <li><span>Мика</span><b>—</b><span>КДВ</span></li>
 </ol>
 </details>
+</details>
+<script type="application/json" id="sixth-results">{"number": 6, "updated": 1798635485075, "games": [["2026-12-26", "17:00", "Базис", "Труд", "Первая лига"], ["2026-12-26", "19:00", "Old School", "Коршево", "Первая лига"], ["2026-12-26", "20:00", "ВНПЗ Куб", "ЭФКО", "Вторая лига"], ["2026-12-26", "21:00", "Фантом", "Νικα", "Вторая лига"], ["2026-12-26", "22:00", "МИКА", "Кондитерский Дом Восток", "Вторая лига"], ["2026-12-26", "22:00", "Глинозем", "Сити-Центр", "Третья лига"], ["2026-12-27", "14:30", "HALFBACK", "ПерфоГрад", "Суперлига"], ["2026-12-27", "15:30", "Статус-2", "Электросила", "Первая лига"], ["2026-12-27", "19:30", "Статус", "Донбасс", "Суперлига"], ["2026-12-27", "20:30", "Продмаркет", "Воронеж-оил", "Суперлига"]], "results": [[1, 1], [10, 1], [1, 4], [0, 4], [0, 1], [2, 1], [3, 5], [3, 1], [7, 2], [5, 0]], "excluded": []}</script>
+<div class="box bet-bulletins" id="bet-archive">
 <details id="fifth-round">
-<summary>5-й тур · Результаты и рейтинг</summary>
+<summary>5-й тур · 19–20 декабря 2026</summary>
 <div class="bet-recap">
-<div><h2>Матчи 19–20 декабря 2026</h2>
+<div><h2>Результаты тура</h2>
 <ul class="scores">
 <li><span class="club">Статус</span><b>2:2</b><span>Хавбек</span></li>
 <li><span class="club">Статус-2</span><b>3:1</b><span>Рускон</span></li>
@@ -116,10 +142,10 @@
 <p>Алексей Васильев и Алексей Терехов делят 8-е место.</p></div>
 </div>
 </details>
-</div>
-<div class="boards">
-<div class="box"><section id="live-round" hidden><h2>Результаты 5-го тура</h2><ul class="scores"></ul></section>
-<h2>Результаты 4-го тура</h2>
+<details id="archive-four">
+<summary>4-й тур · Результаты и рейтинг</summary>
+<div class="bet-recap">
+<div><h2>Результаты тура</h2>
 <ul class="scores" id="fourth-round">
 <li><span class="club">Статус</span><b>2:2</b><span>Химик</span></li>
 <li><span class="club">Статус-2</span><b>0:5</b><span>Базис</span></li>
@@ -136,8 +162,8 @@
 <form id="check" autocomplete="off"></form>
 <div class="total"><output id="points" aria-live="polite"></output><button type="button" id="clear">Очистить</button></div></details>
 </div>
-<div class="box"><h2>Топ-8 · Общий рейтинг</h2><p>Баллы за все туры. В скобках — прибавка за текущий тур.</p><small id="ranking-status" aria-live="polite">Загружаем рейтинг…</small>
-<ul class="leaders" hidden>
+<div><h2>Общий рейтинг после 4-го тура</h2>
+<ul class="leaders">
 <li><span>Fanbin Rvt</span><b>54</b></li>
 <li><span>Евгений Петухов</span><b>46</b></li>
 <li><span>Вадим Лысенко</span><b>46</b></li>
@@ -146,8 +172,11 @@
 <li><span>Алексей Васильев</span><b>44</b></li>
 <li><span>Дмитрий Лихачевский</span><b>43</b></li>
 <li><span>Андрей Морсков</span><b>42</b></li>
-</ul></div></div>
-<div class="box"><h2>Правила конкурса</h2>
+</ul></div>
+</div>
+</details>
+</div>
+<div id="bet-rules" class="box"><h2>Правила конкурса</h2>
 <p>Обычно в туре 10 матчей — пять из Суперлиги и пять из Первой лиги. Если игр не хватает, автоматически добавляются встречи Второй или Третьей лиги.</p>
 <p><strong>Все прогнозы принимаются до начала первого матча тура.</strong></p>
 <div class="rules"><div><b>5 баллов</b>Точный счёт</div><div><b>3 балла</b>Угаданы победитель и разница мячей либо ничья с другим счётом</div><div><b>1 балл</b>Угадан только победитель</div><div><b>0 баллов</b>Исход не угадан</div></div>
@@ -161,7 +190,7 @@
 </span>
 </div><a class="to-top" href="#club-bet">Наверх ↑</a></footer>
 <script src="bet.js"></script>
-<script src="ranking.js?v=total1" defer></script>
+<script src="ranking.js?v=archive1" defer></script>
 <script src="../js/site.js?v=league1-photos1">
 </script>
 <script src="../js/ball.js?v=2"></script>

@@ -191,6 +191,7 @@ async function refresh(){
 setInterval(refresh,15*60000);
 if($('#centre')||cols.length)setInterval(()=>{if(data.some(matchWindow))refresh()},60000);
 document.addEventListener('visibilitychange',refresh);
+window.addEventListener('online',refresh);
 setTimeout(refresh,0);
 })();
 
