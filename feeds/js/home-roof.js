@@ -1,6 +1,9 @@
 (()=>{
  const board=document.getElementById('roof-board');
  const cards=board.querySelectorAll('button');
+ const motion={duration:260,easing:'cubic-bezier(.45,0,.2,1)'};
+ const meta=document.querySelector('#teams .roof-meta span');
+ const format=meta.textContent;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  function side(name,t){
   const team=document.createElement('span');
@@ -28,17 +31,16 @@
   score.textContent=game.score?.join(':')||game.time||'—';
   line.replaceChildren(side(game.home,t),score,side(game.away,t));
  }
- const stories=document.querySelectorAll('.story-grid a');
  let currentTeam;
  function update({g,r,t}){
-  for(const a of stories)a.search=t.team==='Статус-2'?'?team=2':'';
+  const place=t.rows.findIndex(row=>row.name===t.team)+1;
+  meta.textContent=format+(place?' · '+place+' место':'');
   fill(cards[0],g,g?.live?'Матч идёт':'Ближайший матч',t);
   fill(cards[1],r,'Последний результат',t);
   if(currentTeam&&currentTeam!==t.team&&!reduce.matches){
-   for(const line of board.querySelectorAll('button > span')){
-    line.getAnimations().forEach(a=>a.cancel());
-    line.animate?.([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
-     {duration:320,easing:'cubic-bezier(.2,.75,.25,1)'});
+   for(const line of [...cards,meta,document.getElementById('mc-title'),document.getElementById('mc-compare')]){
+    line.clubChange?.cancel();
+    line.clubChange=line.animate?.([{opacity:.5,translate:'0 5px'},{opacity:1,translate:'0 0'}],motion);
    }
   }
   currentTeam=t.team;
@@ -62,11 +64,15 @@
   if(reduce.matches)return;
   const previous=hero.querySelector('img:not([hidden])');
   const next=hero.querySelector('img[hidden]');
-  if(!previous.naturalWidth||!next?.naturalWidth)return;
+  if(!next)return;
+  if(!previous.naturalWidth||!next.naturalWidth){
+   wipe=next.animate([{opacity:.5},{opacity:1}],motion);
+   return;
+  }
   hero.style.backgroundImage='url("'+previous.currentSrc+'")';
   const line=document.createElement('i');
   line.className='wipe-line';line.ariaHidden='true';hero.append(line);
-  const options={duration:540,easing:'cubic-bezier(.45,0,.2,1)'};
+  const options=motion;
   // Match the asymmetric roof of the club wordmark.
   const edge=y=>'0 '+(y+19)+'%,56% '+y+'%,100% '+(y+12)+'%';
   const reveal=y=>({clipPath:'polygon('+edge(y)+',100% 100%,0 100%)'});
@@ -126,40 +132,112 @@
 })();
 
 (()=>{
- const post=document.getElementById('latest-post'),film=document.getElementById('latest-film'),fixture=document.getElementById('next-game');
+ const track=document.getElementById('life-track');
+ const controls=document.querySelector('.life-controls');
+ const [prev,next]=controls.querySelectorAll('button');
+ const status=controls.querySelector('output');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const slides=()=>Array.from(track.children).filter(el=>!el.hidden);
+ function sync(){
+  const cards=slides(), box=track.getBoundingClientRect();
+  const shown=cards.filter(a=>{
+   const rect=a.getBoundingClientRect();
+   const middle=(rect.left+rect.right)/2;
+   return middle>=box.left&&middle<=box.right;
+  });
+  const start=cards.indexOf(shown[0])+1,end=start+shown.length-1;
+  controls.hidden=track.scrollWidth<=track.clientWidth+1;
+  prev.setAttribute('aria-disabled',String(track.scrollLeft<=1));
+  next.setAttribute('aria-disabled',String(track.scrollLeft+track.clientWidth>=track.scrollWidth-1));
+  const label=(start===end?start:start+'–'+end)+' из '+cards.length;
+  if(shown.length&&status.textContent!==label)status.textContent=label;
+ }
+ function go(card){
+  if(!card)return;
+  track.scrollTo({left:card.offsetLeft-slides()[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'});
+ }
+ function move(direction){
+  const cards=slides(),origin=cards[0].offsetLeft+track.scrollLeft;
+  go(direction===1?cards.find(a=>a.offsetLeft>origin+1):cards.reverse().find(a=>a.offsetLeft<origin-1));
+ }
+ prev.onclick=()=>move(-1);
+ next.onclick=()=>move(1);
+ track.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  const cards=slides(),index=cards.indexOf(e.target);
+  if(index<0)return;
+  const to={ArrowRight:index+1,ArrowLeft:index-1,Home:0,End:cards.length-1}[e.key];
+  if(to===undefined)return;
+  e.preventDefault();
+  const target=cards[to];
+  if(!target)return;
+  target.focus({preventScroll:true});
+  const rect=target.getBoundingClientRect(),box=track.getBoundingClientRect();
+  if(rect.left<box.left||rect.right>box.right)go(target);
+ });
+ track.addEventListener('scroll',sync,{passive:true});
+ new ResizeObserver(sync).observe(track);
+ new MutationObserver(sync).observe(track,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ sync();
+})();
+
+(()=>{
+ const post=document.getElementById('latest-post'),film=document.getElementById('latest-film');
+ const player=document.getElementById('life-player'),fixture=document.getElementById('next-game');
  const date=value=>new Date(value).toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'});
  const card=(a,label,title)=>{
   a.querySelector('span').textContent=label;
   a.querySelector('strong').textContent=title;
  };
- // A vertical interview must stay intact even when the news tile is wide.
- const cover=(a,url)=>{
+ function cover(a,url){
   const img=a.querySelector('img');
-  a.classList.remove('story-portrait');
+  if(img.getAttribute('src')===url&&!img.hidden)return;
+  a.classList.remove('story-portrait','has-still');
   img.onload=()=>{
    if(img.getAttribute('src')!==url)return;
-   a.classList.toggle('story-portrait',a===post&&img.naturalHeight>img.naturalWidth);
-   img.hidden=false;
+   a.classList.toggle('story-portrait',img.naturalHeight>img.naturalWidth);
+   if(a===film)a.classList.add('has-still');
    img.style.visibility='';
-   if(a===film)film.classList.add('has-still');
   };
-  img.onerror=()=>{img.hidden=true;a.classList.remove('story-portrait')};
-  img.hidden=false;
+  img.onerror=()=>{img.hidden=true;a.classList.remove('story-portrait','has-still')};
   img.style.visibility='hidden';
-  img.src=url;
- };
- fetch('universe/channel.json',{cache:'no-store'}).then(r=>r.json()).then(posts=>{
-  const item=posts.filter(p=>p.parts?.length&&p.id&&Date.parse(p.date)<=Date.now()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
-  if(!item)return;
-  const headline=item.parts.map(([s])=>s).join('').trim().split('\n')[0].replace(/^☄️?\s*/u,'').replace(/ +[-–—] +/g,'\u00a0— ');
-  if(!headline)return;
-  card(post,'Вселенная Статус · '+date(item.date),headline);
-  post.href='universe/index.html'+(window.clubBoard?.t.team==='Статус-2'?'?team=2':'')+'#post-'+item.id;
-  const photo=item.media?.[0]?.[0];
-  if(photo)cover(post,'universe/channel/'+encodeURIComponent(photo));
-  else post.querySelector('img').hidden=true;
- }).catch(()=>{ /* The link to the journal remains usable offline. */ });
- const duel=fixture.querySelector('.game-duel');
+  img.hidden=!url;
+  if(url)img.src=url;else img.removeAttribute('src');
+ }
+ const text=p=>p.parts.map(([s])=>s).join('').trim();
+ let posts=[],current;
+ function journal(query){
+  const latest=posts[0];
+  if(!latest)return;
+  const item=posts.find(p=>p.id===9661)||latest;
+  const news=document.getElementById('life-news');
+  news.hidden=item===latest;
+  news.href='universe/index.html'+query+'#post-'+latest.id;
+  const headline=text(item).split('\n')[0].replace(/^☄️?\s*/u,'');
+  const behind=item.id===9661;
+  const article=(a,p)=>{
+   a.href='universe/index.html'+query+'#post-'+p.id;
+   const photo=p.media?.[0]?.[0];
+   cover(a,photo?'universe/channel/'+encodeURIComponent(photo):'');
+  };
+  card(post,behind?'За кадром':'Вселенная Статус',headline);
+  post.querySelector('small').textContent='Новости клуба · '+date(item.date);
+  article(post,item);
+  // Only editorial selections from the club channel, never inferred poll winners.
+  const feature=query?{id:9657,name:'Михаил Хромин'}:
+                      {id:9660,name:'Егор Елесин'};
+  const pick=posts.find(p=>p.id===feature.id&&p.id!==item.id&&/лучший игрок матча/i.test(text(p))&&
+   text(p).toLowerCase().includes(feature.name.toLowerCase()));
+  player.hidden=!pick;
+  if(!pick)return;
+  article(player,pick);
+  card(player,'Игрок матча',feature.name);
+  player.querySelector('small').textContent='Публикация клуба · '+date(pick.date);
+ }
+ fetch('universe/channel.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+  posts=data.filter(p=>p.parts?.length&&p.id&&text(p)&&Date.parse(p.date)<=Date.now()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  journal(current??(new URLSearchParams(location.search).get('team')==='2'?'?team=2':''));
+ }).catch(()=>{ /* The journal link remains usable without the feed. */ });
  function matchBadges(target,t,r){
   const badges=document.createElement('div');
   badges.className='film-badges';
@@ -170,35 +248,12 @@
    side.textContent=name.slice(0,2).toUpperCase();
    badges.append(side);
    if(name!==t.team&&!/^[a-f0-9-]+[.](png|jpe?g|webp)$/i.test(file))continue;
-   const logo=new Image();
+   const logo=new Image();logo.loading='lazy';
    logo.alt='';
    logo.onload=()=>side.replaceChildren(logo);
    logo.src=name===t.team?'images/logo.webp':'images/opponents/'+file;
   }
   target.append(badges);
- }
- let fixtureKey='';
- function showFixture(g,t) {
-  const key=JSON.stringify([t.team,g?.home,g?.away]);
-  if(key===fixtureKey)return;
-  fixtureKey=key;
-  duel.replaceChildren();
-  fixture.querySelector('.film-badges')?.remove();
-  if(g)matchBadges(fixture,t,g);
-  if(!g||typeof duelPlayers==='undefined')return;
-  const pair=[g.home,g.away].map(n=>duelPlayers[n.trim()]);
-  if(!pair.every(p=>p?.photo))return;
-  const pics=pair.map(p=>{
-   const img=new Image();
-   img.alt='';
-   img.src=p.photo;
-   return img;
-  });
-  Promise.all(pics.map(img=>img.decode())).then(()=>{
-   if(key!==fixtureKey)return;
-   duel.replaceChildren(...pics);
-   fixture.querySelector('.film-badges')?.remove();
-  }).catch(()=>{if(key===fixtureKey)fixtureKey=''});
  }
  // Stills from the corresponding official LFL recordings. Otherwise show the two clubs.
  const stills={
@@ -210,8 +265,9 @@
   const turn=++cycle;
   const query=t.team==='Статус-2'?'?team=2':'';
   fixture.href='schedule/index.html'+query;
-  showFixture(g,t);
-  card(fixture,g?.date?date(g.date)+(g.time?' · '+g.time+' МСК':''):'Расписание',g?g.home+' — '+g.away:'Дата уточняется');
+  current=query;
+  journal(query);
+  fixture.textContent=g?'Расписание · '+g.home+' — '+g.away+(g.date?' · '+date(g.date)+(g.time?' · '+g.time+' МСК':''):'')+' ↗':'Расписание ↗';
   film.href='schedule/index.html'+query+'#recordings';film.removeAttribute('target');
   film.classList.remove('has-still');
   const image=film.querySelector('img');
@@ -224,7 +280,7 @@
   if(turn!==cycle)return;
   const item=list.find(v=>v.match===r?.id);
   if(!item||!/^([a-f0-9]{32})$/.test(item.video))return;
-  card(film,'▶ RUTUBE · '+date(r.date),r.home+' '+r.score.join(':')+' '+r.away);
+  card(film,'Запись матча · RUTUBE · '+date(r.date),r.home+' '+r.score.join(':')+' '+r.away);
   film.href='https://rutube.ru/video/'+item.video+'/';film.target='_blank';film.rel='noopener';
   matchBadges(film,t,r);
   if(stills[item.match]===item.video)cover(film,'images/matches/'+item.match+'.jpg');

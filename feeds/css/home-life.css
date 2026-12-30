@@ -1,0 +1,85 @@
+/* Тонкое плетение поверх тёмной части первого экрана. */
+#club-home #teams.roof-stage:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 4px),
+ repeating-linear-gradient(-45deg,#ffffff04 0 1px,transparent 1px 4px);
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #club-home #teams.roof-stage .hero img:not([hidden]){transition:scale .65s var(--ease-club)}
+ #club-home #teams.roof-stage .hero:hover img:not([hidden]){scale:1.012}
+}
+
+/* Жизнь клуба */
+#club-home .life-head,.life-controls,.life-links{display:flex;align-items:center}
+#club-home .life-head{justify-content:space-between;margin-bottom:clamp(16px,1.8vw,32px)}
+#club-home .life-head h2{margin:0}
+.life-controls{gap:8px}
+.life-controls[hidden],#life-track a[hidden],#club-home .life-links a[hidden]{display:none}
+.life-controls output{color:var(--silver);font:600 14px var(--copy);font-variant-numeric:tabular-nums;margin-right:10px}
+#club-home .life-controls button{
+ width:46px;height:46px;margin:0;padding:0;display:grid;place-items:center;
+ color:var(--gold);background:var(--panel);border:1px solid var(--gold);border-radius:50%;
+}
+.life-controls svg{position:static;width:24px;height:24px;filter:none;fill:none;stroke:currentColor;stroke-width:1.75}
+#club-home .life-controls button[aria-disabled=true]{color:var(--silver);border-color:#ffffff36;cursor:default}
+#club-home .life-controls button:hover:not([aria-disabled=true]){background:var(--gold);color:var(--ink)}
+#club-home #life-track{
+ --space:clamp(14px,1.5vw,28px);--tile:calc((100% - 2 * var(--space))/3);
+ position:relative;display:flex;align-items:stretch;gap:var(--space);
+ overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+ scrollbar-width:none;padding:6px 3px;margin:0 -3px;scroll-padding-inline:3px;
+}
+#life-track::-webkit-scrollbar{display:none}
+#club-home #life-track a{
+ flex:0 0 var(--tile);min-height:0;aspect-ratio:1.16;scroll-snap-align:start;
+ padding:clamp(18px,1.7vw,34px);background:var(--weave),var(--panel);
+ border-radius:var(--corner);color:var(--chalk);box-shadow:inset 0 0 0 1px #ffffff18;
+}
+#club-home #life-track a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+#club-home #life-track a:before{background:linear-gradient(0deg,#07080bfa 3%,#08090cc9 26%,#1011140a 70%)}
+#club-home #life-track a>img{border-radius:0}
+#life-track span{font-size:clamp(11px,.83vw,15px);letter-spacing:.075em}
+#life-track strong{font:clamp(24px,2.25vw,46px)/1.14 var(--display);color:inherit;text-wrap:balance;overflow-wrap:anywhere}
+#life-track small{letter-spacing:0;margin-top:12px;color:#dfdfe4;font:13px/1.45 var(--copy)}
+#club-home #life-track .story-portrait{justify-content:center;background:linear-gradient(90deg,#18191ef2,#18191e99),var(--weave),var(--panel)}
+#club-home #life-track .story-portrait:before{background:linear-gradient(125deg,#ffc04416,transparent 58%)}
+#club-home #life-track .story-portrait:after{top:auto;bottom:12px;left:var(--space);right:auto}
+#club-home #life-track .story-portrait>img{
+ inset:0 0 0 auto;width:48%;object-fit:cover;object-position:center;scale:1;mask-image:linear-gradient(90deg,transparent,#000 12%);
+}
+#life-track .story-portrait>:is(span,strong,small){width:53%}
+#life-track .story-portrait strong{font-size:clamp(21px,2vw,40px)}
+#life-track #latest-post strong{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#club-home #latest-film>img{top:-30%;height:130%;object-position:center bottom}
+#club-home #latest-film:after{content:"▶";font-size:15px;color:var(--ink);background:var(--gold)}
+#club-home #latest-film.has-still .film-badges{display:none}
+#club-home .life-links{gap:8px 24px;flex-wrap:wrap;margin-top:12px}
+#club-home .life-links a{display:flex;align-items:center;font:600 14px/1.35 var(--copy);min-height:44px;color:var(--gold)}
+#club-home .life-links a:hover{text-decoration:underline}
+#club-home .life-links #next-game{margin-left:auto;color:var(--chalk)}
+@media(max-width:1090px){
+ #club-home #life-track{--tile:calc((100% - var(--space))/2)}
+ #life-track .story-portrait strong{font-size:clamp(21px,3vw,30px)}
+}
+@media(max-width:720px){
+ #club-home #life-track{--tile:min(90%,420px)}
+ #club-home #life-track a{aspect-ratio:1.05}
+ #club-home #life-track .story-portrait:after{display:none}
+ #club-home #life-track .story-portrait>img{width:51%}
+ #life-track .story-portrait>:is(span,strong,small){width:50%}
+ #club-home .club-stories .life-head #life-title{gap:7px;font-size:clamp(21px,6.95vw,32px)}
+ .life-controls output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .life-controls{gap:5px}
+ #club-home .life-controls button{width:44px;height:44px}
+ #club-home .life-links{margin-top:6px;gap:0 20px}
+ #club-home .life-links #next-game{margin-left:0}
+}
+@media(max-width:390px){
+ #club-home #life-track{--tile:93%}
+ #club-home #life-track a{padding:14px}
+ #life-track .story-portrait strong{font-size:clamp(18px,5.3vw,20px)}
+ #life-track small{font-size:12px}
+}
+@media(min-width:1091px) and (max-width:1220px),(min-width:721px) and (max-width:800px){
+ #club-home #life-track .story-portrait:after{display:none}
+}

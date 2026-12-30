@@ -3,8 +3,9 @@
  const home=bar.querySelector('.brand div'), toggle=bar.querySelector('.roof-menu');
  const links=Array.from(nav.querySelectorAll('a'));
  window.clubTeamLinks=i=>{
-  for(const a of [...links,...document.querySelectorAll('.club-stories a[href]:not([href^="http"])')]){
+  for(const a of [...links,...document.querySelectorAll('.club-stories a[href]')]){
    const u=new URL(a.href);
+   if(u.origin!==location.origin)continue;
    if(i)u.searchParams.set('team','2');else u.searchParams.delete('team');
    if(a.href!==u.href)a.href=u.href;
   }
@@ -45,4 +46,47 @@
  const sync=()=>name.href=links[0].href;
  new MutationObserver(sync).observe(links[0],{attributes:true,attributeFilter:['href']});
  sync();
+ // The destination owns the accent. Links, history and focus stay native.
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const mark=document.createElement('span');
+ mark.className='roof-pulse';
+ mark.setAttribute('aria-hidden','true');
+ bar.append(mark);
+ let pulse,frame;
+ function stop(){
+  cancelAnimationFrame(frame);
+  pulse?.cancel();
+ }
+ function signal(){
+  stop();
+  if(reduced.matches||!mark.animate||document.hidden||document.querySelector('dialog[open]'))return;
+  frame=requestAnimationFrame(()=>{
+   pulse=mark.animate([
+    {clipPath:'inset(0 100% 0 0)',opacity:.5},
+    {clipPath:'inset(0 0 0 0)',opacity:1,offset:.55},
+    {clipPath:'inset(0 0 0 0)',opacity:1,offset:.72},
+    {clipPath:'inset(0 0 0 100%)',opacity:0}
+   ],{duration:260,easing:'ease-in-out'});
+  });
+ }
+ const root=new URL('../',document.currentScript.src);
+ const from=document.referrer&&new URL(document.referrer);
+ const navigation=performance.getEntriesByType('navigation')[0];
+ if(navigation?.type==='navigate'&&from?.origin===root.origin&&
+    from.pathname.startsWith(root.pathname)&&from.pathname!==location.pathname){
+  document.addEventListener('DOMContentLoaded',signal,{once:true});
+ }
+ addEventListener('pageshow',e=>{
+  if(e.persisted||navigation?.type==='back_forward')signal();
+ });
+ addEventListener('pagehide',stop);
+ reduced.addEventListener('change',stop);
+ addEventListener('hashchange',signal);
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('button[aria-pressed="false"],button[role="tab"][aria-selected="false"]');
+  if(!button||button.closest('dialog')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  requestAnimationFrame(()=>{
+   if(button.matches('[aria-pressed="true"],[aria-selected="true"]'))signal();
+  });
+ },true);
 })();

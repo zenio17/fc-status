@@ -3,12 +3,13 @@ const $=s=>document.querySelector(s);
 const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const root='https://vmf.rfs.ru/region36/lfl36/';
 const key=i=>'fc-winter-26-v1-'+i;
+const viewed=Date.now(),failed=new Set();
 const data=snapshot.map((t,i)=>{
- try{const c=JSON.parse(localStorage.getItem(key(i)));if(c?.id===t.id&&c.updated>t.updated&&c.updated<=Date.now())return c}catch{}
+ try{const c=JSON.parse(localStorage.getItem(key(i)));if(c?.id===t.id&&c.updated>t.updated&&c.updated<=Date.now())return leagueSource.validate(c,i,t)}catch{}
  return t;
 });
 const date=g=>g.date?g.date.split('-').reverse().join('.')+' · '+escape(g.time||'Время уточняется'):'Дата уточняется';
-const stamp=t=>new Date(t.updated).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',dateStyle:'short',timeStyle:'short'});
+const stamp=ms=>new Date(ms).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',dateStyle:'short',timeStyle:'short'});
 const pair=g=>escape(g.home)+' — '+escape(g.away);
 const next=t=>t.games.filter(g=>!g.score);
 const upcoming=t=>next(t).find(g=>g.live||!g.date||Date.parse(g.date+'T'+(g.time||'23:59')+':00+03:00')+2*3600000>Date.now());
@@ -22,7 +23,7 @@ const calendarUrl=new URL('../calendar.json',document.currentScript.src);
 const published=new Map(),direct=new Map();
 function accept(map,g){
  if(!g||!data.some(t=>t.id===g.league)||!/^[a-f0-9]{24}$/.test(g.id)||
-    !g.home||!g.away||!/^\d{4}-\d{2}-\d{2}$/.test(g.date)||!parseInt(g.round,10)||
+    !g.home||!g.away||!leagueSource.validDate(g.date)||!parseInt(g.round,10)||
     !Array.isArray(g.score)||g.score.length!==2||!g.score.every(n=>Number.isInteger(n)&&n>=0&&n<100))return;
  map.set(g.id,g);
 }
@@ -124,7 +125,11 @@ function render(i=selected){
  document.dispatchEvent(new CustomEvent('club-board',{detail:window.clubBoard}));
  window.paintClubBoard?.(window.clubBoard);
  window.renderCentre?.(window.clubBoard);
- $('#sync-time').textContent='ЛФЛ Воронеж · Данные на '+stamp(cols.length?data.reduce((a,b)=>a.updated<b.updated?a:b):t)+' МСК';
+ const saved=cols.length&&data[0].updated!==data[1].updated
+  ?data.map(x=>x.title+' '+stamp(x.updated)).join(' · '):stamp(t.updated);
+ const stale=cols.length?failed.size:failed.has(i);
+ $('#sync-time').textContent=(stale?'РФС не обновился. Сохранённые данные. ':'')+
+  (cols.length?'Обе лиги · ':'')+'Последняя успешная синхронизация — '+saved+' МСК · Просмотр — '+stamp(viewed)+' МСК';
 }
 window.renderLeague=render;
 function matchWindow(t){
@@ -143,16 +148,19 @@ async function refresh(){
   const age=Date.now()-t.updated;
   if((!cols.length||direct.size)&&age<(matchWindow(t)?55000:900000)&&!t.games.some(g=>g.live&&!g.inPlay))return;
   try{
+   let carousel;
    const fresh=await leagueSource.load(i,async url=>{
     const r=await fetch(url,{signal:AbortSignal.timeout(15000),cache:'no-store'});
     if(!r.ok)throw Error(r.status);
     const body=await r.json();
-    if(url.includes("/matchescarousel/")){recent(t,body);publishResults()}
+    if(url.includes("/matchescarousel/"))carousel=body;
     return body;
-   });
+   },t);
    data[i]=fresh;
+   failed.delete(i);
+   recent(fresh,carousel);publishResults();
    try{localStorage.setItem(key(i),JSON.stringify(fresh))}catch{}
-  }catch{ /* Keep the last complete snapshot. */ }
+  }catch{failed.add(i)}
  }));
  await backup;
  fetching=false;

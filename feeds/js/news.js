@@ -47,7 +47,7 @@
     document.querySelector('#filters').hidden=false;
    }
    status.textContent='Проверено '+new Date(stamp).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Moscow'})+' МСК';
-  }catch{if(!stamp)status.textContent='Лента временно недоступна. Ниже — архив клуба.'}
+  }catch{if(!stamp)status.textContent='Лента временно недоступна. Попробуйте обновить страницу позже.'}
  }
  refresh();
  setInterval(refresh,15*60000);

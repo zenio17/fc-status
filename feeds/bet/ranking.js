@@ -40,7 +40,7 @@
       const time = new Date(updated).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
       round.querySelector('h2').textContent='Результаты '+number+'-го тура';
       document.querySelector('#tour-title').textContent=number+'-Й ТУР';
-      label = number+'-й тур · Учтено матчей ' + results.filter(Boolean).length + ' из '+total+' · максимум '+(5*total)+' · ' + time + ' МСК';
+      label = number+'-й тур · Учтено матчей ' + results.filter(Boolean).length + ' из '+total+' · максимум за тур — '+(5*total)+' баллов · ' + time + ' МСК';
       if (results.filter(Boolean).length<total&&(ok !== 2 || Date.now()-stamp > 2700000)) label += ' · Обновление задерживается';
       status.textContent = label;
       const list=document.querySelector('.leaders');

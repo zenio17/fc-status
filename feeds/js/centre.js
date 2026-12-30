@@ -212,10 +212,30 @@
   tv.append(frame);
   if(location.hash==='#mc-tv' && !tv.dataset.jumped){tv.dataset.jumped='1';tv.scrollIntoView({block:'start'})}
  }
+ // Use a stable match UID and UTC. No guessed end time or local device offset.
+ function calendarFile(g,start){
+  const utc=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const text=s=>s.replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[;,]/g,'\\$&');
+  const encoder=new TextEncoder();
+  function fold(line){
+   let out='',length=0;
+   for(const c of line){
+    const size=encoder.encode(c).length;
+    if(length+size>75){out+='\r\n ';length=1}
+    out+=c;length+=size;
+   }
+   return out;
+  }
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FC Status//Matches//RU','BEGIN:VEVENT',
+   'UID:'+g.id+'@zenio17.github.io','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(start),
+   'SUMMARY:'+text(g.home+' — '+g.away),'LOCATION:'+text('Воронеж, '+g.venue),
+   'URL:https://vmf.rfs.ru/region36/lfl36/match/'+g.id,'END:VEVENT','END:VCALENDAR',''];
+  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.map(fold).join('\r\n'));
+ }
  function render({t,g:next,r}){
   if(previousTeam&&previousTeam!==t.id){manual=false;watched=null}
   previousTeam=t.id;
-  const kickoff=m=>Date.parse(m?.date+'T'+m?.time+':00+03:00');
+  const kickoff=m=>leagueSource.kickoff(t,m);
   const imminent=next?.live||Math.abs(kickoff(next)-Date.now())<2*3600000;
   if(!manual)last=!!r&&!imminent&&Date.now()-kickoff(r)<24*3600000;
   if(watched&&watched===r?.id)last=true;
@@ -240,12 +260,15 @@
   $('title').textContent=title;canvas.setAttribute('aria-label',title+' · '+date(g));
   $('league').textContent=t.title+'  /  '+g.round+'  /  8 × 8';
   $('when').textContent=[date(g),g.time?g.time+' МСК':'',g.venue].filter(Boolean).join(' · ');
+  const start=kickoff(g);
+  let download;
   function tick(){
-   const seconds=Math.ceil((Date.parse(g.date+'T'+g.time+':00+03:00')-Date.now())/1000);
+   const seconds=Math.ceil((start-Date.now())/1000);
+   if(seconds<=0){clearInterval(timer);download?.remove()}
    const p=n=>String(Math.floor(n)).padStart(2,'0');
    $('count').textContent=g.score?outcome(t,g)+' · Матч завершён':g.live?'Матч идёт · РФС на '+new Date(t.updated).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'})+' МСК':!Number.isFinite(seconds)?'Время уточняется':seconds<=0?'Ждём протокол РФС':'До начала  ·  '+Math.floor(seconds/86400)+' дн.  '+p(seconds/3600%24)+':'+p(seconds/60%60)+':'+p(seconds%60);
   }
-  tick();if(!g.score)timer=setInterval(tick,1000);
+
   const compare=$('compare');compare.replaceChildren();
   function line(label,values){
    const row=document.createElement('div');
@@ -269,6 +292,14 @@
   link('Таблица','table/index.html'+q);link('Все матчи','schedule/index.html'+q);
   link(g.score?'Протокол РФС ↗':'Матч на РФС ↗','https://vmf.rfs.ru/region36/lfl36/match/'+g.id);
   if(!g.score&&g.venue)link('На карте ↗','https://yandex.ru/maps/?text='+encodeURIComponent('Воронеж '+g.venue));
+  if(!g.score&&!g.live&&start>Date.now()){
+   link('В календарь',calendarFile(g,start));
+   download=links.lastElementChild;
+   download.download='status-'+g.id+'.ics';
+   download.title='Скачать событие для календаря (.ics)';
+   timer=setInterval(tick,1000);
+  }
+  tick();
   meetings(t,g);
   showMatchEvents(g,t.updated);
   showVote(g,t.team);

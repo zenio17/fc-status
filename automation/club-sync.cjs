@@ -30,15 +30,19 @@ async function sync(get=json){
  const teams=readData(snapshots,'const snapshot=');
  const protocols=readData(events,'const winterEvents=',{});
  const broadcasts=JSON.parse(read(tv));
+ const before=[teams,protocols,broadcasts].map(value=>JSON.stringify(value));
+ const verified=new Set();
  await Promise.all(teams.map(async(old,i)=>{
   try{
-   const fresh=await load(i,get);
-   if(fresh.id!==old.id||old.games.some(g=>g.score&&!fresh.games.find(m=>m.id===g.id)?.score))throw Error('Incomplete results');
+   const fresh=await load(i,get,old);
+   verified.add(old.id);
+   console.log(old.team,'verified',new Date(fresh.updated).toISOString());
    if(JSON.stringify({...fresh,updated:old.updated})!==JSON.stringify(old))teams[i]=fresh;
   }catch(e){warn(old.team,e)}
  }));
  const pending=[];
  for(const t of teams){
+  if(!verified.has(t.id))continue;
   for(const g of t.games){
    const elapsed=Date.now()-Date.parse(g.date+'T'+g.time+':00+03:00');
    if(!g.score&&elapsed>=-15*60000&&elapsed<=130*60000)pending.push({...g,title:t.title});
@@ -55,6 +59,7 @@ async function sync(get=json){
  }
  const videos=JSON.parse(read('video/matches.json')).items;
  await Promise.all(teams.map(async t=>{
+  if(!verified.has(t.id))return;
   const g=t.games.filter(g=>g.score).at(-1);
   if(!g)return;
   const item=videos.find(v=>v.match===g.id&&v.home===g.home&&v.away===g.away&&v.date===g.date&&/^[a-f0-9]{32}$/.test(v.video));
@@ -71,9 +76,9 @@ async function sync(get=json){
    console.log(t.team,g.score.join(':'),list.length,'events');
   }catch(e){warn('Protocol '+t.team,e)}
  }));
- save(snapshots,'const snapshot='+JSON.stringify(teams)+';\n');
- save(events,'const winterEvents='+JSON.stringify(protocols)+';\n');
- save(tv,JSON.stringify(broadcasts,null,2)+'\n');
+ if(JSON.stringify(teams)!==before[0])save(snapshots,'const snapshot='+JSON.stringify(teams)+';\n');
+ if(JSON.stringify(protocols)!==before[1])save(events,'const winterEvents='+JSON.stringify(protocols)+';\n');
+ if(JSON.stringify(broadcasts)!==before[2])save(tv,JSON.stringify(broadcasts,null,2)+'\n');
 }
 module.exports=sync;
 if(require.main===module)sync().catch(err=>{console.error(err.message);process.exitCode=1});

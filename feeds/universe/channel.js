@@ -53,7 +53,9 @@
    const anchor=[...list.children].find(el=>el.getBoundingClientRect().bottom>80);
    const y=anchor?.getBoundingClientRect().top;
    const id=items[[...list.children].indexOf(anchor)]?.id;
-   const limit=items.length?shown+Math.max(0,data.length-items.length):5;
+   const target=/^#post-(\d+)$/.exec(location.hash);
+   const required=target?data.findIndex(p=>String(p.id)===target[1])+1:0;
+   const limit=items.length?shown+Math.max(0,data.length-items.length):Math.max(5,required);
    const first=!items.length;
    items=data;shown=0;list.replaceChildren();next(limit);
    if(first&&/^#post-\d+$/.test(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();

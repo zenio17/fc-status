@@ -171,16 +171,11 @@ body dialog:is(.photo-view,#profile,.birthday-dialog,#fan-view)[open]{border-rad
 #club-people :is(#grid,#profile) .portrait span:has(svg){display:grid;place-items:center;min-width:1.55em;padding:.35em .23em .18em}
 #club-people .portrait span svg{display:block;height:1em;width:auto;overflow:visible}
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
  header.roof{view-transition-name:club-header}
- ::view-transition-group(root){animation-duration:.28s}
- ::view-transition-old(root){animation:page-out .18s ease-out both}
- ::view-transition-new(root){animation:page-in .3s var(--ease-club) both}
  ::view-transition-group(shirt){animation-duration:.42s;animation-timing-function:var(--ease-club);z-index:5}
  ::view-transition-image-pair(shirt){isolation:isolate;border-radius:16px;overflow:hidden}
  ::view-transition-old(shirt),::view-transition-new(shirt){height:100%;object-fit:contain;animation-duration:.35s}
- @keyframes page-in{from{opacity:0;transform:translateY(9px)}}
- @keyframes page-out{to{opacity:0;transform:translateY(-5px)}}
+
 }
 #mc-events .protocol-stats{margin:16px 0;padding:12px;background:var(--ink);color:var(--chalk);border-radius:12px}
 #mc-events .protocol-stats p{display:grid;grid-template-columns:1fr 1.75fr 1fr;gap:4px;align-items:center;margin:0;padding:6px 0;text-align:center;color:var(--silver);font:13px/1.35 Arial}
@@ -217,16 +212,6 @@ body dialog:is(.photo-view,#fan-view) img,
 body #centre .mc-art canvas{
  border-radius:var(--card-radius);
 }
-/* Интервал между названием клуба и командным фото */
-#club-home #teams.roof-stage{
- grid-template-columns:39% minmax(0,1fr);
- column-gap:clamp(18px,2.2vw,42px);
-}
-@media(max-width:800px) and (orientation:portrait), (max-width:680px){
- #club-home #teams.roof-stage{grid-template-columns:100%;gap:8px 0}
- #club-home #teams.roof-stage .hero{width:96%;justify-self:center}
-}
-
 /* Общие размеры для навигации, табло и редакционных карточек. */
 :root{
  --unit:4px;--space-s:calc(var(--unit)*2);--space-m:calc(var(--unit)*4);--space-l:calc(var(--unit)*6);
@@ -251,43 +236,9 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
 #recordings div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-s)}
 #recordings a{display:flex;align-items:center;padding:var(--space-m);background:var(--panel,#1b1c21);border-radius:var(--corner);color:var(--chalk);min-height:var(--control)}
 #recordings a:hover{color:var(--gold)}
-#club-home #teams.roof-stage .hero img{object-fit:contain;object-position:center}
-#club-home #teams.roof-stage .hero{aspect-ratio:1280/728;background-size:contain;background-repeat:no-repeat;background-position:center}
-.second-team #club-home #teams.roof-stage .hero{aspect-ratio:3/2}
 #mc-events{scroll-margin-top:100px}
-#club-home #teams.roof-stage .hero:after{background:linear-gradient(90deg,#10111455,transparent 9%)}
-#club-home #teams.roof-stage:before{display:none}
 #club-home :is(#life-title,.mc-head h2){font-size:var(--section-size)}
-#club-home .story-grid a{padding:clamp(16px,1.8vw,32px);border-radius:var(--corner)}
-#club-home .story-grid a:before{background:linear-gradient(0deg,#07080bf7 0%,#08090cc7 32%,#10111422 100%)}
-#club-home .story-grid strong{font:var(--card-size)/1.14 var(--display);overflow-wrap:anywhere;text-wrap:balance}
-#club-home .story-grid span{line-height:1.55;letter-spacing:.08em}
-#club-home .story-grid #latest-post strong{font-size:clamp(24px,2.7vw,52px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
-#club-home #next-game{background:#24252a;color:var(--chalk)}
-#club-home #next-game:before{background:linear-gradient(0deg,#06070afa 3%,#090a0de6 24%,#10111430 65%,transparent 86%)}
-#club-home #next-game .game-duel{
- position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:1fr 1fr;
- background:linear-gradient(112deg,#73501c,#bc8836 47%,#515966 47.4%,#242933);
-}
-#club-home #next-game .game-duel:empty{display:none}
-#club-home #next-game .game-duel:before{
- content:"";position:absolute;inset:0;background:url('../images/roof-weave.svg') center/340px;opacity:.55
-}
-#club-home #next-game .game-duel img{
- position:relative;inset:auto;z-index:0;display:block;width:100%;height:100%;min-height:0;
- object-fit:contain;object-position:center top;border-radius:0;transform-origin:top center;
- transform:translate(var(--shift,0%),4%) scale(var(--zoom,1));
-}
-#club-home #next-game .game-duel img:first-child{--shift:9%}
-#club-home #next-game .game-duel img:last-child{--shift:-9%}
-#club-home #next-game .game-duel img[src$="dadcffe8.png"]{--shift:1%}
-#club-home #next-game .game-duel img[src$="5367de4d.png"]{--zoom:1.16}
-#club-home #next-game .game-duel img[src$="9a446a26.png"]{--zoom:.88}
-
 @media(min-width:1000px){
- #club-home .story-grid{grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(clamp(184px,14vw,280px),auto))}
- #club-home .story-grid a{min-height:0;padding-top:64px}
- #club-home .story-grid #latest-post{grid-column:1;grid-row:1/3}
  #club-home #centre .mc-body{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,86px)}
  #club-home #centre .mc-art{position:sticky;top:94px}
  #club-home #centre.has-result .mc-body{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-content:start;row-gap:var(--space-m)}
@@ -307,12 +258,7 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
  #mc-events[open]>div{max-width:1000px;margin:auto}
  #mc-compare>div{padding-block:8px}
 }
-@media(min-width:721px) and (max-width:999px){
- #club-home .story-grid a:first-child{grid-column:1/-1;grid-row:auto}
-}
 @media(max-width:720px){
- #club-home .story-grid a{min-height:240px;flex:0 0 84%;padding-top:64px}
- #club-home .story-grid{scrollbar-width:thin}
  #centre .mc-info,#centre .mc-body{min-width:0}
  #mc-title{overflow-wrap:anywhere}
 }
@@ -339,8 +285,6 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
 #club-home .roof-stage .hero img[hidden]{display:none}
 #club-home .roof-stage .hero img{max-width:100%}
 #club-home .crest-light{overflow:visible}
-#club-home .story-grid #latest-post:before{background:linear-gradient(0deg,#07080bfa 3%,#08090cbd 50%,#10111422)}
-#club-home .story-grid a strong{color:var(--chalk)}
 @media(min-width:931px){
  #club-people #people .pair:not(.three){grid-template-columns:repeat(3,minmax(0,1fr));width:calc(75% - var(--gap) / 4);margin-inline:auto;display:grid}
  #club-people #people .pair:not(.three) .club-leader-portrait{aspect-ratio:4/5}
@@ -351,41 +295,6 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
 #club-people .club-leader-portrait img:focus-visible{outline-offset:-5px}
 #club-home .story-grid a img[hidden]{display:none}
 
-/* A portrait sits next to its caption, not behind it. */
-#club-home .story-grid #latest-post.story-portrait{
- --portrait-space:47%;
- padding:64px clamp(15px,1.5vw,32px) clamp(22px,2.1vw,44px) calc(var(--portrait-space) + clamp(14px,1.55vw,32px));
- justify-content:center;
- background:linear-gradient(112deg,#302619,#18191e 65%),#17191c;
-}
-#club-home .story-grid #latest-post.story-portrait:before{
- left:var(--portrait-space);width:auto;
- background:linear-gradient(0deg,#121316 2%,#151619b0 64%,#17181b64),var(--weave);
-}
-#club-home .story-grid #latest-post.story-portrait img{
- width:var(--portrait-space);height:100%;object-fit:contain;object-position:center;
- border-radius:0;background:#17171b;border-right:2px solid var(--gold);scale:1;
-}
-#club-home .story-grid #latest-post.story-portrait strong{
- font-size:clamp(23px,2.02vw,42px);line-height:1.19;text-wrap:pretty;
- display:block;overflow:visible;-webkit-line-clamp:unset;text-wrap:balance;
-}
-#club-home #latest-post.story-portrait span{font-size:clamp(11px,.76vw,15px);margin-bottom:14px}
-@media(min-width:721px) and (max-width:999px){
- #club-home .story-grid #latest-post.story-portrait{--portrait-space:34%;padding-left:39%}
- #club-home .story-grid #latest-post.story-portrait strong{font-size:3.5vw}
-}
-@media(max-width:720px){
- #club-home .story-grid #latest-post.story-portrait{--portrait-space:44%;padding:56px 10px 18px calc(37% + 12px);min-height:clamp(268px,74vw,410px)}
- #club-home .story-grid #latest-post.story-portrait strong{font-size:clamp(18px,5vw,28px)}
- #club-home #latest-post.story-portrait span{font-size:10px;letter-spacing:.04em;margin-bottom:8px}
-}
-#club-home #latest-film{background:var(--weave),#25242a}
-#club-home #latest-film:before{background:linear-gradient(0deg,#07080bfa 3%,#08090cbd 31%,#08090c0d 72%)}
-#club-home #latest-film>img{
- top:-40%;height:140%;object-fit:cover;object-position:center bottom;border-radius:0;
-}
-#club-home #latest-film.has-still .film-badges{display:none}
 #club-home .film-badges{
  position:absolute;inset:5% 13% 41%;z-index:-2;display:flex;align-items:center;
  gap:9%;justify-content:center;pointer-events:none;
@@ -402,6 +311,123 @@ body :is(.t-scroll,.story-grid){scrollbar-color:var(--gold) #22242b}
 #club-home .story-grid .film-badges img[src$="logo.webp"]{
  mask:var(--shield-mask) center/100% 100% no-repeat;width:75%;height:auto;aspect-ratio:3/4;object-fit:fill;transform:scale(1.24)
 }
-#club-home #next-game:after{right:50%;transform:translateX(50%)}
 #life-title{scroll-margin-top:100px}
-#club-home .story-grid #latest-post.story-portrait img{transform:none}
+
+/* Первый экран. Обе фотографии занимают одно поле при переключении состава. */
+#club-home #teams.roof-stage{
+ --stage-gap:clamp(16px,2.4vw,48px);
+ grid-template-columns:minmax(0,39fr) minmax(0,61fr);
+ gap:var(--stage-gap);
+ padding:clamp(12px,1.3vw,26px) var(--gutter) var(--space-s);
+ background:radial-gradient(ellipse at 68% 35%,#ffc04412,transparent 58%),var(--ink);
+}
+#club-home #teams.roof-stage:before{
+ display:block;opacity:1;
+ background:
+  repeating-linear-gradient(160deg,transparent 0 17px,#ffc04424 17px 18px) left / 35% 100%,
+  repeating-linear-gradient(20deg,transparent 0 17px,#ffc04424 17px 18px) right / 65% 100%;
+ background-repeat:no-repeat;
+ mask-image:linear-gradient(90deg,transparent 24%,#000 38%,transparent 55%);
+}
+#club-home #teams.roof-stage article{
+ display:grid;grid-template-columns:1fr auto;align-items:center;
+ padding:0;gap:0;min-width:0;
+}
+#club-home #teams .roof-switch{grid-area:1/1;justify-self:start}
+#club-home #teams .roof-news{
+ grid-area:1/2;position:static;display:inline-flex;align-items:center;
+ min-height:var(--control);font-size:0;justify-self:end;
+}
+#club-home #teams .roof-news:before{content:'Telegram ↗';font:600 13px var(--copy);color:inherit}
+#club-home #teams.roof-stage h1{
+ grid-area:2/1/3/-1;width:min(100%,32vw);margin:clamp(10px,1.25vw,24px) 0 var(--space-s);
+}
+#club-home #teams .club-motto{grid-area:3/1/4/-1;font-size:clamp(19px,2.45vw,50px)}
+#club-home #teams .roof-meta{grid-area:4/1/5/-1;margin:clamp(10px,1.15vw,24px) 0 0}
+#club-home #teams .roof-meta:before{content:'';width:clamp(18px,2vw,40px);height:2px;background:var(--gold)}
+#club-home #teams.roof-stage .hero{
+ width:100%;aspect-ratio:1280/728;background-size:cover;background-position:center 61%;
+}
+#club-home #teams.roof-stage .hero img{object-fit:cover;object-position:center 61%}
+#club-home #teams.roof-stage .hero:after{
+ background:none;box-shadow:inset 0 0 0 1px #ffffff18;border-radius:inherit;
+}
+#club-home #roof-board button{padding-block:clamp(16px,1.4vw,26px)}
+@media(min-width:1200px){
+ #club-home #teams .roof-news{font:600 13px var(--copy)}
+ #club-home #teams .roof-news:before{content:none}
+}
+@media(min-width:1091px) and (max-height:810px) and (min-aspect-ratio:17/10){
+ #club-home #teams.roof-stage{grid-template-columns:42fr 58fr;padding-block:10px 0}
+ #club-home #teams.roof-stage article{max-width:35vw}
+ #club-home #roof-board button{padding-block:11px}
+}
+@media(max-width:900px){
+ #club-home #teams .roof-switch button{padding-inline:10px;font-size:13px}
+ #club-home #teams .roof-meta{gap:6px}
+ #club-home #teams .roof-meta :is(small,span){font-size:9px}
+ #club-home #teams .roof-news:before{font-size:12px}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:680px){
+ #club-home #teams.roof-stage{grid-template-columns:1fr;gap:8px;padding:12px var(--gutter) 0}
+ #club-home #teams.roof-stage:before{mask-image:linear-gradient(90deg,transparent 38%,#0007 90%)}
+ #club-home #teams.roof-stage h1{grid-area:1/1;width:min(42vw,194px);margin:0}
+ #club-home #teams .roof-switch{grid-area:1/2;justify-self:end}
+ #club-home #teams .club-motto{grid-area:2/1/3/-1;margin:5px 0 0;font-size:clamp(21px,5.5vw,28px)}
+ #club-home #teams .roof-meta{grid-area:3/1;align-self:center;margin:0}
+ #club-home #teams .roof-news{grid-area:3/2;min-height:36px}
+ #club-home #roof-board button{padding-block:12px}
+ #club-home #roof-board button>span:has(>.board-side){
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:6px;font-size:clamp(16px,4.4vw,22px);
+ }
+}
+@media(max-width:480px){
+ #club-home #teams .roof-meta{grid-column:1/-1;justify-self:start}
+ #club-home #teams .roof-meta:before{width:14px}
+ #club-home #teams .roof-news{position:relative;right:auto;bottom:auto}
+ #club-home #teams .roof-switch button{padding-inline:clamp(6px,2.4vw,11px)}
+}
+@media(min-width:681px) and (max-width:800px) and (orientation:landscape){
+ #club-home #roof-board button{padding-block:10px;padding-right:28px}
+ #club-home #roof-board button:first-child i{right:6px}
+ #club-home #roof-board button+button{padding-left:16px}
+ #club-home #roof-board button>span{font-size:17px;gap:6px}
+}
+@media(max-width:350px){
+ #club-home #roof-board button>span:has(>.board-side){font-size:15px;gap:4px}
+ #club-home #roof-board .board-side img{height:22px;width:22px}
+ #club-home #roof-board .board-side .board-club{width:16.5px}
+}
+
+/* Только нижняя кромка шапки. Навигация не зависит от анимации. */
+.roof .roof-pulse{
+ display:block;position:absolute;left:50%;bottom:-2px;translate:-50% 0;
+ width:clamp(148px,23vw,320px);height:12px;
+ opacity:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--gold) 34%,transparent 34% 66%,var(--gold) 66%,transparent) bottom / 100% 2px no-repeat;
+}
+.roof .roof-pulse:before{
+ content:"";display:block;width:34%;height:100%;margin:auto;
+ background:var(--gold);clip-path:var(--roof-mark);
+}
+@media(max-width:1090px){
+ .roof .roof-pulse{height:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .roof nav a,.roof .roof-menu,.roof .roof-home,
+ :is(.switch,.roof-switch,.table-switch,.teams-filter,.team-choice,.mc-head) button{
+  transition:color .18s ease,background-color .18s ease,scale .18s var(--ease-club);
+ }
+ .roof nav :is(a,button):focus-visible,.roof .roof-home:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+ @media(hover:hover) and (pointer:fine){
+  .roof .roof-home:hover{color:var(--gold)}
+  .roof .roof-extra a:after{transition:translate .18s var(--ease-club)}
+  .roof .roof-extra a:is(:hover,:focus-visible):after{translate:3px 0}
+ }
+ .roof :is(nav a,.roof-menu,.roof-home):active,
+ button:is([aria-pressed],[role="tab"]):not(:disabled):active{scale:.97}
+}
+@media(prefers-reduced-motion:reduce){
+ .roof .roof-pulse{display:none}
+}

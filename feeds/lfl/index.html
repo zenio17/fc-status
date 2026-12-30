@@ -29,7 +29,9 @@
 #feed-date{font-size:14px}
 #more-news{margin:0 auto 28px}
 #more-news:not([hidden]){display:block}
-.archive-title{border-top:1px solid #ccc;padding-top:24px;margin-top:40px}
+/* Keep old article permalinks available without listing the club archive. */
+.legacy-news:not(:has(> article:target)),.legacy-news > :not(:target){display:none!important}
+.legacy-news > article:target{scroll-margin-top:8rem}
 @media(max-width:600px){#rfs-list a{display:block}#rfs-list img{width:100%;aspect-ratio:16/9;min-height:0}#rfs-list .copy{padding:18px}}
 .news-feed article{width:100%;margin:24px 0;padding:clamp(20px,3vw,38px);background:#202025;color:white;border-radius:20px}
 .news-feed small{color:var(--y);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
@@ -44,7 +46,7 @@
 <link rel="preload" href="../fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../images/club-tab.png">
 <link rel="apple-touch-icon" href="../images/club-touch.png">
-<link rel="stylesheet" href="../css/club.css?v=final2">
+<link rel="stylesheet" href="../css/club.css?v=ridge1">
 <script defer src="../js/club.js"></script>
 <body id="club-lfl" class="club-page">
 <header class="roof">
@@ -69,7 +71,7 @@
 <a href="../bet/index.html">Статус BET</a>
 </nav>
 </header>
-<script src="../js/roof.js?v=nav3"></script>
+<script src="../js/roof.js?v=ridge1"></script>
 <main class="journal">
 <header class="mast">
 <h1>Новости <em>ЛФЛ Воронеж</em></h1>
@@ -81,8 +83,7 @@
 <div class="news-feed" id="rfs-list"></div>
 <button id="more-news" hidden>Показать ещё</button>
 </section>
-<div class="news-feed">
-<h2 class="archive-title">Архив клуба</h2>
+<div class="news-feed legacy-news">
 <article id="lfl-battle-of-stars"><small>АНОНС · ЛФЛ ВОРОНЕЖ</small><h2>Роман Шишкин сыграет в «Битве звёзд 2.0»</h2><p>ЛФЛ объявила, что к матчу 6 января 2027 года в СК «Металлист» присоединится воронежский футболист и бывший игрок сборной России Роман Шишкин. Летом он завоевал серебро чемпионата России 8×8 с «Перфоградом».</p><a class="read" href="https://t.me/lfl36/18878" target="_blank" rel="noopener noreferrer">Оригинал в Telegram ЛФЛ</a></article>
 <article id="lfl-old-school-trud"><small>РЕЗУЛЬТАТ · ЛФЛ ВОРОНЕЖ</small><h2>Old School обыграл «Труд» 5:2</h2><p>Old School забил «Труду» пять мячей. Лига опубликовала короткое видео встречи.</p><a class="read" href="https://t.me/lfl36/18880" target="_blank" rel="noopener noreferrer">Видео и оригинал в Telegram ЛФЛ</a></article>
 <article><small>Первая лига · 12 декабря 2026 · 4-й тур</small><h2>«Статус-2» уступил «Базису» 0:5</h2><p>В манеже «Металлист» по два мяча за «Базис» забили Иван Власюк и Александр Крикуненко, ещё один забил Алексей Гончаров.</p>
@@ -110,7 +111,7 @@
 <script src="../js/site.js?v=league1-photos1">
 </script>
 <script src="../js/ball.js?v=2"></script>
-<script src="../js/news.js"></script>
+<script src="../js/news.js?v=lfl2"></script>
 <script src="../js/motion.js"></script>
 <script src="../js/penalty.js"></script>
 <script src="../js/photos.js"></script>
