@@ -21,6 +21,14 @@ const original=cols.map(c=>[...c.querySelectorAll(':scope > details.game')]);
 // Keep the full standings snapshot and its timestamp untouched.
 const calendarUrl=new URL('../calendar.json',document.currentScript.src);
 const published=new Map(),direct=new Map();
+const rounds=document.getElementById('last-round');
+const scheduled=new Map(),loadedLeagues=new Set();
+let calendarChecked=false;
+function pendingRound(g){
+ if(!rounds||!g||!data.some(t=>t.id===g.league)||!/^[a-f0-9]{24}$/.test(g.id)||
+    !g.home||!g.away||!parseInt(g.round,10)||g.score!=null||(g.date&&!leagueSource.validDate(g.date)))return;
+ if(!scheduled.get(g.id)?.live||g.live)scheduled.set(g.id,g);
+}
 function accept(map,g){
  if(!g||!data.some(t=>t.id===g.league)||!/^[a-f0-9]{24}$/.test(g.id)||
     !g.home||!g.away||!leagueSource.validDate(g.date)||!parseInt(g.round,10)||
@@ -28,6 +36,14 @@ function accept(map,g){
  map.set(g.id,g);
 }
 function recent(t,carousel){
+ if(rounds){
+  for(const [id,g] of scheduled)if(g.league===t.id)scheduled.delete(id);
+  for(const kind of ['upcoming','unscheduled','live'])for(const m of carousel[kind]){
+   pendingRound({id:m._id,league:t.id,home:m.home?.name?.trim(),away:m.away?.name?.trim(),
+    round:m.matchday,date:m.date?'20'+m.date:'',time:m.time,live:kind==='live'});
+  }
+  loadedLeagues.add(t.id);
+ }
  for(const m of carousel.recent||[]){
   if(m.live!==false)continue;
   accept(direct,{id:m._id,league:t.id,home:m.home?.name?.trim(),away:m.away?.name?.trim(),
@@ -50,13 +66,17 @@ function publishResults(){
  if(cols.length)document.dispatchEvent(new CustomEvent('league-results',{detail:[...new Map([...published,...direct]).values()]}));
 }
 async function readPublished(){
- if(!cols.length&&!$('#centre'))return;
+ if(!cols.length&&!$('#centre')&&!rounds)return;
  try{
   const response=await fetch(calendarUrl,{cache:'no-store',signal:AbortSignal.timeout(9000)});
   if(!response.ok)return;
-  for(const g of Object.values(await response.json()))accept(published,g);
-  if(published.size){publishResults();render()}
+  for(const g of Object.values(await response.json())){
+   accept(published,g);
+   if(!loadedLeagues.has(g?.league))pendingRound(g);
+  }
+  if(published.size||scheduled.size){publishResults();render()}
  }catch{ /* Direct league data and the saved club schedule remain available. */ }
+ finally{calendarChecked=true}
 }
 function calendar(t,i){
  const c=cols[i], games=next(t);
@@ -110,6 +130,7 @@ function render(i=selected){
  selected=i;
  const t=withResults(data[i]);
  if($('#standings'))table(t);
+ if(rounds)window.showLatestRound(t,new Map([...scheduled,...published,...direct]),calendarChecked);
  if(cols.length){
   data.forEach((team,n)=>calendar(withResults(team),n));
   cols[i].parentNode.prepend(cols[i]);
@@ -146,7 +167,8 @@ async function refresh(){
  const backup=readPublished();
  await Promise.all(data.map(async(t,i)=>{
   const age=Date.now()-t.updated;
-  if((!cols.length||direct.size)&&age<(matchWindow(t)?55000:900000)&&!t.games.some(g=>g.live&&!g.inPlay))return;
+  const ready=rounds?loadedLeagues.has(t.id):!cols.length||direct.size>0;
+  if(ready&&age<(matchWindow(t)?55000:900000)&&!t.games.some(g=>g.live&&!g.inPlay))return;
   try{
    let carousel;
    const fresh=await leagueSource.load(i,async url=>{

@@ -11,14 +11,16 @@
   el.textContent = value;
   return el;
  }
+ const source='https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4';
+ const local=g=>g.source===source&&/^letsgo-20270103-\d{4}$/.test(g.id);
  function row(g) {
   const a = document.createElement('a');
   a.className = 'winter-fixture';
-  a.href = 'https://vmf.rfs.ru/region36/lfl36/match/' + g.id;
+  a.href = local(g)?source:'https://vmf.rfs.ru/region36/lfl36/match/' + g.id;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
   const day = g.date ? Number(g.date.slice(-2)) + ' января' : 'Дата уточняется';
-  const date = element('span', [day,g.time].filter(Boolean).join(' · '));
+  const date = element('span', [day,g.time&&g.time+' МСК'].filter(Boolean).join(' · '));
   const note = [g.round, g.venue].filter(Boolean).join(' · ');
   if(note) date.append(element('small', note));
   const home = element('span',g.home), away = element('span',g.away);
@@ -26,7 +28,7 @@
   if(ours(g.away)) away.className='winter-team';
   const score = element('strong',g.score ? g.score.join(':') : '—');
   const label = g.score ? 'Счёт '+g.score.join(':') : 'Результата пока нет';
-  a.setAttribute('aria-label',[g.home,g.away,day,g.time,note,label,'Открыть матч на сайте РФС'].filter(Boolean).join('. '));
+  a.setAttribute('aria-label',[g.home,g.away,day,g.time,note,label,local(g)?'Открыть расписание LetsGo Sports':'Открыть матч на сайте РФС'].filter(Boolean).join('. '));
   a.append(date,home,score,away,element('span','↗'));
   return a;
  }
@@ -62,13 +64,15 @@
    if(key===previous || cup.querySelector('.winter-fixture:focus')) return;
    const team = [], others = [];
    for(const g of matches) {
-    if(!/^[a-f0-9]{24}$/.test(g.id)) continue;
+    if(!local(g)&&!/^[a-f0-9]{24}$/.test(g.id)) continue;
     (ours(g.home)||ours(g.away) ? team : others).push(row(g));
    }
    if(!team.length) {wait.textContent=waitingText;return}
    cup.querySelector('#winter-status').replaceChildren(...team);
    cup.querySelector('#winter-others').replaceChildren(...others);
    more.hidden=!others.length;
+   const attribution=cup.querySelector('#winter-source');
+   attribution.hidden=!matches.some(local);
    wait.hidden=true;
    previous=key;
  }

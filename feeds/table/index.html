@@ -21,6 +21,7 @@
 <link rel="icon" href="../images/club-tab.png">
 <link rel="apple-touch-icon" href="../images/club-touch.png">
 <link rel="stylesheet" href="../css/club.css?v=ridge1">
+<link rel="stylesheet" href="round.css?v=1">
 <script defer src="../js/club.js"></script>
 <body id="club-table" class="club-page">
 <header class="roof">
@@ -46,7 +47,7 @@
 </nav>
 </header>
 <script src="../js/roof.js?v=ridge1"></script>
-<main class="league-page"><div class="mast"><h1>Турнирная <em>таблица</em></h1></div><div class="table-switch" role="group" aria-label="Команда"><button onclick="pick(0)">СТАТУС</button> <button onclick="pick(1)">СТАТУС-2</button></div><div id="standings"></div><p id="sync-time"></p></main>
+<main class="league-page"><div class="mast"><h1>Турнирная <em>таблица</em></h1></div><div class="table-switch" role="group" aria-label="Команда"><button onclick="pick(0)">СТАТУС</button> <button onclick="pick(1)">СТАТУС-2</button></div><div id="standings"></div><section id="last-round" aria-labelledby="round-heading"><h2 id="round-heading">Результаты последнего тура</h2><p>Загружаем матчи…</p></section><p id="sync-time"></p></main>
 <footer><div class="roof-sign"><b>ФК СТАТУС</b><small>ВОРОНЕЖ</small></div><div class="roof-social">
 <a href="https://vk.ru/fcstatus">ВКонтакте ↗</a>
 <a href="https://vk.ru/lflvoronezh">ЛФЛ Воронеж ↗</a>
@@ -56,7 +57,8 @@
 </div><a class="to-top" href="#club-table">Наверх ↑</a></footer>
 <script src="../js/snapshot.js?v=6"></script>
 <script src="../js/league.js?v=board4"></script>
-<script src="../js/scoreboard.js?v=board4"></script>
+<script src="round.js?v=1"></script>
+<script src="../js/scoreboard.js?v=round1"></script>
 <script src="../js/site.js?v=league1-photos1">
 </script>
 <script src="../js/ball.js?v=2"></script>

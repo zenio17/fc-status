@@ -1,1 +1,27 @@
-{"tournaments":[],"matches":[]}
+{
+  "tournaments": [],
+  "matches": [
+    {
+      "id": "letsgo-20270103-1035",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "10:35",
+      "home": "Статус",
+      "away": "Турбострой",
+      "venue": "Большой манеж",
+      "round": "Группа C",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-1455",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "14:55",
+      "home": "Статус",
+      "away": "Вымпел",
+      "venue": "Большой манеж",
+      "round": "Группа C",
+      "score": null
+    }
+  ]
+}

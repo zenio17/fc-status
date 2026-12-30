@@ -1,0 +1,20 @@
+#club-people .roster-cover{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;padding:clamp(20px,3vw,48px) var(--gutter);gap:clamp(16px,3vw,60px);background:#16171b url('../images/roof-weave.svg') 20% 50%/580px auto;border-bottom:1px solid var(--line)}
+#club-people .roster-intro{display:grid;justify-items:start;padding:0;background:none;border:0;gap:20px;overflow:visible}
+#club-people .roster-intro:before{display:none}
+#club-people .roster-intro .switch{margin:0}
+#club-people .roster-scene{margin:0;min-width:0;position:relative}
+#club-people .roster-scene img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#24242b;border-radius:20px}
+#club-people .roster-scene figcaption{position:absolute;inset:auto auto 12px 12px;padding:7px 11px;background:#0c0d10ec;border-radius:8px;color:#ffcb5c;font:700 12px/1.35 Arial;pointer-events:none}
+#club-people :is(.waiting-photo,.missing-photo):before{content:attr(data-initials);display:grid;place-items:center;position:absolute;inset:0;background:#25262c url('../images/roof-weave.svg') center/cover;color:#ffca59;font:42px O,Arial}
+#club-people .portrait.waiting-photo img{opacity:0}
+#club-people #grid .player{align-self:stretch}
+#club-people #grid .portrait{aspect-ratio:4/5}
+#club-people #profile .career[aria-busy=true]{min-height:110px;font:15px/1.5 Arial}
+@media(max-width:740px){
+ #club-people .roster-cover{grid-template-columns:100%;padding:20px 5vw}
+ #club-people .roster-intro{gap:10px}
+ #club-people .roster-intro h1{font-size:clamp(42px,11vw,62px);margin:0}
+ #club-people .roster-scene figcaption{font-size:11px;inset:auto auto 8px 8px}
+}
+#club-people #profile .portrait img{box-sizing:border-box;padding-top:10px}
+#club-people .roster-cover{background-image:linear-gradient(#16171b90,#16171b90),url('../images/roof-weave.svg')}

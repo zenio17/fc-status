@@ -29,7 +29,21 @@ function shirtNumber(el,value){
  }
  el.replaceChildren(svg);
 }
-let portraitTurn=0;
+let portraitTurn=0,activeProfile;
+function cancelProfile(){
+ activeProfile?.abort();
+ activeProfile=null;
+ ++portraitTurn;
+}
+function watchPortrait(frame){
+ const img=frame.querySelector('img');
+ if(!img)return;
+ const ready=()=>frame.classList.remove('waiting-photo');
+ function failed(){ready();img.remove();frame.classList.add('missing-photo')}
+ frame.classList.add('waiting-photo');
+ img.onload=ready;img.onerror=failed;
+ if(img.complete)img.naturalWidth?ready():failed();
+}
 function movePortrait(from,to,update){
  const turn=++portraitTurn;
  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches||!from.isConnected||!to.isConnected)return update();
@@ -37,12 +51,22 @@ function movePortrait(from,to,update){
  a.style.viewTransitionName='shirt';
  const transition=document.startViewTransition(()=>{
   a.style.viewTransitionName='';
+  if(turn!==portraitTurn)return;
   update();
   b.style.viewTransitionName='shirt';
  });
  transition.finished.finally(()=>{if(turn===portraitTurn)a.style.viewTransitionName=b.style.viewTransitionName=''});
 }
 function pick(i){
+cancelProfile();
+const profile=document.getElementById('profile');
+if(profile?.open)profile.close();
+const game=document.getElementById('people-game');
+if(game){
+ game.src=i?'../images/history/76170.jpg':'../images/history/53691.jpg';
+ game.alt=i?'Статус-2 · Вторая лига, зима 2024/25':'Статус · Суперлига, зима 2023/24';
+ game.nextElementSibling.textContent=game.alt;
+}
 const url=new URL(location.href);
 if(i)url.searchParams.set('team','2');else url.searchParams.delete('team');
 if(url.href!==location.href)history.replaceState(history.state,'',url);
@@ -70,6 +94,7 @@ $('#season').textContent=league+' · Зимний чемпионат 8×8 · В 
 filter.querySelector('[value="archive"]')?.remove();
 if(active.length<squads[i].length)filter.add(new Option('Вне текущей заявки','archive'));
 function render(){
+if(activeProfile&&!modal.open)cancelProfile();
 grid.replaceChildren();
 for(const x of squads[i]){
 if(!!x.archived!==(filter.value==='archive'))continue;
@@ -81,15 +106,35 @@ button.dataset.fullName=coachProfile?coach.querySelector('b').textContent:x.name
 button.innerHTML='<div class="portrait">'+(x.photo?'<img loading="lazy" decoding="async" alt="" src="'+(x.photo.startsWith("data:")?x.photo:"../images/players/"+x.photo)+'">':x.name[0]+x.last[0])+(x.num?'<span>№ '+x.num+'</span>':'')+'</div><div class="bio"><small>'+(x.last==='Хромин'&&x.name==='Михаил'&&i?'Защитник · играющий тренер':x.pos)+'</small>'+x.name+' '+x.last+'</div>';
 const badge=button.querySelector('.portrait span');
 if(badge)shirtNumber(badge,x.num);
+button.querySelector('.portrait').dataset.initials=x.name[0]+x.last[0];
+watchPortrait(button.querySelector('.portrait'));
 button.onclick=()=>{
+cancelProfile();
+const request=activeProfile=new AbortController();
 modal.innerHTML='<button aria-label="Закрыть">×</button>'+button.innerHTML+'<div class="summary"><section class="career"></section><a href="'+base+'profile/'+x.id+'" target="_blank" rel="noopener">Профиль на сайте РФС ↗</a></div>';
 if(coachProfile){
  const bio=modal.querySelector('.bio');
  bio.lastChild.textContent=button.dataset.fullName;
 }
-const close=()=>movePortrait(modal,button,()=>{modal.close();button.focus({preventScroll:true})});
+const close=()=>{
+ if(request.signal.aborted)return;
+ request.abort();
+ movePortrait(modal,button,()=>{
+  modal.close();if(button.isConnected)button.focus({preventScroll:true});
+ });
+};
+modal.onclose=()=>{if(!modal.open)request.abort()};
 modal.querySelector('button').onclick=close;
-modal.oncancel=e=>{e.preventDefault();close()};modal.querySelector('.bio').id='profile-name';movePortrait(button,modal,()=>{modal.showModal();modal.scrollTop=0;showCareer(modal.querySelector('.career'),x.id)})};
+modal.oncancel=e=>{e.preventDefault();close()};
+modal.querySelector('.bio').id='profile-name';
+watchPortrait(modal.querySelector('.portrait'));
+movePortrait(button,modal,()=>{
+ if(request.signal.aborted||!button.isConnected)return;
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+ showCareer(modal.querySelector('.career'),x.id,request.signal);
+});
+};
 applyClubPortraitFrame(button.querySelector('.portrait'));
 grid.append(button)}
 const count=grid.children.length;

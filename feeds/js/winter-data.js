@@ -132,6 +132,13 @@ async function update(previous,readData,checkMedia=true) {
   const cached=tournaments.get(id)?.groups || {};
   const next={...cached};
   for (const g of list) {
+   // Replace a group fixture only when RFU supplies its own usable match.
+   const pair=m=>[identify(m.home),identify(m.away)].sort().join('/');
+   const seed=[...matches.values()].find(m=>m.id.startsWith('letsgo-')&&pair(m)===pair(g)&&!playoff.test(g.round));
+   if(seed){
+    if(!g.score&&(!g.date||!g.time))continue;
+    matches.delete(seed.id);
+   }
    const old=matches.get(g.id);
    if(old?.score && !g.score) continue;
    matches.set(g.id,g);
