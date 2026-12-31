@@ -31,6 +31,34 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/club-touch.png">
 <link rel="stylesheet" href="css/club.css?v=ridge1">
 <link rel="stylesheet" href="css/winter-cup.css?v=2027-4">
+<style>
+#club-ny27[hidden]{display:none!important}
+#club-ny27{
+ position:relative;isolation:isolate;overflow:hidden;text-align:center;
+ margin:clamp(10px,1vw,18px) var(--gutter);padding:clamp(20px,1.8vw,32px) 18%;
+ background:radial-gradient(ellipse at 50% -50%,#76502077,transparent 71%),
+ radial-gradient(ellipse at 0% 50%,#47321566,transparent 40%),radial-gradient(ellipse at 100% 50%,#49361877,transparent 40%),#141418;
+ color:#fff9ed;border-radius:var(--corner);box-shadow:inset 0 0 0 1px #ffd37652;
+}
+#club-ny27 h2{margin:0;color:#ffda87;font:clamp(31px,3.8vw,62px)/1.15 O,Arial,sans-serif;letter-spacing:-.02em;text-transform:none;text-wrap:balance}
+#club-ny27 h2::before,#club-ny27 h2::after{display:none}
+#club-ny27 p{color:inherit;margin:12px auto 0;font:clamp(15px,1.23vw,21px)/1.44 Arial,sans-serif;max-width:51em;text-wrap:balance}
+#club-ny27 strong{display:block;color:#ffdc95;font:clamp(21px,1.75vw,29px)/1.1 Marck,cursive;margin-top:8px}
+#club-ny27 svg{pointer-events:none;position:absolute;inset:0 auto auto 0;height:auto;width:22%;max-height:100%;z-index:-1}
+#club-ny27 svg:last-of-type{left:auto;right:0;transform:scaleX(-1)}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+ #club-ny27 .ny-sparks{animation:ny-glint 1.8s ease-out 1}
+ @keyframes ny-glint{0%,100%{opacity:.7}40%{opacity:1;filter:drop-shadow(0 0 4px #ffcf65)}}
+}
+@media(max-width:1000px){#club-ny27{padding-inline:15%}}
+@media(max-width:760px){
+ #club-ny27{padding:clamp(48px,12vw,70px) 14px 18px}
+ #club-ny27 h2{font-size:clamp(24px,6.6vw,36px)}
+ #club-ny27 svg{width:clamp(88px,24vw,155px);top:-4px}
+ #club-ny27 p{margin-top:10px;font-size:15px;max-width:29em}
+ #club-ny27 strong{font-size:21px}
+}
+</style>
 <script defer src="js/club.js"></script>
 <meta name="theme-color" content="#101114">
 <meta name="mobile-web-app-capable" content="yes">
@@ -91,6 +119,65 @@
 <img loading="lazy" srcset="images/status-2-team-900.webp 900w, images/status-2-team-1920.webp 1920w" sizes="(max-width:800px) 91vw,54vw" width="1920" height="1280" decoding="async" hidden class=dark src="images/status-2-team-1920.webp" alt="Футболисты «Статуса-2» у ворот в жёлтой форме">
 </div>
 </main>
+<aside id="club-ny27" hidden aria-labelledby="ny27-title">
+ <svg aria-hidden="true" focusable="false" viewBox="0 0 310 204" preserveAspectRatio="xMinYMin meet">
+  <defs>
+   <linearGradient id="ny-foil" x2=".95" y2=".6">
+    <stop stop-color="#80501b"/><stop offset=".35" stop-color="#efb74f"/><stop offset=".65" stop-color="#fff1b1"/><stop offset="1" stop-color="#c88a37"/>
+   </linearGradient>
+   <radialGradient id="ny-orb" cx=".35" cy=".29" r=".75">
+    <stop stop-color="#fff6c1"/><stop offset=".52" stop-color="#eeb953"/><stop offset=".89" stop-color="#995714"/><stop offset="1" stop-color="#f8c56d"/>
+   </radialGradient>
+   <path id="ny-sprig" fill="none" stroke="url(#ny-foil)" stroke-linecap="round" stroke-width="1.25"
+    d="M0 0Q41 6 79 -4 M3 0L14 -15 M8 1L20 -12 M14 1L28 -18 M19 2L36 -13 M25 2L43 -17 M31 2L49 -10 M38 1L56 -14 M45 0L61 -9 M53 0L69 -9 M61 -1L73 -7 M2 1L20 16 M10 2L26 12 M17 2L34 19 M24 3L43 14 M32 2L51 16 M39 2L59 11 M46 1L65 11 M55 0L70 6 M61 -1L74 2"/>
+   <g id="ny-pine">
+    <path d="M-5 0Q64 8 133 -5" fill="none" stroke="#be873e" stroke-width="2"/>
+    <use href="#ny-sprig" transform="rotate(42) scale(.93)"/><use href="#ny-sprig" transform="translate(22 2) rotate(29)"/>
+    <use href="#ny-sprig" transform="translate(52 2) rotate(20) scale(.84)"/>
+    <use href="#ny-sprig" transform="translate(12 0) rotate(-35)"/><use href="#ny-sprig" transform="translate(43 1) rotate(-26) scale(.94)"/>
+    <use href="#ny-sprig" transform="translate(70 0) rotate(-8)"/>
+   </g>
+   <path id="ny-star" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="#ffe59e"/>
+   <g id="ny-side">
+    <g opacity=".82"><use href="#ny-pine" transform="translate(-8 9) rotate(59) scale(1.24)"/>
+     <use href="#ny-pine" transform="translate(8 -15) rotate(27)"/><use href="#ny-pine" transform="translate(80 -12) rotate(9) scale(.87)"/></g>
+    <path d="M119 0V79" stroke="#e8b65b" fill="none"/>
+    <rect x="112" y="76" width="14" height="10" rx="2" fill="url(#ny-foil)"/>
+    <g transform="translate(119 118) rotate(-14)">
+     <circle r="37" fill="url(#ny-orb)" stroke="#ffdc86"/>
+     <path fill="#29211b" d="M-3 -15L11 -5 6 12H-12L-17 -5Z M-3 -28L-14 -34Q0 -40 13 -34L8 -29Z M26 -11L26 -23Q36 -14 36 2L31 5Z M19 23L32 16Q26 30 12 34Z M-21 22L-14 33Q-29 26 -33 15Z M-29 3L-36 0Q-35 -14 -26 -23L-24 -11Z"/>
+     <path fill="none" stroke="#392716" stroke-width="1.5" d="M-3 -15L-3 -29M11 -5L27 -11M6 12L19 23M-12 12L-21 23M-17 -5L-25 -12"/>
+    </g>
+    <g class="ny-sparks">
+     <use href="#ny-star" transform="translate(212 55)"/><use href="#ny-star" transform="translate(68 126) scale(.65)"/>
+     <use href="#ny-star" transform="translate(181 144) scale(.6)"/><use href="#ny-star" transform="translate(268 26) scale(.5)"/>
+     <g fill="#ffd47a"><circle cx="181" cy="79" r="2"/><circle cx="232" cy="124" r="1.4"/><circle cx="78" cy="170" r="2"/><circle cx="210" cy="182" r="1.4"/><circle cx="251" cy="84" r="1.4"/></g>
+    </g>
+   </g>
+  </defs>
+  <use href="#ny-side"/>
+ </svg>
+ <svg aria-hidden="true" focusable="false" viewBox="0 0 310 204" preserveAspectRatio="xMinYMin meet"><use href="#ny-side"/></svg>
+ <h2 id="ny27-title">С Новым 2027 годом!</h2>
+ <p>Футболистам, тренерам и болельщикам — здоровья, счастья, ярких матчей и больших побед! <strong>Один клуб — одна семья!</strong></p>
+</aside>
+<script>
+(()=>{
+ const card=document.getElementById('club-ny27');
+ const start=Date.parse('2026-12-31T00:00:00+03:00'),end=Date.parse('2027-01-08T00:00:00+03:00');
+ let timer;
+ function syncGreeting(){
+  clearTimeout(timer);
+  const now=Date.now();
+  card.hidden=now<start||now>=end;
+  if(now<end)timer=setTimeout(syncGreeting,Math.min((now<start?start:end)-now,2147483647));
+ }
+ syncGreeting();
+ window.addEventListener('pageshow',syncGreeting);
+ window.addEventListener('focus',syncGreeting);
+ document.addEventListener('visibilitychange',syncGreeting);
+})();
+</script>
 <section class="winter" aria-labelledby="winter-title" id="new-year-cup">
  <details>
   <summary>
