@@ -36,19 +36,21 @@
 #club-ny27{
  position:relative;isolation:isolate;overflow:hidden;text-align:center;
  margin:clamp(10px,1vw,18px) var(--gutter);padding:clamp(20px,1.8vw,32px) 18%;
- background:radial-gradient(ellipse at 50% -50%,#76502077,transparent 71%),
- radial-gradient(ellipse at 0% 50%,#47321566,transparent 40%),radial-gradient(ellipse at 100% 50%,#49361877,transparent 40%),#141418;
- color:#fff9ed;border-radius:var(--corner);box-shadow:inset 0 0 0 1px #ffd37652;
+ background:linear-gradient(112deg,#302615,#1b1b1f 34%,#18191d 68%,#252221);
+ color:var(--chalk);border-radius:var(--corner);box-shadow:inset 0 0 0 1px #ffc04447;
 }
-#club-ny27 h2{margin:0;color:#ffda87;font:clamp(31px,3.8vw,62px)/1.15 O,Arial,sans-serif;letter-spacing:-.02em;text-transform:none;text-wrap:balance}
+#club-ny27 h2{margin:0;color:var(--gold);font:clamp(31px,3.8vw,62px)/1.15 var(--display);letter-spacing:-.02em;text-transform:none;text-wrap:balance}
 #club-ny27 h2::before,#club-ny27 h2::after{display:none}
-#club-ny27 p{color:inherit;margin:12px auto 0;font:clamp(15px,1.23vw,21px)/1.44 Arial,sans-serif;max-width:51em;text-wrap:balance}
-#club-ny27 strong{display:block;color:#ffdc95;font:clamp(21px,1.75vw,29px)/1.1 Marck,cursive;margin-top:8px}
+#club-ny27 p{color:var(--chalk);margin:12px auto 0;font:clamp(15px,1.23vw,21px)/1.44 var(--copy);max-width:51em;text-wrap:balance}
+#club-ny27 strong{display:block;color:var(--gold);font:clamp(21px,1.75vw,29px)/1.1 Marck,cursive;margin-top:8px}
+#club-ny27 #ny-star,#club-ny27 .ny-sparks g{fill:var(--gold)}
+#club-ny27 #ny-orb stop:nth-child(2),#club-ny27 #ny-foil stop:nth-child(2){stop-color:var(--gold)}
+#club-ny27 #ny-side circle[r="37"]{stroke:var(--gold)}
 #club-ny27 svg{pointer-events:none;position:absolute;inset:0 auto auto 0;height:auto;width:22%;max-height:100%;z-index:-1}
 #club-ny27 svg:last-of-type{left:auto;right:0;transform:scaleX(-1)}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
  #club-ny27 .ny-sparks{animation:ny-glint 1.8s ease-out 1}
- @keyframes ny-glint{0%,100%{opacity:.7}40%{opacity:1;filter:drop-shadow(0 0 4px #ffcf65)}}
+ @keyframes ny-glint{0%,100%{opacity:.7}40%{opacity:1;filter:drop-shadow(0 0 4px var(--gold))}}
 }
 @media(max-width:1000px){#club-ny27{padding-inline:15%}}
 @media(max-width:760px){
