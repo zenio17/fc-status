@@ -152,3 +152,28 @@
 .archive .season-rail img.vertical{object-fit:contain}
 .archive .season-rail a[aria-current]{padding-block:0 14px;border:1px solid var(--gold)}
 .archive .season-rail a:focus-visible{outline-offset:-3px}
+/* Сезон в пяти кадрах. Сохраняем полную композицию и на телефоне. */
+.archive .season .shots{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,16px);
+ align-items:stretch;overflow:visible
+}
+.archive .season .shots figure,.archive .season .shots figure:first-child:not(.poster){
+ display:flex;flex-direction:column;max-width:none;min-width:0
+}
+.archive .season .shots figure:first-child{grid-row:span 2;grid-column:span 2}
+.archive .season .shots figure img{flex:1 1 auto;width:100%;height:auto;min-height:0;object-fit:contain;object-position:center}
+.archive .season .shots :focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+@media(max-width:820px){
+ .archive .season .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archive .season .shots figure:first-child{grid-row:auto}
+}
+.season-memory{display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);margin:22px 0}
+.archive .season-memory img{width:clamp(120px,24vw,260px);height:156px;object-fit:contain;background:#111216;border-radius:12px}
+.season-memory small{color:var(--gold);font:700 13px/1.45 Arial;text-transform:uppercase;letter-spacing:.05em}
+.season-memory strong{display:block;font:clamp(22px,2vw,30px)/1.2 O,Arial;margin:6px 0;color:var(--chalk)}
+.season-memory span{display:block;font:15px/1.5 Arial;color:var(--silver)}
+.archive .season-memory :is(button,a){display:inline-flex;align-items:center;min-height:44px;background:transparent;color:var(--gold);border:0;padding:0 12px 0 0;font:700 15px Arial;cursor:pointer}
+@media(max-width:580px){.season-memory{display:block}.archive .season-memory img{width:100%;height:166px;margin-bottom:12px}}
+#photo-source:not([hidden]){display:flex;align-items:center;justify-content:center;min-height:44px;background:#17181b;color:var(--gold);font:700 14px/1.35 Arial}
+#photo-source:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+#club-history dialog.photo-view img{max-height:calc(92dvh - 46px);margin:auto;display:block}

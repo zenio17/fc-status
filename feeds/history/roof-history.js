@@ -102,3 +102,14 @@
   }
  }
 })();
+
+// The source belongs to the enlarged photograph, not the season grid.
+document.addEventListener('click',event=>{
+ const img=event.target.closest('figure img');
+ if(!img)return;
+ const link=document.getElementById('photo-source');
+ const url=img.closest('figure').dataset.publication;
+ link.hidden=!url;
+ if(url)link.href=url;
+ else link.removeAttribute('href');
+},true);

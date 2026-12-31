@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://zenio17.github.io/fc-status/images/status.webp">
 <link rel="stylesheet" href="../css/style.css?v=league1">
 <link rel="stylesheet" href="fans.css?v=viewer1">
+<link rel="stylesheet" href="quiz.css?v=16">
 <link rel="stylesheet" href="../css/motion.css">
 <link rel="stylesheet" href="../css/photos.css">
 <link rel="stylesheet" href="../css/roof.css?v=shield2">
@@ -63,6 +64,11 @@
 <p>Вы — часть нашей команды, наш девятый игрок!</p>
 <p class="sign">До встречи на поле и за его пределами!<br><b>Ваш «Статус»</b></p></div>
 <figure><a href="photos/24.webp"><img width="1280" height="773" decoding="async" src="photos/24.webp" alt="Футболисты и болельщики «Статуса» вместе на поле"></a></figure>
+<section hidden id="club-quiz" aria-labelledby="quiz-title"></section>
+<section hidden id="quiz-rating" aria-labelledby="rating-title">
+ <div class="rating-head"><h2 id="rating-title">Общий рейтинг викторины</h2><button type="button">Обновить</button></div>
+ <p role="status"></p><ol aria-label="Место, имя и очки"></ol>
+</section>
 <section class="fan-album"><h2>За бровкой и на поле</h2><div class="fan-grid"><a href="../images/status-2.webp"><img loading="lazy" decoding="async" src="../images/status-2.webp" width="1280" height="781" alt="Статус-2 — командное фото у табло"></a>
 <a href="photos/01.webp"><img loading="lazy" src="photos/01.webp" width="640" height="1138" alt="Болельщики «Статуса», фото 1"></a>
 <a href="photos/02.webp"><img loading="lazy" src="photos/02.webp" width="1080" height="720" alt="Болельщики «Статуса», фото 2"></a>
@@ -89,6 +95,7 @@
 <a href="photos/23.webp"><img loading="lazy" src="photos/23.webp" width="1080" height="711" alt="Болельщики «Статуса», фото 23"></a>
 <a href="photos/24.webp"><img loading="lazy" src="photos/24.webp" width="1280" height="773" alt="Болельщики «Статуса», фото 24"></a></div></section>
 </main>
+<script src="quiz.js?v=16"></script>
 <dialog id="fan-view" aria-label="Просмотр фотографии">
 <button type="button" aria-label="Закрыть фотографию" autofocus>×</button>
 <img alt="">

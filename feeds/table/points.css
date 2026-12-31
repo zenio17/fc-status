@@ -1,0 +1,13 @@
+#points{min-width:0;max-width:100%;margin:24px auto 0;padding:clamp(14px,2.4vw,36px);border-radius:20px;border:1px solid #ffffff24;background:#1a1b20;color:var(--chalk)}
+#points h2{margin:0;font:clamp(26px,3vw,44px)/1.14 O,Arial}
+#points p{margin:9px 0;color:#d4d4db;font:700 14px/1.5 Arial}
+#points .points-hint{margin-bottom:0;color:var(--gold);min-height:1.5em}
+.points-scroll{overflow-x:auto;scrollbar-color:var(--gold) #313239}
+.points-chart{width:100%;display:flex;position:relative;height:184px;background:repeating-linear-gradient(transparent 0 24px,#ffffff12 24px 25px) 0 17px/100% 126px no-repeat}
+.points-chart svg{position:absolute;inset:42px 0 auto;width:100%;height:100px;overflow:visible;stroke:var(--gold);fill:none;stroke-width:2.5;pointer-events:none}
+#points a{flex:1;min-width:46px;position:relative;color:inherit;text-decoration:none;text-align:center;border-radius:10px}
+#points a:is(:hover,:focus-visible){background:#ffc44715;outline:2px solid var(--gold);outline-offset:-2px}
+#points a:before{content:'';position:absolute;left:50%;top:calc(42px + var(--pos));width:12px;height:12px;transform:translate(-50%,-50%);background:var(--gold);border:2px solid #1a1b20;border-radius:50%}
+#points a b{position:absolute;inset:calc(4px + var(--pos)) 0 auto;font:clamp(20px,2vw,25px)/1.15 O,Arial;color:var(--chalk)}
+#points a span{position:absolute;inset:auto 0 5px;color:#ceced4;font:700 14px/1.5 Arial}
+@media(max-width:600px){#points .points-hint{min-height:3em}}

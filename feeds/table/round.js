@@ -8,6 +8,7 @@
  }
  window.showLatestRound=(team,fixtures,checked=true)=>{
   const games=[...fixtures.values()].filter(g=>g.league===team.id);
+  window.showClubPoints?.(team,games);
   const latest=Math.max(0,...games.filter(g=>g.score||g.live).map(number));
   const rows=games.filter(g=>number(g)===latest).sort((a,b)=>
    ((a.date||'9999')+(a.time||'')).localeCompare((b.date||'9999')+(b.time||'')));
