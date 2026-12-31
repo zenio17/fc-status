@@ -35,12 +35,17 @@
  const validIndex=(v,size)=>Number.isInteger(v)&&v>=0&&v<size;
  const validOrder=(arr,size)=>Array.isArray(arr)&&arr.length===size&&new Set(arr).size===size&&arr.every(v=>validIndex(v,size));
  let game=null,stored=true;
- try{
-  const data=JSON.parse(localStorage.getItem(key)||'{}');
-  const g=data?.game;
-  if(g&&typeof g.name==='string'&&(!g.name||alias.test(g.name))&&validOrder(g.order,n)&&validOrder(g.choices,3)&&validIndex(g.index,n)&&
-    Array.isArray(g.answers)&&[g.index,g.index+1].includes(g.answers.length)&&g.answers.every(v=>validIndex(v,3)))game=g;
- }catch{}
+ function restore(){
+  try{
+   const data=JSON.parse(localStorage.getItem(key)||'{}');
+   const g=data?.game;
+   if(g&&typeof g.name==='string'&&(!g.name||alias.test(g.name))&&validOrder(g.order,n)&&validOrder(g.choices,3)&&validIndex(g.index,n)&&
+     Array.isArray(g.answers)&&[g.index,g.index+1].includes(g.answers.length)&&g.answers.every(v=>validIndex(v,3)))return g;
+  }catch{stored=false}
+  return null;
+ }
+ game=restore();
+ const finished=()=>game?.finished===true&&game.answers.length===n;
  function save(){
   try{localStorage.setItem(key,JSON.stringify({game}));stored=true}catch{stored=false}
  }
@@ -63,88 +68,114 @@
  const board=document.getElementById('quiz-rating'),list=board.querySelector('ol');
  const status=board.querySelector('p'),refresh=board.querySelector('button');
  let request=0,sending=false;
- async function leaders(entry=null,feedback=null){
+ let feedback=null;
+ function retry(){
+  feedback.textContent='Сохранение не подтверждено. ';
+  action(feedback,'Повторить отправку',submitResult,'quiz-retry');
+ }
+ async function leaders(entry=null){
   if(sending)return;
   const id=++request,controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),20000);
   sending=!!entry;refresh.disabled=true;
   status.textContent='Обновляем рейтинг…';
-  if(entry){feedback.textContent='Отправляем результат…';host.querySelector('.quiz-next').disabled=true}
+  if(entry)feedback.textContent='Отправляем результат…';
   try{
    const response=await fetch(endpoint,{cache:'no-store',credentials:'omit',signal:controller.signal,
     ...(entry?{method:'POST',body:JSON.stringify(entry)}:{})});
    const data=await response.json();
    if(id!==request)return;
-   if(!response.ok||data.ok!==true||!Array.isArray(data.rows)||!data.rows.every(r=>
+   if(!response.ok||data.ok!==true||data.policy!=='first'||!Array.isArray(data.rows)||!data.rows.every(r=>
     typeof r.name==='string'&&alias.test(r.name)&&validIndex(r.score,max+1)&&r.score%points===0))throw Error();
    const rows=data.rows.sort((a,b)=>b.score-a.score);
-   const best=entry&&rows.find(r=>same(r.name,entry.name));
-   if(entry&&(!best||best.score<entry.answers.filter((a,i)=>a===questions[i][1][0]).length*points))throw Error();
+   const personal=finished()&&game.name&&rows.find(r=>same(r.name,game.name));
+   if(finished()&&game.name&&!personal&&!game.confirmed)retry();
    list.replaceChildren();let rank=0;
    rows.forEach((r,i)=>{
     if(!i||r.score!==rows[i-1].score)rank=i+1;
     const row=add(list,'li','',rank===1?'leader':'');
     add(row,'b',rank);add(row,'span',r.name);add(row,'strong',String(r.score));
-    if(r===best){
+    if(r===personal){
      row.classList.add('mine');
-     feedback.textContent='Ваше место в рейтинге — '+rank+'. Лучший результат — '+best.score+' из '+max+'.';
+     feedback.textContent=r.score===score()?'Ваше место в рейтинге — '+rank+'.':'Этот ник уже участвовал. В рейтинге сохранён первый результат — '+r.score+' из '+max+'.';
+     if(!game.confirmed){game.confirmed=true;save()}
     }
    });
    list.scrollTop=0;list.tabIndex=list.scrollHeight>list.clientHeight?0:-1;
-   status.textContent=rows.length?'Участников — '+rows.length+'. Учитывается лучший результат каждого.':'Пока нет результатов. Станьте первым участником!';
+   status.textContent=rows.length?'Участников — '+rows.length+'. Учитывается только первая попытка каждого участника.':'Пока нет результатов. Станьте первым участником!';
+   return rows;
   }catch{
    if(id!==request)return;
    status.textContent=list.children.length?'Нет обновления. Показаны предыдущие результаты.':'Не удалось загрузить рейтинг. Попробуйте обновить его позже.';
-   if(entry){
-    feedback.textContent='Сохранение не подтверждено. ';
-    action(feedback,'Повторить отправку',()=>leaders(entry,feedback),'quiz-retry');
-   }
+   if(finished()&&game.name&&!game.confirmed)retry();
   }finally{
    clearTimeout(timer);
-   if(id===request){sending=false;refresh.disabled=false;if(entry)host.querySelector('.quiz-next').disabled=false}
+   if(id===request){sending=false;refresh.disabled=false}
   }
  }
  refresh.onclick=()=>leaders();
- function intro(move=false){
-  const title=heading('Клубная викторина','Кто лучше знает «Статус»?');
-  add(host,'p','15 вопросов об обеих командах. За каждый правильный ответ — 10 очков. Максимум — 150.');
+ function intro(){
+  if(finished())return result();
+  heading('Клубная викторина','Кто лучше знает «Статус»?');
+  add(host,'p','Одна попытка. 15 вопросов об обеих командах. За каждый правильный ответ — 10 очков. Максимум — 150.');
   if(game){
    add(host,'p',(game.name||'Гость')+' · отвечено '+game.answers.length+' из '+n);
    action(host,'Продолжить викторину',()=>play());
-   action(host,'Начать заново',()=>{game=null;save();intro(true)},'quiz-reset');
   }else{
    const form=add(host,'form','','quiz-start');
    const field=add(form,'label','Ник в общем рейтинге (необязательно)');
    const input=add(field,'input');input.maxLength=24;input.placeholder='Гость';input.autocomplete='off';
    input.setAttribute('aria-describedby','quiz-privacy');
    input.oninput=()=>input.setCustomValidity('');
-   add(form,'button','Начать викторину','quiz-next').type='submit';
-   form.onsubmit=e=>{
+   const start=add(form,'button','Начать викторину','quiz-next');start.type='submit';
+   form.onsubmit=async e=>{
     e.preventDefault();
+    if(game||start.disabled)return;
     const name=nameOf(input.value);
     if(name&&!alias.test(name)){
      input.setCustomValidity('Начните с буквы или цифры. От 2 до 24 символов. Можно использовать пробел, точку, дефис и подчёркивание.');
      input.reportValidity();return;
     }
+    if(name){
+     start.disabled=input.disabled=true;
+     start.textContent='Проверяем ник…';
+     const rows=await leaders();
+     start.disabled=input.disabled=false;
+     start.textContent='Начать викторину';
+     if(game||!form.isConnected)return;
+     if(!rows||rows.some(row=>same(row.name,name))){
+      input.setCustomValidity(rows?'Этот ник уже участвовал. Результат есть в общем рейтинге.':'Не удалось проверить ник. Проверьте связь и попробуйте снова.');
+      input.reportValidity();
+      if(!rows)input.setCustomValidity('');
+      return;
+     }
+    }
     game={name,order:shuffle(n),choices:shuffle(3),index:0,answers:[]};
     save();play();
    };
   }
-  add(host,'p','Ник и лучший результат увидят все. Выберите уникальный ник — одинаковые имена объединяются. Чтобы играть без публикации, оставьте поле пустым.','quiz-note').id='quiz-privacy';
+  if(!game)add(host,'p','Ник и результат увидят все. Чтобы играть без публикации, оставьте поле пустым.','quiz-note').id='quiz-privacy';
   if(!stored)add(host,'p','Браузер не сохраняет ход игры.');
-  if(move)focus(title);
  }
  function score(){return game.answers.filter(value=>value===0).length*points}
- function finish(){
-  const {name,order,answers}=game,total=score(),picks=[];
+ function submitResult(){
+  const {name,order,answers}=game,picks=[];
   order.forEach((qid,i)=>picks[qid]=questions[qid][1][answers[i]]);
-  game=null;save();
+  return leaders({version:'status15-1',name,answers:picks});
+ }
+ function result(){
+  const {name}=game,total=score();
   const title=heading('Викторина завершена',(name||'Гость')+' — '+total+' из '+max);
-  add(host,'p','Верных ответов — '+total/points+' из '+n+'.');
-  const feedback=add(host,'p','Гостевой результат не публикуется.');feedback.setAttribute('role','status');
-  action(host,'Пройти ещё раз',()=>intro(true));
-  if(name)leaders({version:'status15-1',name,answers:picks},feedback);
-  focus(title);
+  add(host,'p','Верных ответов — '+total/points+' из '+n+'. Ваша попытка завершена.');
+  feedback=add(host,'p',name?(game.confirmed?'Результат учтён.':'Проверяем результат…'):'Гостевой результат не публикуется.');
+  feedback.setAttribute('role','status');
+  return title;
+ }
+ function finish(){
+  if(finished())return;
+  game.finished=true;save();
+  focus(result());
+  if(game.name)submitResult();
  }
  function play(){
   const {index,order,choices,answers}=game;
@@ -173,5 +204,13 @@
   });
   focus(note);
  }
+ function syncAttempt(){
+  const saved=restore();
+  if(!saved||finished()||JSON.stringify(saved)===JSON.stringify(game))return;
+  game=saved;intro();
+  if(finished())leaders();
+ }
+ window.addEventListener('storage',e=>{if(e.key===key)syncAttempt()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)syncAttempt()});
  intro();host.hidden=false;board.hidden=false;leaders();
 })();

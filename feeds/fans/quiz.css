@@ -34,8 +34,4 @@
 #quiz-rating li strong{font:24px O,Arial;color:var(--gold)}
 #quiz-rating .leader{background:#ffbf3b13;color:var(--gold)}
 #quiz-rating .mine{box-shadow:inset 3px 0 var(--gold)}
-#club-quiz .quiz-reset{margin-left:10px}
-@media(max-width:680px){
- #club-quiz label,#club-quiz .quiz-reset{width:100%}
- #club-quiz .quiz-reset{margin:10px 0 0}
-}
+@media(max-width:680px){#club-quiz label{width:100%}}
