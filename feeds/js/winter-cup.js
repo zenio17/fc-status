@@ -6,7 +6,7 @@
  const [day,group,team]=cup.querySelectorAll('select');
  const canonical=n=>winterData.identify(n)||n;
  const sides=g=>[canonical(g.home),canonical(g.away)];
- const pool=g=>winterData.playoff.test(g.round)?'':Object.keys(winterData.groups)
+ const pool=g=>Object.keys(winterData.groups)
   .find(k=>sides(g).every(n=>winterData.groups[k].includes(n)));
  let games=[];
  function filter(){
@@ -83,16 +83,38 @@
    renderTables(data);
    const key = JSON.stringify([matches,data.final,data.verified]);
    if(key===previous || cup.querySelector('.winter-fixture:focus')) return;
-   games=matches.filter(g=>local(g)||/^[a-f0-9]{24}$/.test(g.id));
+   const stages=new Map([
+    ['Четвертьфиналы',/четвертьфинал|1\s*\/\s*4|quarter.?final/i],
+    ['Полуфиналы',/полуфинал|1\s*\/\s*2|semi.?final/i],
+    ['Матч за 3-е место',/бронз|(?:3|третье).*мест/i],
+    ['Финал',/^(?:плей-офф\s*[:.·—-]?\s*)?(?:финал|final)$/i]
+   ]);
+   const bracket=cup.querySelector('#winter-bracket');
+   const rounds=new Map([...stages.keys()].map(title=>[title,[]]));
+   games=[];
+   for(const g of matches){
+    if(!local(g)&&!/^[a-f0-9]{24}$/.test(g.id)) continue;
+    if(!winterData.playoff.test(g.round)){
+     games.push(g);
+     continue;
+    }
+    const title=[...stages].find(([,pattern])=>pattern.test(g.round))?.[0]||g.round;
+    if(!rounds.has(title)) rounds.set(title,[]);
+    rounds.get(title).push(g);
+   }
+   bracket.replaceChildren();
+   const kickoff=g=>(g.date||'9999')+(g.time||'99');
+   for(const [title,fixtures] of rounds){
+    if(!fixtures.length) continue;
+    fixtures.sort((a,b)=>kickoff(a).localeCompare(kickoff(b)));
+    bracket.append(element('h3',title),...fixtures.map(row));
+   }
+   if(!bracket.childElementCount) bracket.textContent='Уточняется';
    options(day,games.map(g=>g.date),d=>Number(d.slice(-2))+' января');
    options(group,games.map(pool).sort(),k=>'Группа '+k);
    options(team,games.flatMap(sides).sort((a,b)=>a.localeCompare(b,'ru')),n=>n);
    filter();
    cup.querySelector('#winter-date').textContent=data.verified||'Уточняется';
-   const bracket=cup.querySelector('#winter-bracket');
-   const stages=new Set(games.filter(g=>winterData.playoff.test(g.round)).map(g=>g.round));
-   bracket.replaceChildren(...(stages.size?[]:['Уточняется']));
-   for(const stage of stages) bracket.append(element('h3',stage),...games.filter(g=>g.round===stage).map(row));
    const final=cup.querySelector('#winter-final');
    final.replaceChildren(...(data.final||[]).map(n=>element('li',n)));
    final.hidden=!final.children.length;
