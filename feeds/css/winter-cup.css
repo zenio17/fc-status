@@ -113,3 +113,9 @@
  .winter-draw th a span{display:none}
  .winter-key{font-size:13px}
 }
+#new-year-cup .winter-action{grid-column:3}
+.winter-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.winter-filters :is(select,button){min-width:0;max-width:100%;flex:1 1 152px;padding:12px;background:#18191d;color:var(--chalk);border:1px solid #ffc04465;border-radius:8px;font:inherit;cursor:pointer}
+.winter-filters button{color:var(--gold)}
+.winter-games .winter-highlight{box-shadow:inset 4px 0 var(--gold);background:#ffc04414;padding-inline:12px}
+.winter-fixture span{overflow-wrap:anywhere;min-width:0}

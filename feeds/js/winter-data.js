@@ -149,9 +149,9 @@ async function update(previous,readData,checkMedia=true) {
   tournaments.set(id,Object.keys(next).length ? {id,groups:next} : {id});
  }
  if(checkMedia) console.log('New Year Cup: candidates',ids.length,'confirmed',tournaments.size,'matches',matches.size);
- return {tournaments:[...tournaments.values()],matches:[...matches.values()].sort((a,b)=>
+ return {...previous,tournaments:[...tournaments.values()],matches:[...matches.values()].sort((a,b)=>
   ((a.date||'9999')+(a.time||'99')+a.id).localeCompare((b.date||'9999')+(b.time||'99')+b.id))};
 }
-return {update,collect,cupTitle,ours,table,groups};
+return {update,collect,cupTitle,ours,table,groups,identify,playoff};
 })();
 if(typeof module!=='undefined') module.exports=winterData;

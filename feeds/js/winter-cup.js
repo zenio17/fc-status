@@ -3,7 +3,28 @@
  const details = cup.querySelector('details');
  const wait = cup.querySelector('.winter-wait');
  const waitingText = wait.textContent;
- const more = cup.querySelector('.winter-more');
+ const [day,group,team]=cup.querySelectorAll('select');
+ const canonical=n=>winterData.identify(n)||n;
+ const sides=g=>[canonical(g.home),canonical(g.away)];
+ const pool=g=>winterData.playoff.test(g.round)?'':Object.keys(winterData.groups)
+  .find(k=>sides(g).every(n=>winterData.groups[k].includes(n)));
+ let games=[];
+ function filter(){
+  const visible=games.filter(g=>(!day.value||day.value===g.date)&&
+   (!group.value||group.value===pool(g))&&(!team.value||sides(g).includes(team.value)));
+  cup.querySelector('#winter-status').replaceChildren(...visible.map(row));
+  cup.querySelector('#winter-count').textContent=visible.length?'Матчи · '+visible.length+' из '+games.length:'Нет матчей по выбранным условиям';
+ }
+ for(const select of [day,group,team]) select.onchange=filter;
+ cup.querySelector('.winter-filters button').onclick=()=>{
+  for(const select of [day,group,team]) select.value='';
+  filter();
+ };
+ function options(select,values,label){
+  const value=select.value;
+  select.length=1;
+  for(const v of new Set(values.filter(Boolean)))select.add(new Option(label(v),v,false,v===value));
+ }
  const {ours}=winterData;
  let pending = false, previous = '';
  function element(tag, value) {
@@ -12,10 +33,10 @@
   return el;
  }
  const source='https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4';
- const local=g=>g.source===source&&/^letsgo-20270103-\d{4}$/.test(g.id);
+ const local=g=>g.source===source&&/^letsgo-\d{8}-\d{4}$/.test(g.id);
  function row(g) {
   const a = document.createElement('a');
-  a.className = 'winter-fixture';
+  a.className = 'winter-fixture'; if(sides(g).some(n=>ours(n)||n==='Статус-2')) a.classList.add('winter-highlight');
   a.href = local(g)?source:'https://vmf.rfs.ru/region36/lfl36/match/' + g.id;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
@@ -60,19 +81,24 @@
    const {matches}=data;
    if(!Array.isArray(matches)) throw Error();
    renderTables(data);
-   const key = JSON.stringify(matches);
+   const key = JSON.stringify([matches,data.final,data.verified]);
    if(key===previous || cup.querySelector('.winter-fixture:focus')) return;
-   const team = [], others = [];
-   for(const g of matches) {
-    if(!local(g)&&!/^[a-f0-9]{24}$/.test(g.id)) continue;
-    (ours(g.home)||ours(g.away) ? team : others).push(row(g));
-   }
-   if(!team.length) {wait.textContent=waitingText;return}
-   cup.querySelector('#winter-status').replaceChildren(...team);
-   cup.querySelector('#winter-others').replaceChildren(...others);
-   more.hidden=!others.length;
+   games=matches.filter(g=>local(g)||/^[a-f0-9]{24}$/.test(g.id));
+   options(day,games.map(g=>g.date),d=>Number(d.slice(-2))+' января');
+   options(group,games.map(pool).sort(),k=>'Группа '+k);
+   options(team,games.flatMap(sides).sort((a,b)=>a.localeCompare(b,'ru')),n=>n);
+   filter();
+   cup.querySelector('#winter-date').textContent=data.verified||'Уточняется';
+   const bracket=cup.querySelector('#winter-bracket');
+   const stages=new Set(games.filter(g=>winterData.playoff.test(g.round)).map(g=>g.round));
+   bracket.replaceChildren(...(stages.size?[]:['Уточняется']));
+   for(const stage of stages) bracket.append(element('h3',stage),...games.filter(g=>g.round===stage).map(row));
+   const final=cup.querySelector('#winter-final');
+   final.replaceChildren(...(data.final||[]).map(n=>element('li',n)));
+   final.hidden=!final.children.length;
+   cup.querySelector('#winter-pending').hidden=!final.hidden;
    const attribution=cup.querySelector('#winter-source');
-   attribution.hidden=!matches.some(local);
+   attribution.hidden=false;
    wait.hidden=true;
    previous=key;
  }

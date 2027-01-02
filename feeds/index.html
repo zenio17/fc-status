@@ -30,7 +30,7 @@
 <link rel="icon" href="images/club-tab.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/club-touch.png">
 <link rel="stylesheet" href="css/club.css?v=ridge1">
-<link rel="stylesheet" href="css/winter-cup.css?v=2027-4">
+<link rel="stylesheet" href="css/winter-cup.css?v=cup12">
 <style>
 #club-ny27[hidden]{display:none!important}
 #club-ny27{
@@ -198,23 +198,25 @@
     <path fill="#ffda79" d="m120 1 1.8 7.2L129 10l-7.2 1.8L120 19l-1.8-7.2L111 10l7.2-1.8zM21 71l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/>
    </svg>
    <span class="winter-heading">
-    <span class="winter-label">ФК «Статус» · Группа C · 8×8</span>
     <span id="winter-title">Новогодний кубок ЛФЛ <b>2027</b></span>
-    <span class="winter-rivals">Соперники — «Вымпел» и «Турбострой»</span>
    </span>
-   <span class="winter-place"><strong>3–5 января</strong><span>СК «Металлист»</span></span>
    <span class="winter-action"><span>Матчи и таблицы</span><span>Свернуть</span><i aria-hidden="true"></i></span>
   </summary>
   <div class="winter-details">
    <div class="winter-games">
     <h2>Расписание и результаты</h2>
+    <p class="winter-key">СК «Металлист» · Воронеж · 8×8</p>
+    <div class="winter-filters">
+     <select aria-label="Игровой день"><option value="">Все дни</option></select>
+     <select aria-label="Группа"><option value="">Все группы</option></select>
+     <select aria-label="Команда"><option value="">Все команды</option></select>
+     <button type="button">Сбросить</button>
+    </div>
+    <p id="winter-count" class="winter-key" role="status"></p>
     <p class="winter-wait">Загружаем расписание Кубка…</p>
     <div id="winter-status"></div>
-    <p id="winter-source" class="winter-key" hidden>Время Воронежа · <a href="https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4" target="_blank" rel="noopener noreferrer">Расписание ЛФЛ на LetsGo Sports ↗</a></p>
-    <details class="winter-more" hidden>
-     <summary>Остальные матчи кубка</summary>
-     <div id="winter-others"></div>
-    </details>
+    <p id="winter-source" class="winter-key" hidden>Сверка расписания <span id="winter-date"></span> · Время Воронежа · <a href="https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4" target="_blank" rel="noopener noreferrer">Расписание ЛФЛ на LetsGo Sports ↗</a></p>
+
    </div>
    <h2>Таблицы групп</h2>
    <div class="winter-draw">
@@ -245,9 +247,13 @@
    </div>
    <p class="winter-key">И — игры · В — победы · Н — ничьи · П — поражения · М — мячи · О — очки</p>
    <p class="winter-key" id="winter-estimate" hidden>Предварительный расчёт по результатам матчей. За победу — 3 очка, за ничью — 1. При равенстве очков учитываем разницу мячей, затем забитые голы. После обновления РФС покажем официальный порядок.</p>
+   <h2>Плей-офф</h2>
+   <div class="winter-games" id="winter-bracket">Уточняется</div>
+   <h2>Итоговое положение</h2>
+   <ol id="winter-final" hidden></ol><p id="winter-pending">Уточняется</p>
    <div class="winter-links">
     <a class="winter-source" href="https://vk.com/wall-103929250_33177" target="_blank" rel="noopener noreferrer">Жеребьёвка ЛФЛ ↗</a>
-    <a class="winter-source" href="https://t.me/fcstatus/9645" target="_blank" rel="noopener noreferrer">Публикация клуба ↗</a>
+    <a class="winter-source" href="https://t.me/fcstatus/9665" target="_blank" rel="noopener noreferrer">Публикация клуба ↗</a>
     <a class="winter-source" href="https://vk.ru/lfl_open_cup" target="_blank" rel="noopener noreferrer">Новости кубка в ВК ↗</a>
    </div>
   </div>
@@ -332,7 +338,7 @@
 <script src="js/photos.js"></script>
 <script src="universe/birthdays.js?v=6"></script>
 <script src="js/home-roof.js?v=board4"></script>
-<script src="js/winter-data.js?v=groupC" defer></script>
-<script src="js/winter-cup.js?v=groupC" defer></script>
+<script src="js/winter-data.js?v=cup12" defer></script>
+<script src="js/winter-cup.js?v=cup12" defer></script>
 </body>
 </html>

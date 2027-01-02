@@ -1,6 +1,18 @@
 {
+  "verified": "02.01.2027",
   "tournaments": [],
   "matches": [
+    {
+      "id": "letsgo-20270103-0930",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "09:30",
+      "home": "Перфоград",
+      "away": "Гелиодор-Боруссия",
+      "venue": "Большой манеж",
+      "round": "Группа A",
+      "score": null
+    },
     {
       "id": "letsgo-20270103-1035",
       "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
@@ -13,6 +25,39 @@
       "score": null
     },
     {
+      "id": "letsgo-20270103-1140",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "11:40",
+      "home": "Адамас-Белогорье",
+      "away": "Гелиодор-Боруссия",
+      "venue": "Большой манеж",
+      "round": "Группа A",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-1245",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "12:45",
+      "home": "Вымпел",
+      "away": "Турбострой",
+      "venue": "Большой манеж",
+      "round": "Группа C",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-1350",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "13:50",
+      "home": "Перфоград",
+      "away": "Адамас-Белогорье",
+      "venue": "Большой манеж",
+      "round": "Группа A",
+      "score": null
+    },
+    {
       "id": "letsgo-20270103-1455",
       "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
       "date": "2027-01-03",
@@ -21,6 +66,72 @@
       "away": "Вымпел",
       "venue": "Большой манеж",
       "round": "Группа C",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-1600",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "16:00",
+      "home": "Стройгарант",
+      "away": "Электросила",
+      "venue": "Большой манеж",
+      "round": "Группа B",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-1705",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "17:05",
+      "home": "Квант-Колодезный",
+      "away": "Техно-Сонково",
+      "venue": "Большой манеж",
+      "round": "Группа D",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-1810",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "18:10",
+      "home": "Стахановец",
+      "away": "Электросила",
+      "venue": "Большой манеж",
+      "round": "Группа B",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-1915",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "19:15",
+      "home": "ВЭПИ",
+      "away": "Техно-Сонково",
+      "venue": "Большой манеж",
+      "round": "Группа D",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-2020",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "20:20",
+      "home": "Стройгарант",
+      "away": "Стахановец",
+      "venue": "Большой манеж",
+      "round": "Группа B",
+      "score": null
+    },
+    {
+      "id": "letsgo-20270103-2125",
+      "source": "https://letsgosports.app/leagues/lfl36/lgbffb3e79d0d4",
+      "date": "2027-01-03",
+      "time": "21:25",
+      "home": "Квант-Колодезный",
+      "away": "ВЭПИ",
+      "venue": "Большой манеж",
+      "round": "Группа D",
       "score": null
     }
   ]
